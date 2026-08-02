@@ -1,5 +1,5 @@
 ---
-resumo: "Guia de formatação de dados para o agente Claude, incluindo as estruturas de cache e memórias armazenadas em formato Markdown e JSON."
+resumo: "Este texto descreve o formato de dados usado pelo Claude para armazenar e processar memórias e sessões, incluindo detalhes sobre como as memórias são estruturadas em arquivos Markdown ou JSON, e como as sessões são registradas em arquivos JSONL."
 ---
 
 # claude Agent — Data Format Reference
@@ -19,14 +19,6 @@ Each file is one discrete memory the agent persisted.
 Optional YAML frontmatter, then prose body:
 
 ```markdown
----
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-tags: ["async", "debugging", "python"]
-created_at: 2026-03-10T14:22:00Z
-project: my-api
----
 summary: "Knowledge page - summary pending"
 base_confidence: 0.5
 lifecycle: draft

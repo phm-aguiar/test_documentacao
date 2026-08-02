@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento descreve a taxonomia de diretórios do vault Obsidian, definindo a estrutura canônica para organizar o conteúdo."
+resumo: "A taxonomia descreve um sistema organizacional ou estrutura conceitual, com o brain toolkit sendo uma ferramenta que opera sobre essa taxonomia. AWiki Model usa três camadas para sua organização e o Fluxo Obsidian explora como esta taxonomia é implementada em um pipeline de processamento."
 ---
 
 ## Relacionado

@@ -1,49 +1,9 @@
 ---
-resumo: "O arquivo aborda boas práticas de interfaces em Go, enfatizando que as interfaces devem ser definidas no pacote do consumidor e retornar tipos concretos dos produtores."
+resumo: "Go Interfaces and Composition: Interfaces define a set of methods that a type must implement to be considered compatible. Composition is used to build complex behavior from simpler components, promoting code reusability and decoupling."
 ---
 
 # Go Interfaces and Composition
 
-
----
-
-## Accept Interfaces, Return Concrete Types
-
-Interfaces belong in the package that **consumes** values, not the package that
-**implements** them. Return concrete (usually pointer or struct) types from
-constructors so new methods can be added without refactoring.
-
-```go
-// Good: consumer defines the interface it needs
-package consumer
-
-type Thinger interface { Thing() bool }
-
-func Foo(t Thinger) string { ... }
-```
-
-```go
-// Good: producer returns concrete type
-package producer
-
-type Thinger struct{ ... }
-func (t Thinger) Thing() bool { ... }
-func NewThinger() Thinger { return Thinger{ ... } }
-```
-
-```go
-// Bad: producer defines and returns its own interface
-package producer
-
-type Thinger interface { Thing() bool }
-type defaultThinger struct{ ... }
-func NewThinger() Thinger { return defaultThinger{ ... } }
-```
-
-**Do not define interfaces before they are used.** Without a realistic example
-of usage, it is too difficult to see whether an interface is even necessary.
-
----
 
 ## Generality: Hide Implementation, Expose Interface
 
@@ -59,46 +19,11 @@ func NewHash() hash.Hash32 {
 Benefits: implementation can change without affecting callers, substituting
 algorithms requires only changing the constructor call.
 
----
-
-## Type Assertions: Comma-Ok Idiom
-
-Without checking, a failed assertion causes a runtime panic. Always use the
-comma-ok idiom to test safely:
-
-```go
-str, ok := value.(string)
-if ok {
-    fmt.Printf("string value is: %q\n", str)
-}
-```
-
-To check if a value implements an interface:
-
-```go
-if _, ok := val.(json.Marshaler); ok {
-    fmt.Printf("value %v implements json.Marshaler\n", val)
-}
-```
-
----
-
 ## Type Switch
 
 It's idiomatic to reuse the variable name (`t := t.(type)`) — the variable has
 the correct type in each case branch. When a case lists multiple types
 (`case int, int64:`), the variable has the interface type.
-
----
-
-## Embedding
-
-Avoid embedding types in public structs — the inner type's full method set
-becomes part of your public API. Use unexported fields instead.
-
-> *Consulte EMBEDDING para detalhes.*
-
----
 
 ## Interface Satisfaction Checks
 
@@ -121,18 +46,6 @@ Use this pattern when:
 conversion would catch the error.
 
 > **Validation**: After defining interfaces or implementations, run `bash scripts/check-interface-compliance.sh` to verify all concrete types have compile-time `var _ I = (*T)(nil)` checks.
-
----
-
-## Receiver Type
-
-If in doubt, use a pointer receiver. Don't mix receiver types on a single
-type — if any method needs a pointer, use pointers for all methods. Use value
-receivers only for small, immutable types (`Point`, `time.Time`) or basic types.
-
-> *Consulte RECEIVER-TYPE para detalhes.*
-
----
 
 ## Quick Reference
 

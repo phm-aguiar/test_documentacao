@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como usar propriedades YAML no Markdown, incluindo tipos de dados suportados e configurações padrão."
+resumo: "O texto explica como usar YAML frontmatter em notas para adicionar propriedades estruturadas, incluindo tipos de dados como texto, números, datas e listas, além de propriedades padrão e tags."
 ---
 
 # Properties (Frontmatter) Reference
@@ -7,25 +7,6 @@ resumo: "Guia sobre como usar propriedades YAML no Markdown, incluindo tipos de 
 Properties use YAML frontmatter at the start of a note:
 
 ```yaml
----
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: My Note Title
-date: 2024-01-15
-tags:
-  - project
-  - important
-aliases:
-  - My Note
-  - Alternative Name
-cssclasses:
-  - custom-class
-status: in-progress
-rating: 4.5
-completed: false
-due: 2024-02-01T14:30:00
----
 summary: "Knowledge page - summary pending"
 base_confidence: 0.5
 lifecycle: draft
@@ -63,14 +44,6 @@ Tags can contain: letters (any language), numbers (not first character), undersc
 In frontmatter:
 
 ```yaml
----
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-tags:
-  - tag1
-  - nested/tag2
----
 summary: "Knowledge page - summary pending"
 base_confidence: 0.5
 lifecycle: draft

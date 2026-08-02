@@ -1,5 +1,5 @@
 ---
-resumo: "Contém boas práticas de programação defensiva em Go, incluindo regras de estilo e padrões para evitar erros comuns."
+resumo: "O texto aborda princípios defensivos em programação, destacando a importância de revisar códigos em API boundaries na ordem correta e garantir que interfaces sejam implementadas corretamente. Além disso, sugere copiar slices e maps nas fronteiras da API para evitar modificações indesejadas e usar `defer` para limpeza de recursos."
 ---
 
 # Go Defensive Programming Patterns
@@ -19,24 +19,6 @@ Reviewing an API boundary?
 ├─ 7. Enum safety        → Start iota at 1 so zero-value is invalid
 └─ 8. Crypto safety      → crypto/rand for keys, never math/rand
 ```
-
----
-
-## Quick Reference
-
-| Pattern | Rule | Details |
-|---------|------|---------|
-| Boundary copies | Copy slices/maps on receive and return | [BOUNDARY-COPYING.md](references/BOUNDARY-COPYING.md) |
-| Defer cleanup | `defer f.Close()` right after `os.Open` | Below |
-| Interface check | `var _ I = (*T)(nil)` | See go-interfaces |
-| Time types | `time.Time` / `time.Duration`, never raw int | [TIME-ENUMS-TAGS.md](references/TIME-ENUMS-TAGS.md) |
-| Enum start | `iota + 1` so zero = invalid | Below |
-| Crypto rand | `crypto/rand` for keys, never `math/rand` | Below |
-| Must functions | Only at init; panic on failure | [MUST-FUNCTIONS.md](references/MUST-FUNCTIONS.md) |
-| Panic/recover | Never expose panics across packages | [PANIC-RECOVER.md](references/PANIC-RECOVER.md) |
-| Mutable globals | Replace with dependency injection | Below |
-
----
 
 ## Verify Interface Compliance
 
@@ -145,45 +127,6 @@ func Key() string { return rand.Text() }
 
 For text output, use `crypto/rand.Text` directly, or encode random bytes
 with `encoding/hex` or `encoding/base64`.
-
----
-
-## Panic and Recover
-
-Use `panic` only for truly unrecoverable situations. Library functions
-should avoid panic.
-
-```go
-func safelyDo(work *Work) {
-    defer func() {
-        if err := recover(); err != nil {
-            log.Println("work failed:", err)
-        }
-    }()
-    do(work)
-}
-```
-
-**Key rules:**
-- Never expose panics across package boundaries — always convert to errors
-- Acceptable to panic in `init()` if a library truly cannot set itself up
-- Use recover to isolate panics in server goroutine handlers
-
-> *Consulte PANIC-RECOVER para detalhes.*
-
-## Must Functions
-
-`Must` functions panic on error — use them **only** during program
-initialization where failure means the program cannot run.
-
-```go
-var validID = regexp.MustCompile(`^[a-z][a-z0-9-]{0,62}$`)
-var tmpl = template.Must(template.ParseFiles("index.html"))
-```
-
-> *Consulte MUST-FUNCTIONS para detalhes.*
-
----
 
 ## Related Skills
 

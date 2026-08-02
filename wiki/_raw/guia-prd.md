@@ -1,5 +1,5 @@
 ---
-resumo: "Este guia explica o conceito, estrutura e construção prática de um Product Requirements Document (PRD), abordando suas diferenças em relação a outros documentos de produto."
+resumo: "Um Product Requirements Document (PRD) é um documento que define a visão do produto e orienta os times de engenharia, design e testes. Deve ser detalhado, focando no 'quê' a ser feito, não o 'como'. Os critérios para release devem abordar funcionalidade, usabilidade, confiabilidade, desempenho e portabilidade. O PRD é fundamental na integração com metodologias ágeis."
 ---
 
 # Documento de Requisitos de Produto (PRD) — O que é e Como Fazer
@@ -16,41 +16,6 @@ O **Product Requirements Document (PRD)** é o integrante do processo de desenvo
 
 O PRD deve ser suficientemente detalhado, incluindo ao menos um caso de testes, e deixando claro o que precisa ser feito. Mas apenas o **quê**, e não o **como** — esta decisão compete aos times de engenharia e UX.^[extracted]
 
----
-
-## Estrutura de um PRD
-
-A estrutura canônica de um documento de requisitos é formada pelas seguintes seções:^[extracted]
-
-### 1. Objetivo
-
-Por que o produto está sendo construído e o que se espera alcançar com ele (problema que será resolvido).^[extracted]
-
-### 2. Features
-
-Descrição de cada uma das funcionalidades que fazem parte da release, seu objetivo e ao menos um caso de teste. Dependendo da complexidade, pode ser necessário incluir uma seção de escopo (o que faz e o que **não** faz parte da entrega).^[extracted]
-
-### 3. Fluxo de UX & Notas de Design
-
-Indicações gerais sobre o design do produto e o fluxo que será executado pelo cliente. O wireframe e/ou mockup detalhado será criado posteriormente pela equipe especializada.^[extracted]
-
-### 4. Requerimentos Sistêmicos
-
-Quais ambientes serão suportados na perspectiva do usuário final:^[extracted]
-- Sistema operacional
-- Browser
-- Memória
-
-### 5. Premissas, Restrições e Dependências
-
-| Conceito | Definição | Exemplo |
-|---|---|---|
-| **Premissas** | Algo esperado, mas não necessariamente garantido, para que o processo funcione. | "Todos os usuários terão conexão com a Internet."^[extracted] |
-| **Restrições** | Limites e controles sobre o que pode ser executado. | "Login via LinkedIn; app só acessa nome e e-mail."^[extracted] |
-| **Dependências** | Condições das quais depende o funcionamento da feature. | "App de AR depende de câmera com digitalização de placas."^[extracted] |
-
----
-
 ## Critérios para Release
 
 Idealmente, os critérios para release devem abordar cinco áreas:^[extracted]
@@ -60,20 +25,6 @@ Idealmente, os critérios para release devem abordar cinco áreas:^[extracted]
 3. **Confiabilidade:** Comportamento em caso de erros ou falhas.
 4. **Desempenho:** Tempos de execução, carregamento de página e exibição de resultados.
 5. **Portabilidade & Manutenção:** Necessidade de instalações ou configurações adicionais.
-
----
-
-## PRD, BRD e SRD — Diferenças
-
-| Acrônimo | Nome | Foco | Escopo |
-|---|---|---|---|
-| **PRD** | Product Requirements Document | Visão do produto e guia de implantação | Features, comportamentos, casos de teste |
-| **BRD** | Business Requirements Document | Contextualização do produto no negócio | Necessidades do cliente, expectativas, processos |
-| **SRD** | Software Requirements Document | Como construir o software | Configurações, interfaces, dados, segurança, performance |
-
-A separação entre PRD (o **quê**) e SRD (o **como**) é particularmente importante: o PRD é orientado ao produto e ao usuário, enquanto o SRD é orientado à engenharia.^[extracted]
-
----
 
 ## Integração com Desenvolvimento Ágil
 

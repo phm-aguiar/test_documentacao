@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo explica como organizar suas definições de passo em projetos Cucumber e BDD, sugerindo a criação de arquivos separados para manter o projeto mais lógico e fácil de manter."
+resumo: "Cucumber encontra automaticamente as definições de passos em qualquer arquivo .java dentro do diretório 'features/' durante a execução dos testes, buscando um arquivo Feature correspondente. É recomendado organizar as definições de passos em arquivos separados por conceitos de domínio para manter o código limpo e gerenciável."
 ---
 
 ## How Cucumber finds your features and step definitions

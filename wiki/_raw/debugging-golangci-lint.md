@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como usar a ferramenta golangci-lint para depuração de código Go."
+resumo: "O texto fornece instruções sobre como usar o linter golangci-lint para verificar e melhorar o código Go, incluindo opções para obter saídas mais detalhadas e como definir tags de depuração específicas."
 ---
 
 summary: "Knowledge page - summary pending"

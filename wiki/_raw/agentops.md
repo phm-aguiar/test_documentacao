@@ -1,5 +1,5 @@
 ---
-resumo: "Plataforma open-source para observabilidade, monitoramento e debugging de agentes AI."
+resumo: "AgentOps é uma plataforma open-source de observabilidade para AI Agents, oferecendo recursos como gerenciamento de custos, replay de sessões, depuração e visualização de múltiplos agents. Fornecendo uma integração fácil com diversos frameworks, a plataforma permite monitorar chamadas LLM e gerar métricas detalhadas."
 ---
 
 # AgentOps — Observability Platform para AI Agents

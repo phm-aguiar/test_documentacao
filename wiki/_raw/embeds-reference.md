@@ -1,5 +1,5 @@
 ---
-resumo: "Guia de como inserir vários tipos de mídia e conteúdo em documentos Markdown, incluindo notas, imagens, áudio, PDFs e listas."
+resumo: "O texto explica como inserir diversos tipos de conteúdo em um documento, incluindo notas, imagens, áudios, PDFs, bases de dados e resultados de busca."
 ---
 
 # Embeds Reference

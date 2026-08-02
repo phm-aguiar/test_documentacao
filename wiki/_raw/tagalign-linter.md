@@ -1,5 +1,5 @@
 ---
-resumo: "Guia para o linter tagalign de golangci-lint, explicando suas configurações e opções."
+resumo: "O linter `tagalign` verifica e formata as tags de estrutura em Go, alinhando, ordenando e organizando-as conforme as configurações definidas."
 ---
 
 # tagliatelle

@@ -1,5 +1,5 @@
 ---
-resumo: "O artigo documenta 6 sistemas de AI agentic em produção, identificando e explicando 4 padrões principais de falhas que foram corrigidos: malformação de chamadas de ferramentas, loops infinitos de planejamento, cascatas de erro e estouro de contexto. Oferecem soluções testadas em produção, como schemas JSON rigorosos e limites rígidos em loops de planejamento."
+resumo: "O artigo documenta soluções em produção para 6 sistemas de IA agentic, identificando e corrigindo 23 falhas com 4 padrões principais: tool calls malformados, loops infinitos, cascatas de erro e estouro de contexto. As principais contribuições incluem schemas JSON rigorosos, limites de step em código, taxonomia de erros tipada e tracing completo."
 ---
 
 # Agentic AI in Production: Tool-Calling, Planning, Recovery

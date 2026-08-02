@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo aborda como usar hooks no Playwright-BDD para executar código antes de cada etapa em um teste."
+resumo: "O conceito principal do texto é o 'BeforeStep' em Playwright-BDD, que executa uma função antes de cada passo (step) de teste. Essa função pode ser aplicada a todos os passos ou filtrada por tags específicas para cenários ou características."
 ---
 
 ## Step Hooks

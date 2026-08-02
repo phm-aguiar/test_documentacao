@@ -1,5 +1,5 @@
 ---
-resumo: "Guia completo para usar e configurar o golangci-lint, um runner rápido de linters para Go."
+resumo: "golangci-lint é uma ferramenta rápida para rodar analisadores estáticos em projetos Go, oferecendo integração com editores e CI, além de recursos como configuração avançada, lidagem com falsos positivos e suporte para novos linters."
 ---
 
 # golangci-lint

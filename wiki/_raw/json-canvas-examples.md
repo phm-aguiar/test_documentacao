@@ -1,5 +1,5 @@
 ---
-resumo: "Arquivo que contém exemplos de uso do JSON Canvas, incluindo um exemplo simples com texto e conexões, bem como um projeto de painel com grupos."
+resumo: "O texto apresenta exemplos completos de uso do JSON Canvas, um formato para representar diagramas e organogramas. Os exemplos incluem diagramas simples com texto e conexões, bem como painéis de projeto organizados em grupos."
 ---
 
 # JSON Canvas Complete Examples

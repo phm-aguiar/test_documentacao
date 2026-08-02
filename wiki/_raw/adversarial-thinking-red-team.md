@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo explica a estratégia de pensamento adversário e red teaming para identificar fraquezas em sistemas antes que os inimigos o façam, utilizando o modelo RED (Recognize, Evaluate, Draw conclusions) e metodologias modernas de red teaming."
+resumo: "O red teaming é uma abordagem de pensamento adversarial que simula ataques para identificar vulnerabilidades, além da segurança, aplicável a competidores, usuários insatisfeitos e outros desafios. O RED Model, baseado no U.S. Army Applied Critical Thinking Handbook, oferece um guia tridimensional para analisar possíveis ameaças."
 ---
 
 ## Core Principle

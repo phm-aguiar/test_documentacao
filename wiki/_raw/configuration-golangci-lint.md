@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre a configuração do GolangCI-Lint, explicando como ele prioriza opções de linha de comando e onde buscar arquivos de configuração."
+resumo: "O GolangCI-Lint lida com configurações de dois locais: arquivos de configuração e opções da linha de comando. As opções da linha de comando têm prioridade sobre as do arquivo de configuração. O arquivo de configuração pode ser localizado em vários caminhos, começando pelo diretório atual até o diretório raiz ou na home directory do usuário. As opções dentro do arquivo são idênticas às opções da linha de comando."
 ---
 
 ## Table of Contents

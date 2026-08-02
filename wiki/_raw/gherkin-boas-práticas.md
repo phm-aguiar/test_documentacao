@@ -1,44 +1,11 @@
 ---
-resumo: "Guia completo sobre boas práticas em Gherkin, incluindo anti-patterns e dicas de revisão."
+resumo: "O Gherkin é uma linguagem de especificação por exemplo que ajuda os desenvolvedores e stakeholders a entenderem facilmente requisitos de negócio. A Regra de Ouro do Gherkin sugere escrever cenários em português claro, evitando termos técnicos desnecessários e focando na compreensão do negócio."
 ---
 
 # Gherkin — Boas Práticas
 
 > *Escreva cenários que qualquer pessoa do negócio consiga ler. Gherkin é especificação por exemplo — a clareza vem primeiro.*
 
----
-base_confidence: 0.5
-
-## Índice
-
-1. [Uma Regra de Ouro](#1-uma-regra-de-ouro)
-2. [Boas Práticas Essenciais](#2-boas-práticas-essenciais)
-   - [Um Comportamento por Cenário](#um-comportamento-por-cenário)
-   - [3 a 5 Passos por Cenário](#3-a-5-passos-por-cenário)
-   - [Nomes Descritivos](#nomes-descritivos)
-   - [Background para Configuração Compartilhada](#background-para-configuração-compartilhada)
-   - [Scenario Outline para Variações de Dados](#scenario-outline-para-variações-de-dados)
-   - [Rules para Agrupar Cenários Relacionados](#rules-para-agrupar-cenários-relacionados)
-   - [Tags com Propósito](#tags-com-propósito)
-   - [Then Observa Resultados, Não Internos](#then-observa-resultados-não-internos)
-3. [Anti-Patterns Comuns](#3-anti-patterns-comuns)
-   - [Linguagem Técnica nos Passos](#linguagem-técnica-nos-passos)
-   - [Cenários Dependentes](#cenários-dependentes)
-   - [Testar Implementação, Não Comportamento](#testar-implementação-não-comportamento)
-   - [Passos Vagos](#passos-vagos)
-   - [Passos em Excesso](#passos-em-excesso)
-   - [Misturar Setup e Ação no Given/When](#misturar-setup-e-ação-no-givenwhen)
-   - [Arquivos de Feature Sobrecarregados](#arquivos-de-feature-sobrecarregados)
-   - [Given com Asserções (Assertion-Heavy Given)](#given-com-asserções-assertion-heavy-given)
-   - [Perspectiva Inconsistente](#perspectiva-inconsistente)
-   - [Dados Genéricos ou sem Significado](#dados-genéricos-ou-sem-significado)
-   - [Futuro em Vez de Presente](#futuro-em-vez-de-presente)
-   - [Acoplamento com UI](#acoplamento-com-ui)
-4. [Estilo Declarativo vs Imperativo](#4-estilo-declarativo-vs-imperativo)
-5. [Dicas de Revisão](#5-dicas-de-revisão)
-6. [Checklist Rápido](#6-checklist-rápido)
-
----
 base_confidence: 0.5
 
 ## 1. Uma Regra de Ouro
@@ -65,43 +32,6 @@ Then o produto deve aparecer como "Fora de estoque" na página do catálogo
 
 > A Regra de Ouro do Gherkin é simples: **trate os outros leitores como você gostaria de ser tratado.** Crie arquivos de feature que todos consigam compreender facilmente.
 
----
-base_confidence: 0.5
-
-## 2. Boas Práticas Essenciais
-
-### Um Comportamento por Cenário
-
-Cada cenário deve verificar **exatamente um caminho** através da funcionalidade. Se você se pegar escrevendo "e também verifica…" no nome do cenário, divida-o.
-
-**Fazendo demais:** ❌
-
-```gherkin
-Scenario: Cliente adiciona item ao carrinho e vê totais atualizados e pode removê-lo
-  Given um cliente logado na página do produto
-  When ele adiciona "Tábua de Corte de Bambu" ao carrinho
-  Then o carrinho deve conter 1 item
-  And o subtotal deve mostrar R$ 124,99
-  And o ícone do carrinho deve mostrar contagem 1
-  And ele deve poder clicar em "Remover"
-  And após remover o carrinho deve estar vazio
-```
-
-**Focado:** ✅
-
-```gherkin
-Scenario: Contagem do carrinho atualiza ao adicionar um produto
-  Given um cliente logado na página do produto
-  When ele adiciona "Tábua de Corte de Bambu" ao carrinho
-  Then o ícone do carrinho deve mostrar contagem 1
-
-Scenario: Cliente remove um item do carrinho
-  Given um cliente logado com "Tábua de Corte de Bambu" no carrinho
-  When ele remove o item
-  Then o carrinho deve estar vazio
-```
-
----
 base_confidence: 0.5
 
 ### 3 a 5 Passos por Cenário
@@ -116,32 +46,6 @@ A média ideal: **1-2 `Given`, 1 `When`, 1-2 `Then`.** Se um cenário precisa de
 | Múltiplas ações num cenário | Dividir em cenários separados |
 | Asserções de outro cenário | Mover para o cenário correto |
 
----
-base_confidence: 0.5
-
-### Nomes Descritivos
-
-O nome deve contar o que acontece **sem ler os passos**. Um bom teste: alguém consegue ler os nomes num relatório de testes e entender o que quebrou?
-
-**Muito vago:** ❌
-
-```gherkin
-Scenario: Entrada inválida
-Scenario: Caso de teste 4
-Scenario: Erro
-```
-
-**Descritivo:** ✅
-
-```gherkin
-Scenario: Assinante com cartão vencido é solicitado a atualizar seus dados
-Scenario: Resultados da busca são filtrados quando uma categoria é selecionada
-Scenario: Gerente de depósito não pode excluir uma localização que contém estoque
-```
-
-> **Padrão recomendado:** `[Ator] [ação/condição] [resultado]`
-
----
 base_confidence: 0.5
 
 ### Background para Configuração Compartilhada
@@ -165,29 +69,6 @@ Scenario: Membro renova um empréstimo que vence amanhã
 
 > Mantenha o `Background` curto — idealmente **abaixo de 4 passos**. Se precisar de um background longo, talvez o arquivo de feature esteja cobrindo áreas demais.
 
----
-base_confidence: 0.5
-
-### Scenario Outline para Variações de Dados
-
-Quando o mesmo fluxo se aplica a múltiplas entradas, use `Scenario Outline` com uma tabela `Examples` em vez de duplicar cenários.
-
-```gherkin
-Scenario Outline: Faixa de desconto é aplicada com base no valor do carrinho
-  Given um carrinho com subtotal de <subtotal>
-  When o cliente prossegue para o checkout
-  Then o desconto aplicado deve ser <desconto>
-
-  Examples:
-    | subtotal  | desconto |
-    | R$ 150,00 | 0%       |
-    | R$ 250,00 | 5%       |
-    | R$ 500,00 | 10%      |
-```
-
-> ⚠️ Evite usar `Scenario Outline` apenas para variar dados de teste quando os valores **não representam regras de negócio distintas**. Use-o quando as variações testam casos significativamente diferentes.
-
----
 base_confidence: 0.5
 
 ### Rules para Agrupar Cenários Relacionados
@@ -214,24 +95,6 @@ Feature: Devolução de itens
       ...
 ```
 
----
-base_confidence: 0.5
-
-### Tags com Propósito
-
-Tags ajudam a organizar e filtrar execuções de teste. Use-as de forma consistente.
-
-| Tag | Propósito |
-|---|---|
-| `@smoke` | Caminho crítico, executa em todo build |
-| `@wip` | Trabalho em andamento, ainda não passa |
-| `@slow` | Execução longa, roda separadamente |
-| `@critical` | Cenários de alta prioridade para o negócio |
-| `@regression` | Suíte completa de regressão |
-
-> Siga as convenções de tagging já existentes no projeto. Se não houver, estabeleça-as cedo e documente-as.
-
----
 base_confidence: 0.5
 
 ### Then Observa Resultados, Não Internos
@@ -256,31 +119,6 @@ Then o carrinho do cliente deve estar vazio
 
 > Se você precisa verificar estado interno, considere se essa verificação pertence a um **teste unitário** em vez de um cenário Gherkin.
 
----
-base_confidence: 0.5
-
-## 3. Anti-Patterns Comuns
-
-### Linguagem Técnica nos Passos
-
-**Problema:** Passos escritos com conceitos de código (nomes de classes, métodos HTTP, SQL, APIs internas) acoplam a especificação à implementação. Quando a implementação muda, os cenários quebram mesmo que o comportamento permaneça o mesmo.
-
-❌ **Ruim:**
-```gherkin
-Given o ReservationManager é inicializado com um MockCalendarAdapter
-When PUT /api/v2/bookings/42 é chamado com body {"date": "2024-09-14"}
-Then a linha em `bookings` tem confirmed = true
-```
-
-✅ **Melhor:**
-```gherkin
-Given um cliente com uma reserva futura
-When ele altera a data para "14 de Setembro"
-Then a reserva deve ser atualizada
-And ele deve ver um resumo de confirmação
-```
-
----
 base_confidence: 0.5
 
 ### Cenários Dependentes
@@ -310,32 +148,6 @@ Scenario: Vendedor edita o preço de um anúncio existente
 
 > Cada cenário deve configurar **suas próprias pré-condições** nos passos `Given`.
 
----
-base_confidence: 0.5
-
-### Testar Implementação, Não Comportamento
-
-**Problema:** Cenários que descrevem **como** o sistema funciona internamente em vez de **o que** ele faz para o usuário. Viram uma carga de manutenção quando a implementação refatora.
-
-❌ **Ruim:**
-```gherkin
-Scenario: Índice de busca é reconstruído após atualização de produto
-  Given um produto com título "Luminária Azul" indexado no Elasticsearch
-  When o título do produto é alterado para "Luminária Marinha"
-  Then uma requisição PUT para /indexes/products/42 deve ser disparada
-  And o documento do índice deve conter título "Luminária Marinha"
-```
-
-✅ **Melhor:**
-```gherkin
-Scenario: Título de produto atualizado aparece nos resultados de busca
-  Given um produto intitulado "Luminária Azul" disponível no catálogo
-  When o título do produto é atualizado para "Luminária Marinha"
-  Then buscar por "Luminária Marinha" deve retornar o produto
-  And buscar por "Luminária Azul" não deve retornar resultados
-```
-
----
 base_confidence: 0.5
 
 ### Passos Vagos
@@ -358,34 +170,6 @@ Then ele deve ver "Sua conta precisa estar em situação regular para publicar a
 
 > Nomeie passos para descrever um **estado ou ação específica e observável**. Evite "a coisa", "ele", "o estado", "funciona corretamente".
 
----
-base_confidence: 0.5
-
-### Passos em Excesso
-
-**Problema:** Cenários com 8, 10 ou mais passos estão fazendo demais. São difíceis de ler, manter, e quando falham é difícil identificar qual passo revelou o problema.
-
-❌ **Ruim:**
-```gherkin
-Scenario: Cliente completa o onboarding
-  Given o assistente de onboarding
-  And o cliente insere o nome da empresa
-  And ele faz upload de um logotipo
-  And ele clica em Próximo
-  And ele escolhe seu setor
-  And ele clica em Próximo
-  And ele insere o endereço de cobrança
-  And ele clica em Próximo
-  And ele adiciona um método de pagamento
-  And ele clica em Finalizar
-  Then ele deve ver o painel principal
-  And a lista de verificação deve mostrar 100% completo
-  And ele deve receber um e-mail de boas-vindas
-```
-
-✅ **Melhor:** Divida em cenários focados, cada um cobrindo um estágio do fluxo. Use `Background` para setup compartilhado. Use `Scenario Outline` se a mesma validação se aplica a múltiplos campos.
-
----
 base_confidence: 0.5
 
 ### Misturar Setup e Ação no Given/When
@@ -410,24 +194,6 @@ Scenario: Cliente vê histórico de reservas após fazer uma reserva
 
 > `Given` **configura o estado**. `When` **descreve a única ação** sendo testada.
 
----
-base_confidence: 0.5
-
-### Arquivos de Feature Sobrecarregados
-
-**Problema:** Um único arquivo `.feature` cobrindo comportamentos não relacionados, ou dezenas de cenários espalhados por muitas regras de negócio diferentes.
-
-**Sinais de arquivo sobrecarregado:**
-- A descrição da `Feature` é muito genérica ("Gestão de produtos", "Reservas")
-- O arquivo tem **20+ cenários**
-- Cenários no arquivo não têm nada em comum entre si
-- Múltiplos blocos `Rule` que poderiam ser features separadas
-
-✅ **Melhor:** Divida em arquivos `.feature` separados por área de negócio. Exemplo: `catalogo/criacao-anuncios.feature`, `catalogo/visibilidade-anuncios.feature`, `catalogo/precificacao.feature`.
-
-> É comum ver **5 a 20 cenários por Feature**. Acima de 20, considere dividir.
-
----
 base_confidence: 0.5
 
 ### Given com Asserções (Assertion-Heavy Given)
@@ -451,30 +217,6 @@ Then o ingresso deve ser emitido
 
 > Mantenha o `Given` focado: descreva o **estado do mundo no início do cenário**, não asserções sobre ele.
 
----
-base_confidence: 0.5
-
-### Perspectiva Inconsistente
-
-**Problema:** Misturar primeira pessoa ("eu") e terceira pessoa ("o administrador") no mesmo arquivo ou cenário cria confusão sobre quem é o ator.
-
-❌ **Ruim:**
-```gherkin
-Given estou logado
-When o administrador cria uma conta
-Then devo ver uma confirmação
-```
-
-✅ **Melhor:**
-```gherkin
-Given Alice está logada como administradora
-When Alice cria uma nova conta de usuário
-Then o novo usuário recebe um e-mail de boas-vindas
-```
-
-> Escolha **terceira pessoa com nomes concretos** (Alice, José, etc.) e seja consistente.
-
----
 base_confidence: 0.5
 
 ### Dados Genéricos ou sem Significado
@@ -497,24 +239,6 @@ When o usuário adiciona ambos os produtos ao carrinho
 Then o total do carrinho é R$ 159,98
 ```
 
----
-base_confidence: 0.5
-
-### Futuro em Vez de Presente
-
-**Problema:** Comportamentos são aspectos **presentes** do sistema, não previsões futuras.
-
-❌ **Ruim:**
-```gherkin
-Then a mensagem de confirmação **será** exibida
-```
-
-✅ **Melhor:**
-```gherkin
-Then a mensagem de confirmação **é** exibida
-```
-
----
 base_confidence: 0.5
 
 ### Acoplamento com UI
@@ -540,45 +264,6 @@ Scenario: Usuário filtra produtos por preço
   Then apenas produtos entre R$ 250 e R$ 500 são exibidos
 ```
 
----
-base_confidence: 0.5
-
-## 4. Estilo Declarativo vs Imperativo
-
-### Imperativo (❌ Evitar)
-
-Testes imperativos comunicam detalhes e são fortemente atrelados à mecânica da UI atual, exigindo mais trabalho de manutenção. Qualquer mudança na implementação exige atualizar os testes.
-
-```gherkin
-Scenario: Usuário faz login
-  Given estou na página de login
-  When digito "usuario@exemplo.com" no campo de e-mail
-    And digito "senha123" no campo de senha
-    And pressiono o botão "Enviar"
-  Then vejo "Bem-vindo" na página inicial
-```
-
-### Declarativo (✅ Preferido)
-
-O estilo declarativo descreve o **comportamento da aplicação**, não os detalhes de implementação. Cenários declarativos funcionam melhor como "documentação viva" e ajudam a focar no valor que o cliente está obtendo.
-
-```gherkin
-Scenario: Usuário faz login com sucesso
-  Given Alice tem uma conta válida
-  When Alice faz login com credenciais válidas
-  Then Alice vê seu painel personalizado
-```
-
-### A Diferença Fundamental
-
-| Estilo | Foco | Exemplo | Manutenção |
-|---|---|---|---|
-| **Imperativo** | **Como** o sistema implementa | "clica no botão", "digita no campo" | Alta — quebra com mudanças de UI |
-| **Declarativo** | **O que** o sistema faz | "faz login", "aplica filtro" | Baixa — isolado da implementação |
-
-> **Pergunte-se:** Este cenário descreve o comportamento esperado ou os detalhes de como ele é implementado? Se a resposta for "detalhes de implementação", reescreva.
-
----
 base_confidence: 0.5
 
 ## 5. Dicas de Revisão
@@ -623,29 +308,6 @@ Ao revisar cenários Gherkin — seus ou de outras pessoas — use estas pergunt
 - [ ] Os passos estão no estilo declarativo (comportamento) ou imperativo (cliques, digitação)?
 - [ ] Um iniciante no projeto entenderia o valor de negócio do cenário?
 
----
-base_confidence: 0.5
-
-## 6. Checklist Rápido
-
-```markdown
-- [ ] Nome descritivo seguindo o padrão [Ator] [ação] [resultado]
-- [ ] Um comportamento por cenário
-- [ ] 3-5 passos (Given 1-2, When 1, Then 1-2)
-- [ ] Setup compartilhado em Background (máx. 4 passos)
-- [ ] Variações de dados em Scenario Outline
-- [ ] Regras de negócio agrupadas com Rule
-- [ ] Tags consistentes (@smoke, @wip, @critical, etc.)
-- [ ] Then observa resultados — não internos
-- [ ] Linguagem de negócio, não técnica
-- [ ] Cenários independentes (sem ordem de execução)
-- [ ] Estilo declarativo (o quê), não imperativo (como)
-- [ ] Presente, não futuro
-- [ ] Dados significativos e realistas
-- [ ] Perspectiva consistente em terceira pessoa
-```
-
----
 base_confidence: 0.5
 
 > **Lembre-se:** BDD é uma prática de **colaboração** primeiro. Escreva cenários **com** as partes interessadas do negócio, não **para** elas. Trate seus arquivos `.feature` como **documentação viva** — mantenha-os atualizados conforme o sistema evolui.

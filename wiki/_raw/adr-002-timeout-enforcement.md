@@ -1,5 +1,5 @@
 ---
-resumo: "Documentação sobre a implementação de mecanismos de timeout e fallback em um sistema de agentes (LATTE), com foco em garantir o progresso do pipeline mesmo em casos de falha."
+resumo: "O ADR-002 implementa um sistema de timeout para o dispatcher e um heartbeat como fallback, combinando timeout preventivo com uma segurança reativa. Isso evita bloqueios de workers downstream e permite uma degradação graciosa no pipeline."
 ---
 
 # ADR-002: Timeout Enforcement — Timeouts por agente, fallback, graceful degradation

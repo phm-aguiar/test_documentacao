@@ -1,5 +1,5 @@
 ---
-resumo: "Guia para implementação de modelos GORM em Go, incluindo estruturação e padrões recomendados."
+resumo: "O texto explica como criar modelos de persistência usando o GORM em Go, incluindo diretrizes sobre a estrutura dos arquivos, nomenclatura e métodos necessários. Também descreve convenções para IDs, chaves primárias, campos de tempo e tipos de dados."
 ---
 
 # Go GORM Model

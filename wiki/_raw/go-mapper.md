@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como implementar mappers em Go, incluindo padrões de design e exemplos práticos."
+resumo: "O Go Mapper é uma ferramenta para geração de funções de mapeamento puras em arquitetura modular em GO, usadas para converter entre diferentes representações estruturais de dados em camadas diferentes do sistema."
 ---
 
 # Go Mapper

@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre padrões e boas práticas para implementação de WebSocket em Go usando a biblioteca gorilla/websocket."
+resumo: "O pacote `gorilla/websocket` é a biblioteca WebSocket oficial em Go, conhecida por sua velocidade, testes robustos e conformidade com o RFC 6455. Oferece funcionalidades como atualização de conexão HTTP para WebSocket, envio e recebimento de mensagens, além de métodos para manipular JSON e configurar prazos de leitura e escrita."
 ---
 
 # Go WebSocket Core (gorilla/websocket)

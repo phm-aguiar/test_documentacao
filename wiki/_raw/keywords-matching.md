@@ -1,5 +1,5 @@
 ---
-resumo: "Explica como, por padrão, os keywords (como 'Given', 'When' e 'Then') não são considerados na correspondência com os passos do cenário. No entanto, desde a versão 8 do Playwright-BDD, é possível restringir esse comportamento e exigir que os keywords sejam correspondidos."
+resumo: "A opção 'matchKeywords' em Playwright-BDD v8 permite que os passos de cenário sejam correspondidos com as definições de etapas apenas se o keyword estiver presente, além da expressão regular da etapa."
 ---
 
 ## Keywords matching

@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo discute a implementação de sistemas multi-agente em produção, abordando failure propagation, padrões de orquestração e quando não é recomendável usar essa abordagem."
+resumo: "Multi-Agent AI Systems são necessários quando um único agente não é suficiente para resolver problemas complexos devido a limitações como contexto overflow, bottlenecks sequenciais e conflitos de papéis. Existem três padrões de orquestração: Pipeline (sequencial), Supervisor (coordenador e especialistas) e Parallel Fan-Out (paralelo e mescla). A LATTE aprendeu lições práticas sobre a propagação de falhas, explosão de custos e saturação do contexto do coordenador."
 ---
 
 # Multi-Agent AI Systems: When One Agent Isn't Enough

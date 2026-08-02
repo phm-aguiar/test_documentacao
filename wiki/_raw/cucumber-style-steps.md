@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como usar o estilo Cucumber em testes com Playwright, focando no uso de fixtures e World."
+resumo: "O conceito principal é a adoção de uma abordagem Cucumber-style em testes com Playwright, onde as definções de passos usam um objeto `World` como fixture do teste para interagir com o navegador e não recebem parâmetros personalizados como primeiro argumento. O `World` em Playwright é uma instância de teste que pode ser estendida e usada globalmente em todas as definções de passos."
 ---
 
 ## Cucumber-style steps

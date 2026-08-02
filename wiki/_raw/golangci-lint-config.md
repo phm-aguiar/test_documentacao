@@ -1,5 +1,5 @@
 ---
-resumo: "Configuração do linter golangci-lint para o projeto Uber Go Style Guide."
+resumo: ".golangci.yml é um arquivo de configuração para o linter golangci-lint, que automatiza a verificação estática de código em projetos Go."
 ---
 
 ## Files

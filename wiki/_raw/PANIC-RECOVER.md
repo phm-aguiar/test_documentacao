@@ -1,4 +1,4 @@
 ---
-resumo: "Sem resumo"
+resumo: "Não foi fornecido nenhum texto para análise."
 ---
 

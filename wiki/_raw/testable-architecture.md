@@ -1,5 +1,5 @@
 ---
-resumo: "Esta página de conhecimento explica o conceito de arquitetura testável, que permite realizar testes rápidos e confiáveis para software. A arquitetura testável facilita a decuplificação dos componentes do sistema, permitindo testes em diferentes níveis com maior eficiência."
+resumo: "O texto destaca a importância da velocidade nos testes de desenvolvimento para fornecer feedback rápido, independentemente do nível de complexidade, e aborda os princípios de testabilidade, como decupling do código de negócios da infraestrutura, e o uso de portas e adaptadores para facilitar o teste."
 ---
 
 ## Fast feedback

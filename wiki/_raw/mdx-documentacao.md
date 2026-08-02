@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como usar arquivos MDX em projetos React, incluindo passagem de props, componentes personalizados e layouts."
+resumo: "MDX é uma extensão do Markdown que permite a incorporação de JSX, permitindo a criação de componentes React diretamente no conteúdo do arquivo. Ele suporta props para passar dados e components personalizados, além de definições de layout."
 ---
 
 # Usando MDX

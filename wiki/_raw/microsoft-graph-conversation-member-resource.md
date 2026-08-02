@@ -1,5 +1,5 @@
 ---
-resumo: "Guia de referência para o recurso Microsoft Graph conversationMember, incluindo informações sobre membros em chats e canais, tipos de funções (proprietário/convidado) e detalhes específicos do tipo aadUserConversationMember."
+resumo: "O Microsoft Graph usa o recurso `conversationMember` para gerenciar membros em chats e canais, com papéis como 'owner' e 'guest', além de informações adicionais para usuários AAD."
 ---
 
 # Microsoft Graph — conversationMember Resource

@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento explica o padrão Hub para servidores WebSocket multi-cliente em Go, utilizando a biblioteca gorilla/websocket. Descreve uma arquitetura centralizada que serializa operações de clientes (registração, desregistração, broadcast), evitando panics concorrentes."
+resumo: "O Hub pattern é o padrão de produção para servidores WebSocket multi-clientes. Utiliza uma única goroutine para serializar todas as operações dos clientes (registrar, desregistrar, broadcast), evitando panics por escrita concorrente."
 ---
 
 # Go WebSocket Hub Pattern

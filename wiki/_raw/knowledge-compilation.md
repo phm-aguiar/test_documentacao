@@ -1,5 +1,5 @@
 ---
-resumo: "Explora a abordagem de compilação do modelo Wiki para gerenciamento de conhecimento, contrastando com o método de recuperação baseado em histórico."
+resumo: "O framework SDD utiliza um wiki para compilar e estruturar conhecimento permanentemente, resolvendo o problema de amnésia cross-sessão em agentes de IA. Este método economiza tokens em sessões futuras ao fornecer acesso rápido e interligado ao conhecimento já criado."
 ---
 
 # Wiki Model — Knowledge Management do Framework

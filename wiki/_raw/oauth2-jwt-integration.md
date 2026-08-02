@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo explora a integração do protocolo OAuth2 externo para autenticação e o mecanismo JWT interno para sessões no sistema, destacando suas responsabilidades distintas e como funcionam juntos."
+resumo: "OAuth2 é o protocolo de delegação de identidade externa, enquanto JWT é o mecanismo de sessão interna. A transição entre eles ocorre no callback /api/auth/42/callback."
 ---
 
 # OAuth2 × JWT

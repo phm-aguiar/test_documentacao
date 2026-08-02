@@ -1,5 +1,5 @@
 ---
-resumo: "Documentação sobre a metodologia de Desenvolvimento Guiado por Especificações (SDD), onde as especificações são a fonte primária e o código é gerado a partir delas."
+resumo: "O Spec-Driven Development (SDD) é uma abordagem onde os planos e especificações definem o código, em vez disso. O processo envolve uma série de etapas no pipeline, incluindo brainstorming para specs, geração de plano arquitetônico, criação de tarefas em DAG e coordenação direta com subagentes."
 ---
 
 # Spec-Driven Development (SDD)

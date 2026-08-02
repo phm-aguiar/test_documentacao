@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como configurar múltiplos projetos em Playwright-BDD, incluindo compartilhamento de arquivos de características e configuração individual."
+resumo: "O texto explica como usar Playwright-BDD com múltiplos projetos do Playwright, mostrando como configurar projetos com os mesmos ou diferentes arquivos de recursos e passos BDD."
 ---
 
 ## Projects

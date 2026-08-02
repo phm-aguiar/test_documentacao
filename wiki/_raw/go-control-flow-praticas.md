@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre boas práticas e regras de estilo em controle de fluxo em Go, incluindo uso de declarações condicionais e gerenciamento de erros."
+resumo: "Este texto explica as regras de controle de fluxo em Go, incluindo a declaração e reatribuição de variáveis, o conceito de sombração de variáveis e a utilização de `break` rotulado em loops."
 ---
 
 # Go Control Flow
@@ -7,53 +7,6 @@ resumo: "Guia sobre boas práticas e regras de estilo em controle de fluxo em Go
 > *Consulte SWITCH-PATTERNS para detalhes.*
 
 > *Consulte BLANK-IDENTIFIER para detalhes.*
-
----
-
-## If with Initialization
-
-`if` and `switch` accept an optional initialization statement. Use it to scope
-variables to the conditional block:
-
-```go
-if err := file.Chmod(0664); err != nil {
-    log.Print(err)
-    return err
-}
-```
-
-If you need the variable beyond a few lines after the `if`, declare it
-separately and use a standard `if` instead:
-
-```go
-x, err := f()
-if err != nil {
-    return err
-}
-// lots of code that uses x
-```
-
-## Indent Error Flow (Guard Clauses)
-
-When an `if` body ends with `break`, `continue`, `goto`, or `return`, omit the
-unnecessary `else`. Keep the success path unindented:
-
-```go
-f, err := os.Open(name)
-if err != nil {
-    return err
-}
-d, err := f.Stat()
-if err != nil {
-    f.Close()
-    return err
-}
-codeUsing(f, d)
-```
-
-Never bury normal flow inside an `else` when the `if` already returns.
-
----
 
 ## Redeclaration and Reassignment
 
@@ -89,59 +42,6 @@ var cancel func()
 ctx, cancel = context.WithTimeout(ctx, 3*time.Second)
 ```
 
----
-
-## For Loops
-
-Go's `for` is its only looping construct, unifying `while`, `do-while`, and
-C-style `for`:
-
-```go
-// Condition-only (Go's "while")
-for x > 0 {
-    x = process(x)
-}
-
-// Infinite loop
-for {
-    if done() { break }
-}
-
-// C-style three-component
-for i := 0; i < n; i++ { ... }
-```
-
-### Range
-
-`range` iterates over slices, maps, strings, and channels:
-
-```go
-for i, v := range slice { ... }   // index + value
-for k, v := range myMap { ... }   // key + value (non-deterministic order)
-for i, r := range "héllo" { ... } // byte index + rune (not byte)
-for v := range ch { ... }         // receives until channel closed
-```
-
-**Key rules:**
-- Range over strings yields **runes**, not bytes — `i` is the byte offset
-- Range over maps has **non-deterministic order** — don't rely on it
-- Use `_` to discard the index or value: `for _, v := range slice`
-
-### Parallel Assignment
-
-Go has no comma operator. Use parallel assignment for multiple loop variables:
-
-```go
-for i, j := 0, len(a)-1; i < j; i, j = i+1, j-1 {
-    a[i], a[j] = a[j], a[i]
-}
-```
-
-`++` and `--` are statements, not expressions — they cannot appear in parallel
-assignment.
-
----
-
 ## Switch: Labeled Break
 
 `break` inside a `switch` within a `for` loop only breaks the switch.
@@ -158,17 +58,6 @@ Loop:
 ```
 
 For type switches, see **go-interfaces**: Type Switch.
-
----
-
-## The Blank Identifier
-
-**Never discard errors carelessly** — a nil dereference panic may follow.
-
-Verify interface compliance at compile time: `var _ io.Writer = (*MyType)(nil)`.
-See **go-interfaces** for the interface satisfaction check pattern.
-
----
 
 ## Quick Reference
 

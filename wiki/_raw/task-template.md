@@ -1,5 +1,5 @@
 ---
-resumo: "Template para tarefas atômicas, incluindo detalhes sobre papel, dependências, paralelização e verificação."
+resumo: "O texto apresenta uma estrutura básica para um projeto ou tarefa técnica, incluindo descrições de subtarefas, detalhes de implementação e critérios de sucesso."
 ---
 
 ## Overview

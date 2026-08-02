@@ -1,5 +1,5 @@
 ---
-resumo: "Documentação sobre a orquestração de múltiplos agentes Claude Code em equipes, incluindo lista compartilhada de tarefas e modos in-process."
+resumo: "Claude Code — Agent Teams é um recurso experimental que permite a criação de equipes de agentes para trabalhos complexos que requerem discussão e colaboração. Ele oferece uma abordagem mais coletiva em comparação com os subagentes."
 ---
 
 # Claude Code — Agent Teams

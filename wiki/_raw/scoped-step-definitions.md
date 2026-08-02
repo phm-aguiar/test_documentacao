@@ -1,5 +1,5 @@
 ---
-resumo: "Explora como scoper definicoes de passos em projetos large utilizando o Playwright-BDD, permitindo uma maior unidade e organizacao."
+resumo: "O texto explica como lidar com conflitos de definição de passos em cenários Gherkin ao usar uma ferramenta de automação de testes. Para resolver o problema de múltiplas definições de passo correspondendo ao mesmo passo, é sugerido escopar as definições de passo usando rótulos (tags) associados aos recursos específicos."
 ---
 
 #### Example

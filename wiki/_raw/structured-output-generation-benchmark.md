@@ -1,5 +1,5 @@
 ---
-resumo: "Este estudo explora as capacidades de geração estruturada de modelos de linguagem (LLMs), focando na produção de saídas JSON válidas em conformidade com um esquema dado. O artigo propõe SchemaBench, uma ferramenta que analisa e avalia os LLMs usando mais de 40K esquemas JSON, revelando que os modelos mais recentes ainda enfrentam dificuldades para gerar strings JSON válidas."
+resumo: "Este estudo analisa as capacidades de geração estruturada de modelos linguísticos grandes (LLMs) para produzir saídas JSON válidas em relação a um esquema dado, explorando aspectos como compreensão de estrutura, escape e descrição natural. O SchemaBench foi proposto com 40K schemas JSON diferentes para avaliar as habilidades dos modelos em gerar respostas JSON válidas, encontrando que os LLMs mais recentes ainda enfrentam desafios nessa tarefa."
 ---
 
 ###### Abstract

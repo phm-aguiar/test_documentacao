@@ -1,5 +1,5 @@
 ---
-resumo: "Guia para implementação de use cases em Go, seguindo um padrão modular e orientado a portas."
+resumo: "O padrão Go UseCase é uma abordagem modular para implementar operações de negócios em Go, seguindo um padrão Execute. Ele inclui a criação de DTOs (Data Transfer Objects) separados para entradas e saídas, e utiliza portas para interagir com outras camadas do sistema."
 ---
 
 # Go UseCase

@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento descreve o formato de arquivo raw utilizado pela ferramenta `wiki-capture` em modo rápido. Explica a estrutura do frontmatter e as seções do corpo, como blocos de descobertas (findings) e gotchas."
+resumo: "O formato de arquivo `_raw/` é especificado para arquivos escritos pelo `wiki-capture` em modo rápido e é promovido por `/wiki-ingest`. Ele inclui frontmatter, um bloco de encontro para bugs e correções, gotchas e quirks da API, e como lidar com várias descobertas relacionadas em um único arquivo."
 ---
 
 # Raw File Format Reference
@@ -10,29 +10,6 @@ These files are designed to be promoted by `/wiki-ingest`.
 ## Frontmatter
 
 ```yaml
----
-title: "<Descriptive cluster title>"
-category: skills
-tags:
-  - topic/<primary-tech>
-  - <1-3 additional domain tags from vault taxonomy>
-summary: "<1–2 sentences, ≤200 chars — what is this finding about?>"
-tier: supporting
-related: []
-extends: null
-contradicts: null
-superseded_by: null
-capture_source: claude-session
-project: "<project name or null>"
-base_confidence: 0.75
-lifecycle: draft
-lifecycle_changed: <YYYY-MM-DD>
-provenance:
-  extracted: 0.85
-  inferred: 0.15
-sources:
-  - "<project> session (<YYYY-MM-DD>)"
----
 ```
 
 ## Body: Finding Block
@@ -71,31 +48,6 @@ For gotchas and API quirks (no traditional bug/fix arc):
 
 Omit sections that have nothing to say. Add a `**Notes:**` block at the end for caveats,
 related edge cases, or follow-up questions.
-
----
-
-## Provenance + Confidence Calibration
-
-Apply provenance markers inline per the `llm-wiki` convention:
-
-| Marker | When to use |
-|---|---|
-| *(none)* | Explicitly stated in the conversation |
-| `^[inferred]` | Synthesized or generalized beyond what was directly said |
-| `^[ambiguous]` | Uncertain, potentially incomplete, or contradicted elsewhere |
-
-Use the table below to set `base_confidence` and the `provenance` split:
-
-| Evidence strength | `extracted` | `inferred` | `base_confidence` |
-|---|---|---|---|
-| Build error + test pass | 0.90 | 0.10 | 0.80–0.90 |
-| Fix applied, appeared to work | 0.75 | 0.25 | 0.70–0.75 |
-| Discussed, not fully confirmed | 0.60 | 0.40 | 0.60 |
-| Reasoned from a single case | 0.50 | 0.50 | 0.55 |
-
-`extracted + inferred` should sum to 1.0 (or include a small `ambiguous` fraction if applicable).
-
----
 
 ## Multiple Findings in One File
 

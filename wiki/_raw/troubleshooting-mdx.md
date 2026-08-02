@@ -1,5 +1,5 @@
 ---
-resumo: "Guia oficial para resolver problemas de integração, uso e escrita em MDX, incluindo ESM, erros de parsing JSX e migração de versões."
+resumo: "O texto trata sobre problemas e soluções comuns ao usar MDX (Markdown with JSX), incluindo integração, uso da API, escrita em sintaxe MDX e erros de parsing."
 ---
 
 # Troubleshooting MDX

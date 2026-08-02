@@ -1,5 +1,5 @@
 ---
-resumo: "Descreve como configurar e usar o suporte a localização em testes BDD com Playwright."
+resumo: "O Cucumber suporta múltiplos idiomas para features, que podem ser definidos globalmente na configuração ou localmente em cada arquivo de feature usando a diretiva `# language`."
 ---
 
 ## Localization

@@ -1,5 +1,5 @@
 ---
-resumo: "O documento descreve um modelo de gráfico de coordenação, apresentando metadados e uma tabela de tarefas relacionadas a um processo específico."
+resumo: "O texto descreve um gráfico de coordenação (Coordination Graph) que é uma ferramenta utilizada para gerenciar e monitorar tarefas em sistemas distribuídos. Ele inclui informações sobre o status das tarefas, a taxa de conclusão e métricas importantes como a quantidade de operações realizadas."
 ---
 
 # Coordination Graph — Feature `{{FEATURE_ID}}`
@@ -11,25 +11,6 @@ resumo: "O documento descreve um modelo de gráfico de coordenação, apresentan
 > **Total de nós:** {{TOTAL_NODES}} | **Total de arestas:** {{TOTAL_EDGES}}
 > **Rounds executados:** {{TOTAL_ROUNDS}} / {{MAX_ROUNDS}} | **Taxa de conclusão:** {{COMPLETION_RATE}}%
 
----
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-
-## 📋 Metadados
-
-| Campo | Valor |
-|-------|-------|
-| `feature_id` | `{{FEATURE_ID}}` |
-| `date` | {{DATE}} |
-| `total_rounds` | {{TOTAL_ROUNDS}} |
-| `completion_rate` | {{COMPLETION_RATE}}% |
-| `lead` | `{{LEAD_AGENT}}` |
-| `workers` | {{WORKER_LIST}} |
-| `total_nodes` | {{TOTAL_NODES}} |
-| `total_edges` | {{TOTAL_EDGES}} |
-
----
 summary: "Knowledge page - summary pending"
 base_confidence: 0.5
 lifecycle: draft
@@ -43,37 +24,6 @@ lifecycle: draft
 {{/each}}
 | *(fim da tabela)* | — | — | — | — |
 
----
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-
-## 🌐 Grafo de Coordenação
-
-```
-{{ASCII_GRAPH}}
-```
-
-### Legenda de Status
-
-| Ícone | Status | Descrição |
-|-------|--------|-----------|
-| ✅ | `done` | Task concluída com sucesso pelo Worker |
-| 🔄 | `in_progress` | Worker está ativamente executando a task |
-| ⏳ | `pending` | Task criada, aguardando atribuição ou claim |
-| 📋 | `assigned` | Task atribuída a um Worker, execução ainda não iniciada |
-| ❌ | `released` | Task devolvida ao pool (straggler/timeout) |
-| 🔍 | `verified` | Task passou por verificação adicional de qualidade |
-
-### Convenções do Grafo ASCII
-
-- `[T001 ✅ done]` — nó raiz (sem dependências)
-- `  |-> [T003 🔄 in_progress]` — aresta de dependência (T003 depende de T001)
-- `  |-> [T004 ⏳ pending]` — múltiplos filhos sob o mesmo pai
-- Nós sem indentação são raízes do DAG
-- Cada nó aparece uma única vez (DAG, não árvore)
-
----
 summary: "Knowledge page - summary pending"
 base_confidence: 0.5
 lifecycle: draft
@@ -113,34 +63,6 @@ lifecycle: draft
 | Total de ações | {{TOTAL_ACTIONS}} | Soma de todas as operações registradas no histórico |
 | Taxa de conclusão | {{COMPLETION_RATE}}% | (done + verified) / total_nodes × 100 |
 
----
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-
-## 📜 Histórico de Operações
-
-> Timeline completa das operações executadas, organizada por round.
-
-{{#each rounds}}
-### Round {{round_number}}
-
-| Timestamp | Operador | Task ID | Agent | Detalhes |
-|-----------|----------|---------|-------|----------|
-{{#each operations}}
-| {{timestamp}} | `{{operator}}` | `{{task_id}}` | `{{agent}}` | {{details}} |
-{{/each}}
-
-**Resumo do Round {{round_number}}:**
-- Operações executadas: {{op_count}}
-- Tasks criadas: {{created_this_round}}
-- Tasks concluídas: {{completed_this_round}}
-- Tasks liberadas (release): {{released_this_round}}
-- Verificações spawnadas: {{verified_this_round}}
-
-{{/each}}
-
----
 summary: "Knowledge page - summary pending"
 base_confidence: 0.5
 lifecycle: draft

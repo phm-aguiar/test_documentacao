@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento aborda padrões e boas práticas para criar clientes WebSocket em Go usando a biblioteca gorilla/websocket. Inclui exemplos de um cliente básico e um cliente que se reconecta automaticamente."
+resumo: "O texto descreve dois exemplos de clientes WebSocket em Go: um cliente básico e um cliente que se reconecta automaticamente. O cliente básico realiza uma conexão única, enquanto o cliente de reconexão tenta manter a conexão aberta e reinicia a conexão em caso de falha, com um tempo de espera exponencial entre as tentativas."
 ---
 
 # Go WebSocket Client

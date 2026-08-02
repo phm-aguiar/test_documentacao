@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento descreve as dimensões que a habilidade `sdd-brainstorm` deve cobrir durante a entrevista com `AskUserQuestion`, incluindo regras gerais, perguntas-base, dicas de follow-up e critérios para considerar uma dimensão concluída."
+resumo: "Este documento descreve as dimensões necessárias para uma entrevista interativa sobre a skill `sdd-brainstorm`, incluindo regras de ordem, uso exclusivo de uma pergunta por chamada e transformação em múltipla escolha quando possível. As dimensões abordadas são o escopo da feature e cenários alternativos/edge cases."
 ---
 
 # Dimensões da Entrevista Interativa
@@ -17,28 +17,6 @@ e critérios de "pronto" para saber quando avançar.
   opções quando fizer sentido.
 - **Critério de pronto:** cada dimensão lista o que constitui "insumo suficiente".
 
----
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-
-## 1. Propósito (Purpose)
-
-**O que descobrir:** Qual problema resolve? Pra quem? Por que importa agora?
-
-**Perguntas-base:**
-- "Qual problema essa feature resolve?"
-- "Quem é o usuário/público-alvo?"
-- "Por que isso importa agora? O que muda se não fizermos?"
-
-**Follow-ups se vago:**
-- "Me dá um exemplo concreto de uso?"
-- "Sem essa feature, como o usuário resolve hoje?"
-
-**Pronto quando:** Dá pra responder "Essa feature resolve [problema X] para [público Y]
-porque [motivo Z]" em 2 frases.
-
----
 summary: "Knowledge page - summary pending"
 base_confidence: 0.5
 lifecycle: draft
@@ -58,27 +36,6 @@ lifecycle: draft
 **Pronto quando:** Tem lista de "dentro" com 2-5 itens e lista de "fora" com pelo
 menos 1 item explícito.
 
----
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-
-## 3. Comportamento Esperado (Happy Path)
-
-**O que descobrir:** O fluxo principal, passo a passo, do início ao fim.
-
-**Perguntas-base:**
-- "Me conta o passo a passo do caso principal: o usuário abre o app/sistema e..."
-- "O que o usuário vê/ouve/recebe em cada passo?"
-
-**Follow-ups se vago:**
-- "E depois desse passo, o que acontece?"
-- "Tem alguma tela, mensagem, ou resposta específica nesse ponto?"
-
-**Pronto quando:** Fluxo passo a passo cobre do início ao fim sem saltos lógicos.
-Mínimo 3 passos para features não triviais.
-
----
 summary: "Knowledge page - summary pending"
 base_confidence: 0.5
 lifecycle: draft
@@ -99,28 +56,6 @@ lifecycle: draft
 **Pronto quando:** Pelo menos 2 edge cases identificados com comportamento esperado
 definido para cada um.
 
----
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-
-## 5. Constraints (Restrições)
-
-**O que descobrir:** Limites técnicos, de tempo, budget, compliance.
-
-**Perguntas-base:**
-- "Tem limite de performance? (ex: 'tem que responder em menos de 200ms')"
-- "Tem restrição de tecnologia? (ex: 'tem que ser em Go', 'não pode usar banco externo')"
-- "Tem prazo? Budget?"
-
-**Follow-ups se vago:**
-- "Tem alguma regra de compliance ou segurança que se aplica?"
-- "Roda em algum ambiente específico? (browser, mobile, embedded)"
-
-**Pronto quando:** Constraints explícitas documentadas. Se não houver nenhuma,
-registre "Nenhuma constraint além das definidas em constitution.md".
-
----
 summary: "Knowledge page - summary pending"
 base_confidence: 0.5
 lifecycle: draft
@@ -141,23 +76,6 @@ lifecycle: draft
 Se o usuário não souber, sugira critérios padrão: "testes passam",
 "cenário principal funciona fim a fim".
 
----
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-
-## 7. Trade-offs e Abordagens (opcional, se houver escolha técnica)
-
-**O que descobrir:** O usuário já tem preferência técnica ou quer sugestões?
-
-**Perguntas-base:**
-- "Tem preferência de arquitetura ou padrão? (ex: REST vs GraphQL, SQL vs NoSQL)"
-- "Quer que eu sugira abordagens ou já tem uma em mente?"
-
-**Pronto quando:** Abordagem técnica está clara OU o agente vai propor 2-3 opções
-no Passo 4.
-
----
 summary: "Knowledge page - summary pending"
 base_confidence: 0.5
 lifecycle: draft

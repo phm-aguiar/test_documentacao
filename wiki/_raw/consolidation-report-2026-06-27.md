@@ -1,5 +1,5 @@
 ---
-resumo: "Relatório de consolidação gerado automáticamente em 2026-06-27 para corrigir links quebrados, referências cruzadas orfãs e outros erros de qualidade."
+resumo: "O relatório de consolidação destaca correções em links quebrados, referências cruzadas adicionadas e normalizações de tags, destacando melhorias em estados de ciclo de vida e confiança."
 ---
 
 # Consolidation Report — 2026-06-27

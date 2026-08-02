@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento descreve o mecanismo de autenticação JWT no sistema do 42 Chat, incluindo como são gerados e validados tokens JWT usando o HMAC-SHA256."
+resumo: "JWT é um mecanismo de autenticação usado no 42 Chat, geração e validação dos tokens são feitas pelo JWTManager, que usa HMAC-SHA256 e expiração de 12 horas. Os tokens contêm claims personalizados e padrões."
 ---
 
 # JWT (JSON Web Token)

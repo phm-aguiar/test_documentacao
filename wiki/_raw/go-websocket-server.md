@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como implementar um servidor WebSocket em Go usando o pacote gorilla/websocket."
+resumo: "Este texto demonstra como integrar um servidor WebSocket em Go usando frameworks populares como net/http, go-chi e gin. Cada exemplo mostra como configurar rotas, lidar com conexões WebSocket e implementar um hub para gerenciar as conexões."
 ---
 
 # Go WebSocket Server Integration

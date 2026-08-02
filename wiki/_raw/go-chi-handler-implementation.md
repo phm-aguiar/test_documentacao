@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo descreve como implementar handlers HTTP usando o Go Chi framework para uma back-end em Go."
+resumo: "O Go Chi Handler é uma implementação de manipuladores HTTP para backends Go, focado em REST operations e DTO mapping. Ele utiliza casos de uso e anotações Swagger para criar endpoints eficientes."
 ---
 
 # Go Chi Handler

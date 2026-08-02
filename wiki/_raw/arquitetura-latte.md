@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento explica a arquitetura LATTE, uma solução para engenharia de sistemas multi-agente em ambientes com restrições de RAM e orçamento. Inclui detalhes sobre AI FinOps, Sistemas Geração Aumentada por Recuperação híbridos, coreografia matemática através de DAGs e roteamento semântico para offloading."
+resumo: "A arquitetura LATTE é uma solução para escalabilidade da IA em limitados recursos, combinando AI FinOps, sistemas híbridos Geração Aumentada por Recuperação alimentados por SQLite, agentes direcionados por DAG e roteamento semântico com offloading."
 ---
 
 # **Arquitetura LATTE: Engenharia de Sistemas Multi-Agente Sob Restrições de RAM e Orçamento**

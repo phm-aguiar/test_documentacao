@@ -1,5 +1,5 @@
 ---
-resumo: "Guia para a implementação de testes de integração em Go usando padrões de suíte testify, incluindo dependências reais e cenários de teste abrangentes."
+resumo: "Os testes de integração em Go devem ser realizados usando padrões do pacote testify com dependências reais de banco de dados e infraestrutura. Eles são usados para testar use cases contra bancos de dados reais, verificar fluxos de ponta a ponta com infraestrutura real, e garantir que o estado do BD, efeitos colaterais e condições de erro sejam corretamente assertados."
 ---
 
 # Go Integration Tests

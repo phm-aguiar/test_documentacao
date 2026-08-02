@@ -1,5 +1,5 @@
 ---
-resumo: "gosec inspects Go source code for security issues using AST, SSA, and taint analysis, offering pattern-based rules and specific analyzers for common vulnerabilities."
+resumo: "O gosec é um ferramenta de análise de código-fonte para identificar problemas de segurança em projetos Go, examinando a representação AST e SSA do código. É essencial para serviços que lidam com entrada do usuário."
 ---
 
 # gosec — Go Security Checker
@@ -8,43 +8,11 @@ resumo: "gosec inspects Go source code for security issues using AST, SSA, and t
 
 **Repo**: [github.com/securego/gosec](https://github.com/securego/gosec)
 
----
-
-## Features
-
-- **Pattern-based rules** for detecting common security issues
-- **SSA-based analyzers** for type conversions, slice bounds, and crypto issues
-- **Taint analysis** for tracking data flow from user input to dangerous functions (SQL injection, command injection, path traversal, SSRF, XSS, log injection, SMTP injection, SSTI, unsafe deserialization, open redirect)
-
----
-
 ## Install
 
 ```bash
 go install github.com/securego/gosec/v2/cmd/gosec@latest
 ```
-
----
-
-## Quick Start
-
-```bash
-# Scan all packages in current module
-gosec ./...
-
-# Write JSON report
-gosec -fmt json -out results.json ./...
-
-# Write SARIF report for code scanning
-gosec -fmt sarif -out results.sarif ./...
-```
-
-### Exit Codes
-- `0` — scan finished without unsuppressed findings/errors
-- `1` — at least one unsuppressed finding or processing error
-- Use `-no-fail` to always return `0`
-
----
 
 ## Available Rules
 
@@ -58,35 +26,6 @@ gosec -fmt sarif -out results.sarif ./...
 | Go-specific | G6xx | Range aliasing, slice bounds |
 | Taint | G7xx | SQL injection, command injection, path traversal, SSRF, XSS |
 
----
-
-## Configuration
-
-```json
-{
-    "global": {
-        "nosec": "enabled",
-        "audit": "enabled"
-    },
-    "exclude-rules": [
-        {
-            "path": "cmd/.*",
-            "rules": ["G204", "G304"]
-        },
-        {
-            "path": "scripts/.*",
-            "rules": ["*"]
-        }
-    ]
-}
-```
-
-```bash
-gosec -conf config.json ./...
-```
-
----
-
 ## Annotating Code
 
 Suppress false positives with `#nosec`:
@@ -98,25 +37,6 @@ tr := &http.Transport{
     },
 }
 ```
-
----
-
-## GitHub Actions Integration
-
-```yaml
-name: Run Gosec
-on: [push, pull_request]
-jobs:
-  tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - uses: securego/gosec@master
-        with:
-          args: ./...
-```
-
----
 
 ## golangci-lint Integration
 

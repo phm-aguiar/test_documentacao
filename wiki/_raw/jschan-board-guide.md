@@ -1,5 +1,5 @@
 ---
-resumo: "Este guia explica como criar, listar, editar e deletar boards no jschan usando mongosh ou a skill claude 'jschan-forum-manager'."
+resumo: "O texto descreve como gerenciar boards no sistema jschan, incluindo operações como criar, listar, editar e deletar. Também explica o schema de dados do board e as URIs reservadas que não podem ser usadas como nome de board."
 ---
 
 # jschan — Guia de Operações

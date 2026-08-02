@@ -1,5 +1,5 @@
 ---
-resumo: "Biblioteca Go para gerenciamento de JSON Web Tokens, suportando vários algoritmos de assinatura e oferecendo funcionalidades como criação, validação e parsing de tokens."
+resumo: "Go JWT é uma biblioteca Go para manipulação de JSON Web Tokens (JWT), oferecendo suporte a diversos algoritmos de assinatura e implementando funções de geração, validação e parsing de tokens. A estrutura de um JWT inclui três partes: Header, Claims e Signature."
 ---
 
 # Go JWT (golang-jwt v5)

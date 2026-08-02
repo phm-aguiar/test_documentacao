@@ -1,5 +1,5 @@
 ---
-resumo: "Guia detalhado sobre as regras de atomicidade e formato DAG para geração de tarefas."
+resumo: "As regras de geração de tarefas com DAG especificam uma estrutura para tarefas atomicas, paralelas e formatadas como um grafo direcionado acíclico (DAG), garantindo dependências claras, numeração global sequencial e formato padronizado."
 ---
 
 # Regras de Geração de Tarefas com DAG (tasks.md)

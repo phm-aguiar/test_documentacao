@@ -1,5 +1,5 @@
 ---
-resumo: "Guia para implementar caches em Go, incluindo padrões de design e variações."
+resumo: "Go Cache é uma abordagem para implementar camadas de cache em aplicações Go, utilizando interfaces port e implementações baseadas em Redis. Define-se dois tipos principais de cache: boolean flag (para verificação de existência) e JSON data (para armazenamento de dados estruturados). A arquitetura segue um padrão de dois arquivos para cada cache, incluindo uma interface port e uma implementação específica."
 ---
 
 # Go Cache
@@ -42,92 +42,6 @@ Every cache requires exactly two files:
 4. Constructor (`NewXxxCache`)
 5. Methods (`Set`, `Get`, `Delete`)
 6. Helper methods (`buildKey`, `calculateTTL`)
-
----
-
-## Boolean Flag Cache
-
-Use when caching simple existence flags, presence checks, or rate limit states.
-
-- Store `"1"` as the value
-- Return `false, nil` when the key doesn't exist (not an error)
-
-### Port
-
-```go
-package ports
-
-import "context"
-
-// XxxCache describes ...
-type XxxCache interface {
-	Set(ctx context.Context, id uint64) error
-	Get(ctx context.Context, id uint64) (bool, error)
-	Delete(ctx context.Context, id uint64) error
-}
-```
-
-### Implementation
-
-```go
-package cache
-
-import (
-	"context"
-	"errors"
-	"fmt"
-	"time"
-
-	"github.com/cristiano-pacheco/bricks/pkg/redis"
-	"github.com/cristiano-pacheco/pingo/internal/modules/<module>/ports"
-	redislib "github.com/redis/go-redis/v9"
-)
-
-const (
-	entityCacheKeyPrefix = "entity_name:"
-	entityCacheTTL       = 10 * time.Minute
-)
-
-type EntityCache struct {
-	redisClient redis.UniversalClient
-}
-
-var _ ports.EntityCache = (*EntityCache)(nil)
-
-func NewEntityCache(redisClient redis.UniversalClient) *EntityCache {
-	return &EntityCache{
-		redisClient: redisClient,
-	}
-}
-
-func (c *EntityCache) Set(ctx context.Context, id uint64) error {
-	key := c.buildKey(id)
-	return c.redisClient.Set(ctx, key, "1", entityCacheTTL).Err()
-}
-
-func (c *EntityCache) Get(ctx context.Context, id uint64) (bool, error) {
-	key := c.buildKey(id)
-	result := c.redisClient.Get(ctx, key)
-	if err := result.Err(); err != nil {
-		if errors.Is(err, redislib.Nil) {
-			return false, nil
-		}
-		return false, err
-	}
-	return true, nil
-}
-
-func (c *EntityCache) Delete(ctx context.Context, id uint64) error {
-	key := c.buildKey(id)
-	return c.redisClient.Del(ctx, key).Err()
-}
-
-func (c *EntityCache) buildKey(id uint64) string {
-	return fmt.Sprintf("%s%d", entityCacheKeyPrefix, id)
-}
-```
-
----
 
 ## JSON Data Cache
 

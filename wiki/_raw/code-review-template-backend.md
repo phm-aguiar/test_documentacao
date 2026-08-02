@@ -1,5 +1,5 @@
 ---
-resumo: "Template para code review focado em riscos de backend e incidentes, com ênfase em segurança, consistência de dados e escalabilidade."
+resumo: "Este é um modelo de revisão técnica, com foco em identificar e documentar problemas críticos e de impacto alto que podem ocorrer no código ou sistema em produção. O objetivo principal é garantir que todas as questões potencialmente prejudiciais sejam resolvidas antes da liberação do produto."
 ---
 
 ## Overview

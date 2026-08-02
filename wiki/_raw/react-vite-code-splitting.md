@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento aborda 5 regras CRÍTICAS de code splitting para React + Vite, incluindo lazy loading baseado em rotas, uso estratégico de Suspense boundaries, imports dinâmicos para bibliotecas pesadas, e otimizações de carregamento de componentes não-crítiocs."
+resumo: "O texto explica como implementar o code splitting em React com Vite para melhorar o desempenho e a experiência do usuário, destacando duas regras principais: route-based lazy loading e strategic suspense boundaries."
 ---
 
 # React + Vite Code Splitting
@@ -201,4 +201,3 @@ function usePrefetchAfterIdle(preloadFns: Array<() => Promise<any>>, delay = 200
 ---
 
 ← Back to references/[[react-vite-performance|React + Vite Performance MoC]]
-

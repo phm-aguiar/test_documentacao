@@ -1,5 +1,5 @@
 ---
-resumo: "Metodologia pre-mortem para identificar falhas em planos usando pensamento de segunda ordem, invetindo a pergunta da probabilidade do sucesso para uma perspectiva baseada na possibilidade de falha."
+resumo: "O pre-mortem é uma técnica que invierte a pergunta, focando em 'o que pode errar' em vez de 'será que funcionará?'. Isso ajuda a superar o viés otimista e aumenta significativamente a identificação correta de falhas."
 ---
 
 ## Core Principle

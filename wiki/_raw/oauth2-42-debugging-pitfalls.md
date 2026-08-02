@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo descreve três problemas não-obvios relacionados à integração de OAuth2 com a 42 Intra, incluindo divergências no redirect_uri, sobrescrita de variáveis de ambiente em Docker Compose e invocação dupla do token exchange no React StrictMode."
+resumo: "Este texto explora três problemas comuns em debugging do OAuth2 na 42 Intra, incluindo divergências no `redirect_uri`, sobrescrita de variáveis de ambiente pelo shell em Docker Compose e a duplicação da invocação de token em React StrictMode."
 ---
 
 # OAuth2 42 Debugging Pitfalls

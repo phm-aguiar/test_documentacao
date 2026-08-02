@@ -1,5 +1,5 @@
 ---
-resumo: "Análise de como o claude Agent já implementa custo de tokens em USD e como o 42_Framework (LATTE) pode integrar com esse sistema existente."
+resumo: "O claude Agent tem um sistema de acompanhamento embutido de custo de tokens em USD, calculado por milhão de tokens e atualizado em tempo real para monitorar gastos."
 ---
 
 # Análise de Custo de Tokens — claude + 42_Framework
@@ -53,27 +53,6 @@ A cada chamada LLM:
 `claude config set display.show_cost true` → status bar mostra `~$0.05` por sessão.
 Slash command `/usage` → breakdown detalhado.
 
----
-base_confidence: 0.5
-
-## Descoberta 2: LATTE Tem Budget por Calls, Não por Custo Real
-
-O 42_Framework (LATTE Hardening, Feature 005) tem:
-
-| Mecanismo | O que faz |
-|-----------|-----------|
-| `max_llm_calls` | Budget por **número de chamadas** |
-| `is_budget_exhausted()` | Força finalização quando excede |
-| `metrics._compute_tokens_consumed()` | **Heurística**: ~2000 tokens/entrada |
-| `force_finalize()` | Marca tasks como `done` com `reason: budget_exhausted` |
-
-**Gap:** Não há tracking de:
-- Custo real em USD por sessão
-- Preço por modelo (GPT-4o vs GPT-4o-mini têm fator 33x de diferença)
-- Cache/reasoning tokens
-- Breakdown por modelo no G_final
-
----
 base_confidence: 0.5
 
 ## Descoberta 3: AgentOps Complementa com Self-Host Dashboard
@@ -94,88 +73,6 @@ AgentOps (https://github.com/AgentOps-AI/agentops) oferece:
 AgentOps usa a biblioteca **tokencost** (`model_prices.json`) como fonte de pricing,
 o claude usa seu próprio sistema com múltiplas fontes (API cost, docs, override).
 
----
-base_confidence: 0.5
-
-## Recomendação de Integração
-
-## Fase 1: LATTE Consumir claude Cost Tracking ✓ (Implementado)
-
-O LATTE roda **dentro do claude** — toda chamada LLM já passa por `estimate_usage_cost()`.
-O G_final agora tem `cost_*` fields no metadata propagados do claude.
-
-**O que foi implementado:**
-
-### `orchestrator.py` — CoordinationGraph
-- Metadados com `cost_estimated_usd`, `cost_status`, `cost_source`, `cost_pricing_version`
-- Tokens reais: `cost_total_tokens`, `cost_input_tokens`, `cost_output_tokens`, `cost_cache_tokens`
-- Breakdown por modelo: `cost_by_model`
-- Propriedades typesafe + setter para cada campo
-- Método `update_cost_data()` para propagar do claude Agent
-- `_force_finalize()` agora inclui cost data nas entries de histórico
-
-### `metrics.py` — `_compute_tokens_consumed()`
-- **Prioriza dados reais** se `metadata["cost_total_tokens"] > 0`
-- **Fallback** para heurística de ~2000 tokens/entrada se não houver dados reais
-- Retorna: `cost_estimated_usd`, `cost_status`, `cost_source`, `cost_input_tokens`, `cost_output_tokens`, `cost_cache_tokens`, `cost_by_model`
-- `tokens_per_entry` é `None` quando dados reais (vs inteiro na heurística)
-- Docstring atualizada
-
-### Uso
-```python
-# No orchestrator, após o run() — propagar custo do claude:
-graph.update_cost_data(
-    estimated_usd=agent.session_estimated_cost_usd,
-    status=agent.session_cost_status or "estimated",
-    source=agent.session_cost_source or "official_docs",
-    total_tokens=agent.session_input_tokens + agent.session_output_tokens,
-    input_tokens=agent.session_input_tokens,
-    output_tokens=agent.session_output_tokens,
-    cache_tokens=agent.session_cache_read_tokens,
-    by_model={"deepseek/deepseek-v4-flash": {"cost": 0.12, "tokens": 62100}},
-    pricing_version=agent.session_cost_pricing_version,
-)
-
-# Métricas refletem automaticamente:
-metrics = compute_coordination_metrics(G_final)
-print(metrics["tokens"]["cost_estimated_usd"])  # 0.15 (real)
-print(metrics["tokens"]["cost_source"])          # "official_docs"
-```
-
-### Fase 2: Budget Inteligente (Calls + Custo)
-
-```python
-# budget pode ser por calls OU por USD:
-max_cost_usd: Decimal = Decimal("0.50")  # $0.50 por execução
-if agent.session_estimated_cost_usd > max_cost_usd:
-    force_finalize(reason="cost_budget_exhausted")
-```
-
-### Fase 3: Relatório no G_final
-
-```python
-G_final["cost_analysis"] = {
-    "estimated_cost_usd": "0.15",
-    "tokens_total": 75420,
-    "by_model": {
-        "deepseek/deepseek-v4-flash": {
-            "calls": 12,
-            "cost_usd": "0.12",
-            "tokens": 62100,
-        },
-        "deepseek/deepseek-v4-pro": {
-            "calls": 3,
-            "cost_usd": "0.03",
-            "tokens": 13320,
-        },
-    },
-    "cost_status": "estimated",  # actual | estimated | included
-    "budget_usd": "0.50",
-    "budget_remaining": "0.35",
-}
-```
-
----
 base_confidence: 0.5
 
 ## Conclusão

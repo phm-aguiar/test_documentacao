@@ -1,5 +1,5 @@
 ---
-resumo: "A página descreve a arquitetura do golangci-lint, um executador rápido de analisadores Go."
+resumo: "O texto descreve um fluxo de execução para a ferramenta golangci-lint, que envolve inicialmente carregar pacotes, em seguida executar verificadores de código e finalmente realizar pós-processamento dos resultados."
 ---
 
 ## Table of Contents

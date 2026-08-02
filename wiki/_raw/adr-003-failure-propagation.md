@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento descreve a decisão adotada para propagar falhas entre subagentes em um sistema de orquestração, garantindo que os downstream workers estejam cientes da degradação do input e que as falhas sejam registradas no grafo de coordenação."
+resumo: "O documento ADR-003 discute a propagação de falhas em subagentes para o orchestrator, implementando uma abordagem onde as falhas são acumuladas e não levantadas como exceções. Isso permite que os trabalhadores downstream decidam continuamente ou pular, mantendo a resiliência do sistema e transmitindo claramente quais tarefas falharam."
 ---
 
 # ADR-003: Failure Propagation — Como falhas em subagentes propagam para o orchestrator

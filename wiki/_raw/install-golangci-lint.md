@@ -1,5 +1,5 @@
 ---
-resumo: "Guia de instalação do golangci-lint, focado em ci e recomendações para uso na GitHub Actions."
+resumo: "A instalação do `golangci-lint` é recomendada para ambientes de CI, com ênfase na reproducibilidade. Existem opções específicas como o GitHub Action e a integração com GitLab CI."
 ---
 
 ## Table of Contents

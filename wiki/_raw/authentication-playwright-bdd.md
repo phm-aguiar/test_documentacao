@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como realizar autenticação em testes usando Playwright-BDD, abrangendo abordagens estáticas e dinâmicas."
+resumo: "Playwright-BDD suporta dois métodos de autenticação: estático e dinâmico. O método estático usa uma conta compartilhada que é autenticada uma vez antes do início dos testes através de um projeto de configuração separado, enquanto o método dinâmico realiza a autenticação dentro das etapas BDD."
 ---
 
 ## Authentication

@@ -1,5 +1,5 @@
 ---
-resumo: "Arquivo que documenta as regras de segurança do linter gosec, uma ferramenta para inspecionar código Go em busca de problemas de segurança."
+resumo: "gosec é uma ferramenta que inspeciona o código-fonte em busca de problemas de segurança, oferecendo a opção de selecionar um subconjunto específico de regras para execução."
 ---
 
 # gosec

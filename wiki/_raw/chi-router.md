@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo documenta o uso e a configuração do roteador HTTP Chi em projetos Go, destacando seu uso no servidor do 42 Chat."
+resumo: "Chi é um roteador HTTP leve e idiomático para Go, usado em projetos como o No Projeto 42. Ele suporta middleware global, rotas autenticadas e endpoints WebSocket."
 ---
 
 # Chi (HTTP Router)

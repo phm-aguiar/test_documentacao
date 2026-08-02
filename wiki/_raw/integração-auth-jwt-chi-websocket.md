@@ -1,36 +1,11 @@
 ---
-resumo: "Descreve a arquitetura de autenticação do 42 Chat, utilizando OAuth2 42 para obter tokens JWT que são utilizados no WebSocket para manter conexões seguras e autenticadas."
+resumo: "A integração do 42 Chat utiliza OAuth2 para autenticação inicial, que gera um JWT interno. Esse token é usado em conjunto com WebSocket para estabelecer uma conexão persistente de comunicação segura."
 ---
 
 # Integração de Auth — JWT + Chi + WebSocket
 
 Referência da arquitetura de autenticação do 42 Chat — como as três camadas (OAuth2 42, JWT interno, WebSocket) se conectam e como o token trafega do login até a conexão persistente.
 
----
-base_confidence: 0.5
-lifecycle: draft
-
-## Arquitetura de Auth — 3 Camadas
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                   CAMADA 1: OAuth2 42                    │
-│  POST /oauth/token  →  GET /v2/me  →  Upsert User       │
-│  (code → access_token → perfil 42 → model.User)          │
-├─────────────────────────────────────────────────────────┤
-│                   CAMADA 2: JWT Interno                  │
-│  HS256, 12h expiry, claims: {user_id, login}             │
-│  Embutido em: Authorization header + WS query param      │
-├─────────────────────────────────────────────────────────┤
-│                   CAMADA 3: WebSocket                    │
-│  Upgrade com token → Client{UserID, Login} → Hub         │
-│  readPump / writePump goroutines com ping/pong            │
-└─────────────────────────────────────────────────────────┘
-```
-
-O fluxo completo: **OAuth2 42 autentica o usuário real → servidor emite JWT interno → JWT é usado para autenticar requisições HTTP (REST) e upgrade WebSocket.**
-
----
 base_confidence: 0.5
 lifecycle: draft
 
@@ -56,91 +31,6 @@ wsHandler  := ws.NewHandler(hub, jwtManager, queries) // Camada 3
 
 As três camadas são injetadas via constructor — sem globais, sem singletons.
 
----
-base_confidence: 0.5
-lifecycle: draft
-
-## Camada 2: JWT — Criação e Validação
-
-### Estrutura (`internal/auth/jwt.go`)
-
-```go
-type JWTManager struct {
-    secret []byte
-}
-
-type Claims struct {
-    jwt.RegisteredClaims
-    UserID int    `json:"user_id"`
-    Login  string `json:"login"`
-}
-```
-
-### Algoritmo e Expiração
-
-| Propriedade | Valor |
-|---|---|
-| Algoritmo | **HS256** (HMAC-SHA256) |
-| Secret | `JWT_SECRET` env var (default dev: `"dev-secret-change-in-production"`) |
-| Expiração | **12 horas** (`now.Add(12 * time.Hour)`) |
-| Issuer | `"42chat"` |
-
-```go
-func (m *JWTManager) GenerateToken(userID int, login string) (string, error) {
-    now := time.Now().UTC()
-    claims := Claims{
-        RegisteredClaims: jwt.RegisteredClaims{
-            IssuedAt:  jwt.NewNumericDate(now),
-            ExpiresAt: jwt.NewNumericDate(now.Add(12 * time.Hour)),
-            Issuer:    "42chat",
-        },
-        UserID: userID,
-        Login:  login,
-    }
-    token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
-    return token.SignedString(m.secret)
-}
-```
-
-### Validação
-
-A validação (`ValidateToken`) faz três verificações:
-
-1. **Assinatura válida** — verifica o HMAC com o secret
-2. **Algoritmo HMAC** — rejeita tokens assinados com RSA, ECDSA, etc.
-3. **Claims válidas** — expiração, issuer (feito pela biblioteca `golang-jwt/jwt/v5` automaticamente com `ParseWithClaims`)
-
-```go
-func (m *JWTManager) ValidateToken(tokenStr string) (*Claims, error) {
-    token, err := jwt.ParseWithClaims(tokenStr, &Claims{},
-        func(t *jwt.Token) (interface{}, error) {
-            if _, ok := t.Method.(*jwt.SigningMethodHMAC); !ok {
-                return nil, fmt.Errorf("método de assinatura inesperado: %v", t.Header["alg"])
-            }
-            return m.secret, nil
-        })
-    // ...
-    claims, ok := token.Claims.(*Claims)
-    if !ok || !token.Valid {
-        return nil, fmt.Errorf("token inválido")
-    }
-    return claims, nil
-}
-```
-
-A proteção contra algorithm confusion (tentar usar `alg: none` ou RSA com chave pública conhecida) é explícita: apenas `SigningMethodHMAC` é aceito, e a chave de verificação é sempre o secret do servidor.
-
-### Testes de Validação (`internal/auth/jwt_test.go`)
-
-| Teste | O que cobre |
-|---|---|
-| `TestJWT_GenerateAndValidate` | Round-trip: gera token, valida, confere claims |
-| `TestJWT_Expiration` | Expiração ~12h (delta tolerado: 11h-13h) |
-| `TestJWT_InvalidToken` | Token assinado com chave diferente → erro |
-| `TestJWT_WrongAlgorithm` | Token RS256 validado como HS256 → erro |
-| `TestJWT_MalformedToken` | String `"not.a.jwt"` → erro |
-
----
 base_confidence: 0.5
 lifecycle: draft
 
@@ -179,86 +69,6 @@ func GetClaims(ctx context.Context) *Claims {
 
 Qualquer handler downstream pode chamar `auth.GetClaims(r.Context())` para obter `UserID` e `Login` do usuário autenticado — sem re-parse do token.
 
----
-base_confidence: 0.5
-lifecycle: draft
-
-## Chi Middleware Chain
-
-O router Chi (`cmd/server/main.go:57-113`) organiza middlewares em camadas:
-
-```
-┌──────────────────────────────────────────────┐
-│            GLOBAL MIDDLEWARES                │
-│  Logger → Recoverer → RealIP → RequestID     │
-│  → CORS (custom)                             │
-├──────────────────────────────────────────────┤
-│                                              │
-│  ROTAS PÚBLICAS           ROTAS AUTENTICADAS │
-│  /api/auth/42/callback    ┌────────────────┐ │
-│  /api/auth/dev/login *    │ JWTMiddleware   │ │
-│  /metrics                 │  ↓              │ │
-│                           │ /api/messages   │ │
-│                           │ /api/users/{id} │ │
-│                           │ /api/users/{id} │ │
-│                           │   /stats        │ │
-│                           └────────────────┘ │
-│                                              │
-│  WEBSOCKET                                  │
-│  /ws (auth própria no handler)              │
-│                                              │
-└──────────────────────────────────────────────┘
-
-* /api/auth/dev/login só existe se DEV_MODE=true
-```
-
-### Middleware JWT — Detalhes
-
-O `JWTMiddleware` (`internal/auth/middleware.go:19-45`) segue uma chain de validação rigorosa:
-
-```
-1. Header "Authorization" presente?
-   ├─ NÃO → 401 {"error":"missing Authorization header"}
-   └─ SIM → continua
-
-2. Formato "Bearer <token>"?
-   ├─ NÃO → 401 {"error":"invalid Authorization format"}
-   └─ SIM → continua
-
-3. Token válido (assinatura, expiry, algoritmo)?
-   ├─ NÃO → 401 {"error":"invalid or expired token"}
-   └─ SIM → injeta Claims no contexto, chama next handler
-```
-
-```go
-func JWTMiddleware(jwtManager *JWTManager) func(http.Handler) http.Handler {
-    return func(next http.Handler) http.Handler {
-        return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-            authHeader := r.Header.Get("Authorization")
-            // ... validações
-            claims, err := jwtManager.ValidateToken(tokenStr)
-            // ...
-            ctx := context.WithValue(r.Context(), ClaimsKey, claims)
-            next.ServeHTTP(w, r.WithContext(ctx))
-        })
-    }
-}
-```
-
-O middleware é aplicado via `chi.Router.Group()` — apenas às rotas REST autenticadas:
-
-```go
-r.Group(func(r chi.Router) {
-    r.Use(auth.JWTMiddleware(jwtManager))
-    r.Get("/api/messages", messagesHandler.ServeHTTP)
-    r.Get("/api/users/{id}/stats", statsHandler.ServeHTTP)
-    r.Get("/api/users/{id}", usersHandler.ServeHTTP)
-})
-```
-
-A rota `/ws` **não** usa o `JWTMiddleware` — a validação é feita internamente no `ws.Handler.ServeHTTP()`.
-
----
 base_confidence: 0.5
 lifecycle: draft
 
@@ -355,65 +165,6 @@ Upgrade → Connect(Hub) → readPump (loop) + writePump (loop)
                          broadcast "leave"
 ```
 
----
-base_confidence: 0.5
-lifecycle: draft
-
-## Fluxo Completo: Login → Token → WS Connect
-
-```
-┌──────────┐     ┌──────────────────┐     ┌──────────┐     ┌───────────┐
-│  Browser │     │  42 Chat Server  │     │  42 API  │     │ PostgreSQL│
-└────┬─────┘     └────────┬─────────┘     └────┬─────┘     └─────┬─────┘
-     │                     │                   │                 │
-     │ 1. GET /api/auth/42 │                   │                 │
-     │    /callback?code=X │                   │                 │
-     │────────────────────>│                   │                 │
-     │                     │ 2. POST /oauth/token                │
-     │                     │──────────────────>│                 │
-     │                     │ 3. access_token   │                 │
-     │                     │<──────────────────│                 │
-     │                     │                   │                 │
-     │                     │ 4. GET /v2/me (Bearer)              │
-     │                     │──────────────────>│                 │
-     │                     │ 5. {id, login, …} │                 │
-     │                     │<──────────────────│                 │
-     │                     │                   │                 │
-     │                     │ 6. UPSERT user                     │
-     │                     │────────────────────────────────────>│
-     │                     │                   │                 │
-     │                     │ 7. GenerateToken(user_id, login)    │
-     │                     │    HS256, 12h expiry                │
-     │                     │                   │                 │
-     │ 8. {token, user}   │                   │                 │
-     │<────────────────────│                   │                 │
-     │                     │                   │                 │
-     │ 9. Armazena JWT     │                   │                 │
-     │    (localStorage)   │                   │                 │
-     │                     │                   │                 │
-     │ 10. ws = new        │                   │                 │
-     │   WebSocket(        │                   │                 │
-     │   "/ws?token=eyJ…") │                   │                 │
-     │────────────────────>│                   │                 │
-     │                     │ 11. ValidateToken │                 │
-     │                     │     (claims OK)   │                 │
-     │                     │                   │                 │
-     │                     │ 12. Upgrade 101   │                 │
-     │<────────────────────│                   │                 │
-     │                     │                   │                 │
-     │ 13. WS aberto —     │                   │                 │
-     │   Client conectado  │                   │                 │
-     │   ao Hub            │                   │                 │
-```
-
-### Resumo dos Tokens
-
-| Token | Emissor | Destinatário | Expiração | Uso |
-|---|---|---|---|---|
-| 42 `access_token` | API 42 | 42 Chat Server | ~2h | Buscar `/v2/me` (descartado após login) |
-| 42 Chat JWT | 42 Chat Server | Browser/Client | 12h | Autenticar REST + WebSocket |
-
----
 base_confidence: 0.5
 lifecycle: draft
 
@@ -429,55 +180,6 @@ lifecycle: draft
 | `/api/users/{id}/stats` | `JWTMiddleware` → `Authorization: Bearer <jwt>` | GET |
 | `/ws` | Validação interna: `?token=<jwt>` ou `Sec-WebSocket-Protocol` | GET (Upgrade) |
 
----
-base_confidence: 0.5
-lifecycle: draft
-
-## Padrões de Segurança
-
-### 1. Secret em Produção
-
-O default `"dev-secret-change-in-production"` deve ser substituído em produção:
-
-```bash
-export JWT_SECRET="$(openssl rand -base64 64)"
-```
-
-### 2. Sem Refresh Token
-
-O JWT tem 12h de expiração e **não há endpoint de refresh**. Quando expirar, o client deve redirecionar para re-autenticação OAuth2. Isso simplifica o backend e evita a complexidade de token rotation.
-
-### 3. Proteção contra Algorithm Confusion
-
-A função de key lookup rejeita qualquer algoritmo que não seja HMAC:
-
-```go
-if _, ok := t.Method.(*jwt.SigningMethodHMAC); !ok {
-    return nil, fmt.Errorf("método de assinatura inesperado: %v", t.Header["alg"])
-}
-```
-
-### 4. Context Key Privada
-
-```go
-type contextKey string
-const ClaimsKey contextKey = "claims"
-```
-
-O tipo `contextKey` é não-exportado — handlers de outros pacotes não conseguem forjar claims no contexto.
-
-### 5. WebSocket CheckOrigin
-
-Atualmente aberto (`return true`). Em produção:
-
-```go
-CheckOrigin: func(r *http.Request) bool {
-    origin := r.Header.Get("Origin")
-    return origin == "https://meu-frontend.com"
-}
-```
-
----
 base_confidence: 0.5
 lifecycle: draft
 

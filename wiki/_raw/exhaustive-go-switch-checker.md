@@ -1,5 +1,5 @@
 ---
-resumo: "O 'exhaustive' é um ferramenta de linting para Go que verifica a exhaustividade das declarações switch em código que usa constantes enumeraadas, garantindo que todas as constantes iota sejam cobertas."
+resumo: "O 'exhaustive' é uma ferramenta que verifica a exhaustividade de declarações switch em código Go, garantindo que todos os valores iota sejam cobertos. Também pode ser usado para verificar chaves em literais de mapa."
 ---
 
 # exhaustive
@@ -7,16 +7,6 @@ resumo: "O 'exhaustive' é um ferramenta de linting para Go que verifica a exhau
 > [!tldr] Checks exhaustiveness of enum switch statements in Go source code. Ensures all `iota` constants are covered in switch cases.
 
 **Repo**: [github.com/nishanths/exhaustive](https://github.com/nishanths/exhaustive)
-
----
-
-## Install
-
-```bash
-go install github.com/nishanths/exhaustive/cmd/exhaustive@latest
-```
-
----
 
 ## Usage
 
@@ -30,48 +20,6 @@ import "github.com/nishanths/exhaustive"
 ```
 
 The `exhaustive.Analyzer` variable follows the [`golang.org/x/tools/go/analysis`](https://pkg.go.dev/golang.org/x/tools/go/analysis) interface.
-
----
-
-## Example
-
-Given an enum:
-```go
-package token
-
-type Token int
-
-const (
-    Add Token = iota
-    Subtract
-    Multiply
-    Quotient
-    Remainder
-)
-```
-
-And code that switches on the enum:
-```go
-package calc
-
-import "example.org/token"
-
-func x(t token.Token) {
-    switch t {
-    case token.Add:
-    case token.Subtract:
-    case token.Remainder:
-    default:
-    }
-}
-```
-
-Running `exhaustive` produces:
-```
-calc.go:6:2: missing cases in switch of type token.Token: token.Multiply, token.Quotient
-```
-
----
 
 ## Map Key Checking
 

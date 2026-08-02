@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como lidar com falso positivos em linters Go."
+resumo: "O texto explica como lidar com falsos positivos em ferramentas de linting, destacando a importância da configuração correta dos linters e oferecendo métodos para excluir ou ignorar problemas específicos."
 ---
 
 ## Table of Contents

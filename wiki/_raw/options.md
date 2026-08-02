@@ -1,5 +1,5 @@
 ---
-resumo: "Arquivo de configuração para definir paths para arquivos de features e steps em projetos Playwright-BDD."
+resumo: "O texto descreve opções de configuração para Playwright-BDD, incluindo caminhos para arquivos de características (features) e definições de passos (steps), além do diretório de saída para os arquivos gerados."
 ---
 
 ## Options

@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento discute as práticas recomendadas para gerenciamento de estado em cenários Cucumber, destacando a importância da independência entre eles e como evitar o compartilhamento inadvertido de state."
+resumo: "Evite compartilhar estado entre cenários e etapas de testes para garantir independência e reutilização. Utilize variáveis locais em etapas e anotações específicas como `ScenarioScope` ou `ScenarioScoped` quando necessário."
 ---
 
 ## Sharing state between scenarios

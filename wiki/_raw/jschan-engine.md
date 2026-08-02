@@ -1,5 +1,5 @@
 ---
-resumo: "Documentação técnica sobre o jschan, um engine de imageboard anônimo open-source utilizando Node.js, MongoDB, Redis, Nginx e outras tecnologias."
+resumo: "jschan é uma engine de imageboard anônima open-source que usa Node.js, MongoDB, Redis e Nginx. Oferece funcionalidades como criação de boards, upload múltiplos arquivos, captchas, autenticação 2FA e suporte a várias redes anônimas."
 ---
 
 # jschan — Anonymous Imageboard Engine

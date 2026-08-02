@@ -1,5 +1,5 @@
 ---
-resumo: "Guia de instalação para o Playwright-BDD, incluindo instruções para diferentes gerenciadores de pacotes."
+resumo: "Playwright-BDD é uma ferramenta para criar testes de Behavior-Driven Development (BDD) usando o Playwright, um framework para automação de navegadores. O texto fornece instruções sobre como instalar Playwright-BDD em projetos existentes ou novos usando gerenciadores de pacotes npm, pnpm e Yarn."
 ---
 
 ## Installation

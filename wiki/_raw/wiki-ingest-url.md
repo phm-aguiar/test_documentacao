@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo descreve como o `wiki-ingest` skill lida com a ingestão de fontes de URL, incluindo a detecção do projeto atual e a determinação da localização para salvar a página."
+resumo: "O conceito principal é o processo de ingestão de conteúdo a partir de URLs para um aplicativo Wiki, onde a localização do conteúdo depende da detecção de um projeto atual ou se ele será salvo em uma pasta padrão. A detecção de projeto ocorre em ordem prioritária e inclui verificações de repositórios Git, metadados de pacote e nome do diretório."
 ---
 
 # Ingesting URL Sources
@@ -95,15 +95,6 @@ projects/<project-name>/
 
 The project overview stub (`<project-name>.md`) frontmatter:
 ```yaml
----
-title: "<Project Name>"
-category: project
-tags: [""]
-sources: []
-created: "<ISO-8601 timestamp>"
-updated: "<ISO-8601 timestamp>"
-summary: "Project wiki for <project-name>. Created automatically via URL ingest."
----
 ```
 
 Then add the page to: `projects/<project-name>/references/<slug>.md`
@@ -137,51 +128,10 @@ The frontmatter differs slightly between modes:
 
 **Project mode** (`projects/<project-name>/references/<slug>.md`):
 ```yaml
----
-title: "<page title>"
-category: references
-project: "<project-name>"
-tags: ["<2-4 domain tags from taxonomy>"]
-sources:
-  - "<URL>"
-source_url: "<URL>"
-created: "<ISO-8601 timestamp>"
-updated: "<ISO-8601 timestamp>"
-summary: "<1-2 sentence description of what this page is about, ≤200 chars>"
-stub: false
-provenance:
-  extracted: 0.X
-  inferred: 0.X
-  ambiguous: 0.X
-base_confidence: 0.40
-lifecycle: draft
-lifecycle_changed: "<ISO date today>"
----
 ```
 
 **Misc mode** (`misc/<slug>.md`):
 ```yaml
----
-title: "<page title>"
-category: misc
-tags: ["<2-4 domain tags from taxonomy>"]
-sources:
-  - "<URL>"
-source_url: "<URL>"
-created: "<ISO-8601 timestamp>"
-updated: "<ISO-8601 timestamp>"
-summary: "<1-2 sentence description of what this page is about, ≤200 chars>"
-affinity: {}
-promotion_status: misc
-stub: false
-provenance:
-  extracted: 0.X
-  inferred: 0.X
-  ambiguous: 0.X
-base_confidence: 0.40
-lifecycle: draft
-lifecycle_changed: "<ISO date today>"
----
 ```
 
 **Computing `base_confidence` for a URL source:**

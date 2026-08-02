@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento explica como definir títulos consistentes para exemplos em cenários de esboço usando a biblioteca Playwright BDD."
+resumo: "O texto explica como usar nomes de cenário e exemplos como modelos para criar títulos únicos em arquivos de teste gerados, garantindo que cada exemplo tenha um título distinto."
 ---
 
 #### 1. Use scenario name as a template

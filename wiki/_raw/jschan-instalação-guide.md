@@ -1,5 +1,5 @@
 ---
-resumo: "Guia passo a passo para instalar a aplicação jschan em um servidor Debian/Ubuntu."
+resumo: "O guia de instalação descreve passo a passo como configurar e rodar uma instância do jschan em um sistema Debian/Ubuntu, incluindo setup básico, instalação de dependências, configuração de serviços e autenticação no MongoDB."
 ---
 
 # jschan — Guia de Instalação

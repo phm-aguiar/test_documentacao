@@ -1,5 +1,5 @@
 ---
-resumo: "Arquivo que descreve o linter gosmopolitan do golangci-lint, usado para detectar padrões anti-patterns de internacionalização/l10n em código Go."
+resumo: "O 'gosmopolitan' é um linter para Go que verifica e relata antipadrões de internacionalização/localização em seu código-fonte. Já o 'govet' examina o código Go fonte e relata construturas suspeitas, similar ao comando 'go vet', usando seus passos."
 ---
 
 # govet

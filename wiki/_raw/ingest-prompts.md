@@ -1,5 +1,5 @@
 ---
-resumo: "Guia para criar templates de prompts de ingestão, incluindo estruturas de conhecimento e extração de informações."
+resumo: "O texto explica duas estruturas de quadro (frames) para extrair conhecimento e informações de documentos e artigos acadêmicos. O Knowledge Extraction Frame foca em identificar conceitos principais, entidades, habilidades, declarações e conexões com o wiki existente. O Paper Extraction Frame adiciona questões específicas para a legibilidade de trabalhos acadêmicos, incluindo problemas solucionados, métodos, equações chave e configuração experimental."
 ---
 
 # Ingest Prompt Templates

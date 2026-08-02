@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre o uso do comando CLI para geração de testes Playwright a partir de Gherkin e execução desses testes."
+resumo: "O bddgen é uma ferramenta que gera arquivos de teste em Playwright a partir de documentos Gherkin, permitindo a execução desses testes usando o comando npx playwright test. Também fornece opções para filtrar os testes por tags e definir caminhos personalizados para configurações."
 ---
 
 ## CLI

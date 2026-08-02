@@ -1,5 +1,5 @@
 ---
-resumo: "Documentação sobre a criação e uso de skills em Claude Code, incluindo instruções para criar arquivos SKILL.md, escopos de aplicação e métodos de invocação."
+resumo: "As skills estendem as capacidades de Claude, permitindo a criação de arquivos `SKILL.md` com instruções específicas que o agente pode usar quando necessário. Eles suportam diretórios para suporte, frontmatter para controle de invocação e injeção dinâmica de contexto."
 ---
 
 # Claude Code — Skills
@@ -119,12 +119,6 @@ my-skill/
 ## Frontmatter Reference
 
 ```yaml
----
-name: my-skill
-description: What this skill does
-disable-model-invocation: true
-allowed-tools: Read Grep
----
 ```
 
 Todos os campos opcionais. `description` recomendado (Claude precisa saber quando usar).
@@ -210,12 +204,6 @@ Referencie de `SKILL.md` para que Claude saiba o que cada um contém:
 
 **Deploy acionada só por você** (`/deploy`):
 ```yaml
----
-name: deploy
-description: Deploy the application to production
-disable-model-invocation: true
----
-
 Deploy $ARGUMENTS to production:
 1. Run the test suite
 2. Build the application
@@ -225,11 +213,6 @@ Deploy $ARGUMENTS to production:
 
 **Knowledge de background só de Claude** (`/legacy-system-context`):
 ```yaml
----
-name: legacy-system-context
-description: How the legacy billing system works
-user-invocable: false
----
 ```
 
 > Em sessão regular, descriptions ficam in context mas body só carrega quando invocada. **Subagents com skills pré-carregadas**: body completo injetado na initialization.
@@ -251,12 +234,6 @@ Quando você ou Claude invoca, `SKILL.md` renderizado entra na conversa como men
 `allowed-tools` concede permissão enquanto skill está ativa — Claude usa sem pedir. **Não restringe tools disponíveis**: cada tool permanece chamável, suas permission settings ainda governam tools não-listadas.
 
 ```yaml
----
-name: commit
-description: Stage and commit the current changes
-disable-model-invocation: true
-allowed-tools: Bash(git add *) Bash(git commit *) Bash(git status *)
----
 ```
 
 Para skills em `.claude/skills/` de projeto **verificadas**, `allowed-tools` ativa após aceitar diálogo de confiança do workspace. Revise skills de projeto antes de confiar — uma skill pode conceder acesso amplo a tools.
@@ -268,12 +245,6 @@ Para skills em `.claude/skills/` de projeto **verificadas**, `allowed-tools` ati
 `$ARGUMENTS` substituído por qualquer coisa que siga o nome:
 
 ```yaml
----
-name: fix-issue
-description: Fix a GitHub issue
-disable-model-invocation: true
----
-
 Fix GitHub issue $ARGUMENTS following our coding standards.
 ```
 
@@ -284,11 +255,6 @@ Fix GitHub issue $ARGUMENTS following our coding standards.
 **Argumentos indexados**: `$ARGUMENTS[N]` ou `$N`:
 
 ```yaml
----
-name: migrate-component
-description: Migrate a component from one framework to another
----
-
 Migrate the $ARGUMENTS[0] component from $ARGUMENTS[1] to $ARGUMENTS[2].
 Preserve all existing behavior and tests.
 ```
@@ -302,14 +268,6 @@ Preserve all existing behavior and tests.
 Sintaxe `` !`<comando>` `` executa shell antes do body ser enviado. Output substitui placeholder — Claude recebe dados reais, não o comando:
 
 ```yaml
----
-name: pr-summary
-description: Summarize changes in a pull request
-context: fork
-agent: Explore
-allowed-tools: Bash(gh *)
----
-
 ## Pull request context
 - PR diff: !`gh pr diff`
 - PR comments: !`gh pr view --comments`
@@ -359,13 +317,6 @@ Skills e subagents em duas direções:
 Com `context: fork`, escreve task na skill e escolhe agent type. Agents Explore e Plan **pulam CLAUDE.md e git status** pra manter context pequeno → skill bifurcada usando `agent: Explore` vê só body do SKILL.md + system prompt do agent.
 
 ```yaml
----
-name: deep-research
-description: Research a topic thoroughly
-context: fork
-agent: Explore
----
-
 Research $ARGUMENTS thoroughly:
 1. Find relevant files using Glob and Grep
 2. Read and analyze the code
@@ -456,12 +407,6 @@ Pattern poderoso: scripts agrupados gerando HTML interativo, Chrome visualisatio
 Exemplo — explorador de codebase com HTML tree-view:
 
 ```yaml
----
-name: codebase-visualizer
-description: Generate an interactive collapsible tree visualization of your codebase. Use when exploring a new repo, understanding project structure, or identifying large files.
-allowed-tools: Bash(python3 *)
----
-
 # Codebase Visualizer
 
 Run from project root:

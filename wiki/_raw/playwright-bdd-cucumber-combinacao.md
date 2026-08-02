@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo explora a combinação de Playwright-BDD e Cucumber, destacando como elas complementam-se para o ciclo completo do BDD, usando Gherkin para especificação e executando testes em navegadores reais."
+resumo: "Playwright-BDD é uma camada de integração entre Cucumber e o Playwright da Microsoft, permitindo a execução de testes BDD em navegadores. Juntos, eles abrangem o ciclo completo do BDD, com Cucumber focando no 'porquê' das especificações e Playwright-BDD no 'como' de sua execução."
 ---
 
 # Playwright-BDD × Cucumber

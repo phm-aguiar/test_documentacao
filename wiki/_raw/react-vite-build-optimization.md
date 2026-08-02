@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento aborda 7 regras CRITICAL de otimização de build para React + Vite, incluindo manual chunks, minificação, modern target, sourcemaps, tree shaking, compression e asset hashing."
+resumo: "Este texto discute regras cruciais de otimização para a construção de aplicações React usando Vite, focando em separação de módulos vendor e minificação eficiente."
 ---
 
 # React + Vite Build Optimization
@@ -234,4 +234,3 @@ Estratégia de cache:
 ---
 
 ← Back to React + Vite Performance MoC
-

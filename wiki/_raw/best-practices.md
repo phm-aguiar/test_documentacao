@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre práticas recomendadas para escrever cenários em Gherkin, focando na clareza e descritividade."
+resumo: "O Gherkin é uma linguagem de domínio orientada a comportamento usada para descrever cenários de teste em uma forma clara e acessível. As melhores práticas incluem cenarios focados em um comportamento, uso declarativo nas descrições, nomes descritivos para os cenários, background para passos comuns, tabelas para casos variados, tags para organização e manter o número de cenarios por feature limitado a 5-7."
 ---
 
 # Gherkin Best Practices

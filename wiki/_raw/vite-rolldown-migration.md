@@ -1,5 +1,5 @@
 ---
-resumo: "Guia de migração do Vite 7 para o Vite 8, destacando as principais alterações no processo de bundling e configuração."
+resumo: "O Vite 8 introduziu o Rolldown, um bundler unificado baseado em Rust que substitui esbuild e Rollup. Isso oferece melhorias de performance e um comportamento uniforme entre desenvolvimento e produção."
 ---
 
 # Rolldown Migration (Vite 8)

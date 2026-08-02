@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo compara diferentes padrões de arquitetura, incluindo monolitos, microservices e sistemas orientados a eventos, fornecendo critérios para escolha."
+resumo: "O texto explica diferentes padrões arquitetônicos de software, como Monolito, Modular Monolítico, Microservices, Serverless e Event-Driven, cada um com suas vantagens e desvantagens em relação ao tamanho da equipe, complexidade do domínio e outros fatores. O Monolito é ideal para projetos simples com equipes pequenas, enquanto os Microservices são melhores para domínios complexos em grandes organizações."
 ---
 
 ## Pattern Comparison

@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento apresenta o LATTE (Language Agent Teams for Task Evolution), um framework multi-agente para orquestração dinâmica de tarefas em times de LLMs. O sistema utiliza um coordenação graph compartilhado e sete operadores formalmente definidos para gerenciar a evolução das tarefas."
+resumo: "LATTE é um framework de orquestração multi-agente para times de LLMs que usa um grafo de coordenação dinâmico para gerenciar tarefas, dependências e atribuições de agentes. Oferece 7 operadores com formalização para adaptação dinâmica e mécanismos como monitoramento de batimento cardíaco e escopos de contexto para melhor eficiência e precisão."
 ---
 
 # LATTE — Language Agent Teams for Task Evolution

@@ -1,5 +1,5 @@
 ---
-resumo: "Guia canônico da linguagem Go, cobrindo boas práticas e idiomática para escrita de código em Go."
+resumo: "O documento 'Effective Go' é uma guia oficial sobre como escrever código em Go de forma eficaz, usando formatação automática e regras claras para nomes de pacotes e funções. O foco está em praticidades que facilitam a leitura e manutenção do código."
 ---
 
 # Effective Go
@@ -10,16 +10,6 @@ resumo: "Guia canônico da linguagem Go, cobrindo boas práticas e idiomática p
 
 > **Nota**: Este documento foi escrito para Go's release em 2009 e não é ativamente atualizado. Embora continue sendo um bom guia para usar a linguagem core, ele não cobre mudanças significativas (generics), ecossistema (modules), ou bibliotecas adicionadas desde então. Veja [issue 28782](https://go.dev/issue/28782).
 
----
-
-## Introduction
-
-Go is an open-source programming language that focuses on simplicity, reliability, and efficiency, specifically designed to make it easy to build software at scale. To write Go well, it's important to understand its properties and idioms. It's also important to know the established conventions for programming in Go, such as naming, formatting, program construction, and so on.
-
-This document gives tips for writing clear, idiomatic Go code. It augments the [language specification](https://go.dev/ref/spec), the [Tour of Go](https://go.dev/tour/), and [How to Write Go Code](https://go.dev/doc/code.html).
-
----
-
 ## Formatting
 
 With Go we take an unusual approach and let the machine take care of most formatting issues. The `gofmt` program reads a Go program and emits the source in a standard style of indentation and vertical alignment, retaining and if necessary reformatting comments. If you want to know how to handle some new layout situation, run `gofmt`; if the answer doesn't seem right, rearrange your program, don't work around it.
@@ -28,22 +18,6 @@ Key formatting points:
 - Use tabs for indentation; `gofmt` emits them by default
 - No line length limit — wrap when it feels right
 - Go has no semicolons; the lexer inserts them automatically
-
----
-
-## Commentary
-
-Go provides C-style `/* */` block comments and C++-style `//` line comments. Every package should have a package comment, a block comment preceding the package clause. Every exported name should have a doc comment.
-
-Doc comments work best as complete sentences. The first sentence should be a one-sentence summary that starts with the name being declared:
-
-```go
-// Compile parses a regular expression and returns, if successful, a Regexp
-// that can be used to match against text.
-func Compile(str string) (*Regexp, error) { ... }
-```
-
----
 
 ## Names
 
@@ -62,14 +36,6 @@ func Compile(str string) (*Regexp, error) { ... }
 ### MixedCaps
 - Use `MixedCaps` or `mixedCaps`, not underscores
 - Unexported: `maxLength` not `MAX_LENGTH` or `max_length`
-
----
-
-## Semicolons
-
-Go's lexer uses a simple rule: if the last token before a newline is an identifier, basic literal, or one of `break continue fallthrough return ++ -- ) }`, the lexer inserts a semicolon. This means you cannot put the opening brace of a control structure on a new line.
-
----
 
 ## Control Structures
 
@@ -113,51 +79,6 @@ default:
     fmt.Printf("I don't know about type %T!\n", v)
 }
 ```
-
----
-
-## Functions
-
-### Multiple Return Values
-Used extensively for returning both result and error:
-```go
-func nextInt(b []byte, i int) (int, int) {
-    x := 0
-    for ; i < len(b); i++ {
-        x = x*10 + int(b[i]) - '0'
-    }
-    return x, i
-}
-```
-
-### Named Result Parameters
-Can be named; act as regular variables initialized to zero:
-```go
-func ReadFull(r Reader, buf []byte) (n int, err error) {
-    for len(buf) > 0 && err == nil {
-        var nr int
-        nr, err = r.Read(buf)
-        n += nr
-        buf = buf[nr:]
-    }
-    return
-}
-```
-
-### Defer
-Schedules a function call to run after the function completes. Arguments are evaluated when `defer` is executed:
-```go
-func Contents(filename string) (string, error) {
-    f, err := os.Open(filename)
-    if err != nil {
-        return "", err
-    }
-    defer f.Close()  // f.Close will run when we're finished
-    // ...
-}
-```
-
----
 
 ## Data
 
@@ -206,43 +127,10 @@ x := []int{1,2,3}
 x = append(x, 4, 5, 6)
 ```
 
----
-
-## Initialization
-
-### Constants
-Constants in Go are created at compile time. Iota generates successive values within a `const` declaration.
-
-### Variables
-Variables can be initialized like constants but the initializer can be a general expression computed at run time.
-
-### The init function
-Each source file can define its own niladic `init` function to set up whatever state is required. `init` is called after all variable declarations in the package have evaluated their initializers.
-
----
-
 ## Methods
 
 ### Pointers vs. Values
 The rule about pointers vs. values for receivers is: value methods can be invoked on pointers and values, but pointer methods can only be invoked on pointers.
-
----
-
-## Interfaces and Other Types
-
-### Interfaces
-Interfaces in Go provide a way to specify the behavior of an object. A type can implement multiple interfaces.
-
-### Conversions
-Sequence of conversions between types that share the same underlying type.
-
-### Interface Conversions and Type Assertions
-Type switches are a form of conversion: they take an interface and, for each case in the switch, convert it to the type of that case.
-
-### The blank identifier
-`_` serves as an anonymous placeholder. Used for unused imports, unused variables, and import for side effects.
-
----
 
 ## Embedding
 
@@ -253,31 +141,6 @@ type ReadWriter struct {
     *Writer  // *bufio.Writer
 }
 ```
-
----
-
-## Concurrency
-
-### Share by Communicating
-Do not communicate by sharing memory; instead, share memory by communicating.
-
-### Goroutines
-A goroutine is a lightweight thread managed by the Go runtime. `go f(x, y, z)` starts a new goroutine running `f(x, y, z)`.
-
-### Channels
-Channels provide a way for two goroutines to communicate with each other and synchronize their execution:
-```go
-c := make(chan int)  // unbuffered
-c := make(chan int, 10)  // buffered
-```
-
-### Channels of Channels
-One of the most important properties of Go is that a channel is a first-class value.
-
-### Parallelization
-Use goroutines and channels to parallelize computation across multiple CPU cores.
-
----
 
 ## Errors
 

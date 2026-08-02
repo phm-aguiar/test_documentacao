@@ -1,38 +1,11 @@
 ---
-resumo: "Referência detalhada sobre o uso de Playwright BDD, incluindo instalação, configuração, steps definitions e mais."
+resumo: "Playwright BDD é uma ferramenta que permite a execução de testes Behavior-Driven Development (BDD) usando a sintaxe Gherkin com Playwright Test. Ele transforma arquivos `.feature` em testes Playwright através do comando `bddgen`, e oferece opções para configurar arquivos de recursos, definições de passos, importação de instâncias de teste personalizadas e suporte a múltiplos idiomas Gherkin."
 ---
 
 # Playwright BDD — Referência Completa
 
 Playwright BDD permite executar testes BDD em sintaxe Gherkin com Playwright Test. As *feature files* `.feature` são transformadas em arquivos de teste Playwright via `bddgen`.
 
----
-base_confidence: 0.5
-
-## Índice
-
-1. #Instalação
-2. #Configuração Básica com defineBddConfig
-3. #Opções de Configuração
-4. #Múltiplos Feature Sets com Projects
-5. #Integração com Playwright Config Completa
-6. #Step Definitions com createBdd
-7. #Parâmetros
-8. #Regex em Steps
-9. #Custom Parameter Types
-10. #Fixtures Customizadas
-11. #Page Object Model (POM)
-12. #Decorator-Based Steps
-13. #Data Tables
-14. #Doc Strings
-15. #Compartilhamento de Estado entre Steps
-16. #Tags Especiais
-17. #Execução
-18. #Export de Steps
-19. #Troubleshooting
-20. #Boas Práticas
-
----
 base_confidence: 0.5
 
 ## Instalação
@@ -45,41 +18,6 @@ npm install -D playwright-bdd
 npm install -D playwright-bdd @playwright/test
 ```
 
----
-base_confidence: 0.5
-
-## Configuração Básica com `defineBddConfig`
-
-### Mínima
-
-```typescript
-// playwright.config.ts
-import { defineConfig } from '@playwright/test';
-import { defineBddConfig } from 'playwright-bdd';
-
-const testDir = defineBddConfig({
-  features: 'features/**/*.feature',
-  steps: 'steps/**/*.ts',
-});
-
-export default defineConfig({
-  testDir,
-});
-```
-
-`defineBddConfig()` retorna o caminho do diretório de testes gerado (por padrão `.features-gen/features`).
-
-### Diretório de Saída Customizado
-
-```typescript
-const testDir = defineBddConfig({
-  features: 'features/**/*.feature',
-  steps: 'steps/**/*.ts',
-  outputDir: '.generated-tests',
-});
-```
-
----
 base_confidence: 0.5
 
 ## Opções de Configuração
@@ -156,42 +94,6 @@ quotes: 'single',  // 'single' | 'double' | 'backtick'
 verbose: true,
 ```
 
----
-base_confidence: 0.5
-
-## Múltiplos Feature Sets com Projects
-
-```typescript
-import { defineConfig } from '@playwright/test';
-import { defineBddConfig } from 'playwright-bdd';
-
-const coreTestDir = defineBddConfig({
-  features: 'features/core/**/*.feature',
-  steps: 'steps/core/**/*.ts',
-  outputDir: '.features-gen/core',
-});
-
-const adminTestDir = defineBddConfig({
-  features: 'features/admin/**/*.feature',
-  steps: 'steps/admin/**/*.ts',
-  outputDir: '.features-gen/admin',
-});
-
-export default defineConfig({
-  projects: [
-    {
-      name: 'core',
-      testDir: coreTestDir,
-    },
-    {
-      name: 'admin',
-      testDir: adminTestDir,
-    },
-  ],
-});
-```
-
----
 base_confidence: 0.5
 
 ## Integração com Playwright Config Completa
@@ -244,35 +146,6 @@ export default defineConfig({
 });
 ```
 
----
-base_confidence: 0.5
-
-## Step Definitions com `createBdd()`
-
-### Básico
-
-```typescript
-// steps/common.steps.ts
-import { createBdd } from 'playwright-bdd';
-
-const { Given, When, Then } = createBdd();
-
-Given('I am on the home page', async ({ page }) => {
-  await page.goto('/');
-});
-
-When('I click the login button', async ({ page }) => {
-  await page.getByRole('button', { name: 'Login' }).click();
-});
-
-Then('I should see the dashboard', async ({ page }) => {
-  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
-});
-```
-
-Todos os **fixtures do Playwright** (`page`, `context`, `browserName`, `request`, etc.) estão disponíveis nos parâmetros do callback.
-
----
 base_confidence: 0.5
 
 ## Parâmetros
@@ -309,31 +182,6 @@ Given('I am on the {word} page', async ({ page }, pageName: string) => {
 });
 ```
 
----
-base_confidence: 0.5
-
-## Regex em Steps
-
-Use **expressões regulares** no lugar de string para casamento flexível:
-
-```typescript
-// Qualquer texto entre aspas
-Given(/^I enter "(.*)" in the search box$/, async ({ page }, query: string) => {
-  await page.getByRole('searchbox').fill(query);
-});
-
-// Números
-When(/^I add (\d+) items to cart$/, async ({ page }, count: string) => {
-  const quantity = parseInt(count, 10);
-  for (let i = 0; i < quantity; i++) {
-    await page.getByRole('button', { name: 'Add to Cart' }).click();
-  }
-});
-```
-
-Grupos de captura na regex viram parâmetros do callback, na ordem em que aparecem.
-
----
 base_confidence: 0.5
 
 ## Custom Parameter Types
@@ -382,80 +230,6 @@ Then('dark mode is {boolean}', async ({ page }, enabled: boolean) => {
 });
 ```
 
----
-base_confidence: 0.5
-
-## Fixtures Customizadas
-
-### Criando Fixtures
-
-```typescript
-// steps/fixtures.ts
-import { test as base, createBdd } from 'playwright-bdd';
-import { TodoPage } from '../pages/TodoPage';
-import { ApiClient } from '../utils/ApiClient';
-
-type TestFixtures = {
-  todoPage: TodoPage;
-  apiClient: ApiClient;
-};
-
-export const test = base.extend<TestFixtures>({
-  todoPage: async ({ page }, use) => {
-    await use(new TodoPage(page));
-  },
-  apiClient: async ({ request }, use) => {
-    await use(new ApiClient(request));
-  },
-});
-
-export const { Given, When, Then } = createBdd(test);
-```
-
-### Usando Fixtures nos Steps
-
-```typescript
-// steps/todo.steps.ts
-import { Given, When, Then } from './fixtures';
-
-Given('I have an empty todo list', async ({ todoPage }) => {
-  await todoPage.goto();
-  await todoPage.clearAll();
-});
-
-When('I add a todo {string}', async ({ todoPage }, text: string) => {
-  await todoPage.addTodo(text);
-});
-
-Then('I should see {int} todos', async ({ todoPage }, count: number) => {
-  await todoPage.expectTodoCount(count);
-});
-```
-
-### Fixture com Setup e Teardown
-
-```typescript
-export const test = base.extend<{
-  authenticatedPage: Page;
-}>({
-  authenticatedPage: async ({ page, context }, use) => {
-    // Setup
-    await page.goto('/login');
-    await page.getByLabel('Email').fill('test@example.com');
-    await page.getByLabel('Password').fill('password');
-    await page.getByRole('button', { name: 'Login' }).click();
-    await page.waitForURL('/dashboard');
-
-    // Uso
-    await use(page);
-
-    // Teardown
-    await page.goto('/logout');
-  },
-});
-```
-
----
 base_confidence: 0.5
 
 ## Page Object Model (POM)
@@ -542,58 +316,6 @@ Then('I should see the todo {string}', async ({ todoPage }, text: string) => {
 });
 ```
 
----
-base_confidence: 0.5
-
-## Decorator-Based Steps
-
-Organize steps em **classes com decoradores**:
-
-```typescript
-// steps/TodoSteps.ts
-import { Fixture, Given, When, Then } from 'playwright-bdd/decorators';
-import { test } from './fixtures';
-
-export
-@Fixture<typeof test>('todoPage')
-class TodoSteps {
-  @Given('I am on the todo page')
-  async gotoTodoPage() {
-    await this.todoPage.goto();
-  }
-
-  @When('I add {string} to my todos')
-  async addTodo(text: string) {
-    await this.todoPage.addTodo(text);
-  }
-
-  @Then('I should see {int} todos')
-  async checkTodoCount(count: number) {
-    await this.todoPage.expectTodoCount(count);
-  }
-}
-```
-
-### Múltiplos Fixtures
-
-```typescript
-export
-@Fixture<typeof test>('loginPage')
-@Fixture<typeof test>('todoPage')
-class AuthenticatedSteps {
-  @Given('I am logged in')
-  async login() {
-    await this.loginPage.login('user@example.com', 'password');
-  }
-
-  @When('I visit my todos')
-  async visitTodos() {
-    await this.todoPage.goto();
-  }
-}
-```
-
----
 base_confidence: 0.5
 
 ## Data Tables
@@ -668,49 +390,6 @@ When('I fill the form:', async ({ page }, table: DataTable) => {
 | `rows()`        | Array de arrays, sem cabeçalho                      |
 | `rowsHash()`    | Objeto chave-valor (2 colunas, 1ª é chave, 2ª valor) |
 
----
-base_confidence: 0.5
-
-## Doc Strings
-
-Blocos de texto multi-linha com `"""`:
-
-```gherkin
-When I write the following review:
-  """
-  This product is amazing!
-  I highly recommend it to everyone.
-  Five stars!
-  """
-```
-
-```typescript
-When('I write the following review:', async ({ page }, docString: string) => {
-  await page.getByRole('textbox', { name: 'Review' }).fill(docString);
-});
-```
-
-### Doc String com JSON
-
-```gherkin
-When I send the API request:
-  """json
-  {
-    "name": "Test Product",
-    "price": 29.99,
-    "category": "electronics"
-  }
-  """
-```
-
-```typescript
-When('I send the API request:', async ({ request }, docString: string) => {
-  const data = JSON.parse(docString);
-  await request.post('/api/products', { data });
-});
-```
-
----
 base_confidence: 0.5
 
 ## Compartilhamento de Estado entre Steps
@@ -755,54 +434,6 @@ Then('I should see my items', async ({ page, world }) => {
 });
 ```
 
----
-base_confidence: 0.5
-
-## Tags Especiais
-
-Playwright BDD reconhece tags especiais que alteram o comportamento do teste:
-
-| Tag       | Efeito                                           | Equivalente Playwright        |
-|-----------|--------------------------------------------------|-------------------------------|
-| `@skip`   | Pula o cenário                                   | `test.skip()`                 |
-| `@only`   | Executa **apenas** este cenário                  | `test.only()`                 |
-| `@fail`   | Marca como falha esperada (falha → teste passa)  | `test.fail()`                 |
-| `@fixme`  | Marca como instável (falha não interrompe)       | `test.fixme()`                |
-
-```gherkin
-@skip
-Scenario: Feature not ready
-  Given this is skipped
-
-@only
-Scenario: Debug this specific test
-  Given I need to focus on this
-
-@fail
-Scenario: Known bug #123
-  Given this is expected to fail
-
-@fixme
-Scenario: Intermittently failing test
-  Given this sometimes fails
-```
-
-### Filtragem por Tag na Execução
-
-```bash
-# Apenas smoke tests
-npx playwright test --grep @smoke
-
-# Excluir slow tests
-npx playwright test --grep-invert @slow
-
-# Combinar tags (AND)
-npx playwright test --grep "@smoke.*@critical"
-```
-
-Tags em **Feature** são herdadas por todos os cenários dentro dela.
-
----
 base_confidence: 0.5
 
 ## Execução
@@ -841,20 +472,6 @@ Terminal 2 — executa testes continuamente:
 npx playwright test --watch
 ```
 
----
-base_confidence: 0.5
-
-## Export de Steps
-
-Gera documentação de todos os steps registrados:
-
-```bash
-npx bddgen export
-```
-
-Útil para auditoria, referência da equipe e debugging de steps não encontrados.
-
----
 base_confidence: 0.5
 
 ## Troubleshooting
@@ -879,43 +496,6 @@ base_confidence: 0.5
 3. Ative `verbose: true` na configuração para detalhes.
 4. Confira todos os imports nos arquivos de step.
 
----
-base_confidence: 0.5
-
-## Estrutura de Diretórios Recomendada
-
-```
-project/
-├── playwright.config.ts
-├── features/
-│   ├── auth/
-│   │   ├── login.feature
-│   │   └── logout.feature
-│   └── products/
-│       └── catalog.feature
-├── steps/
-│   ├── fixtures.ts
-│   ├── parameters.ts
-│   ├── common/
-│   │   ├── navigation.steps.ts
-│   │   └── forms.steps.ts
-│   ├── auth/
-│   │   ├── login.steps.ts
-│   │   └── logout.steps.ts
-│   └── products/
-│       ├── catalog.steps.ts
-│       └── cart.steps.ts
-└── .features-gen/          # Gerado — adicionar ao .gitignore
-```
-
-### .gitignore
-
-```
-# Playwright BDD generated files
-.features-gen/
-```
-
----
 base_confidence: 0.5
 
 ## Boas Práticas
@@ -946,27 +526,6 @@ Given('I am on a supported browser', async ({ browserName }) => {
 });
 ```
 
----
-base_confidence: 0.5
-
-## Referência Rápida — Gherkin Keywords
-
-| Keyword     | Função                              |
-|-------------|-------------------------------------|
-| `Feature:`  | Título e descrição da funcionalidade |
-| `Scenario:` | Um caso de teste específico         |
-| `Given`     | Pré-condição (contexto inicial)     |
-| `When`      | Ação ou evento                      |
-| `Then`      | Resultado esperado                  |
-| `And` / `But` | Continuação do step anterior      |
-| `Background:` | Setup compartilhado entre cenários |
-| `Scenario Outline:` | Cenário data-driven com `Examples:` |
-| `Examples:` | Tabela de dados para o Outline      |
-| `Rule:`     | Agrupa cenários sob uma regra de negócio |
-| `"""`       | Doc string (texto multi-linha)      |
-| `|`         | Data table                          |
-
----
 base_confidence: 0.5
 
 > **Fonte:** Documentação oficial do [playwright-bdd](https://github.com/vitalets/playwright-bdd).

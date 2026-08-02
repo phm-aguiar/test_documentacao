@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo fornece uma referência detalhada sobre o Vite, incluindo sua configuração, funcionalidades, API de plugins e processos de build e SSR."
+resumo: "Vite é um build tool frontend com desenvolvimento rápido e builds de produção otimizados, suportando TypeScript, ESM e HMR. Oferece configuração flexible através de funções condicionais e assíncronas."
 ---
 
 # Vite Reference
@@ -312,4 +312,3 @@ const env = loadEnv('development', process.cwd(), '')
 - `@vitejs/plugin-react` — React com Oxc/Babel
 - `@vitejs/plugin-react-swc` — React com SWC
 - `@vitejs/plugin-legacy` — Legacy browser support
-

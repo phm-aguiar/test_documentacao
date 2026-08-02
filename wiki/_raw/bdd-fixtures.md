@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como usar fixtures no BDD com Playwright, incluindo $test, $testInfo e $step."
+resumo: "Playwright-BDD oferece fixtures internas para facilitar o desenvolvimento, incluindo `$test` e `$testInfo` para acessar informações sobre os testes e `$step` para obter detalhes da etapa atual."
 ---
 
 ## Playwright-BDD fixtures

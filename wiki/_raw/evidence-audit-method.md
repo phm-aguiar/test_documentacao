@@ -1,5 +1,5 @@
 ---
-resumo: "Metodologia para auditoria de evidências, utilizando falsificaçãoismo e avaliação da qualidade das declarações."
+resumo: "O método de auditoria de evidências baseado em Karl Popper se concentra na especificação de critérios falsificadores para asserções, avaliando a qualidade das evidências, identificando vieses cognitivos e apresentando explicações alternativas, com o objetivo de determinar a força total da evidência em vez de desprovar um argumento."
 ---
 
 ## Core Principle

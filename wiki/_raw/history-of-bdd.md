@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo contém uma visão geral da história e dos princípios de Behavior-driven development (BDD), iniciado por Daniel Terhorst-North em 2006. O BDD tem evoluído para se tornar um método tanto para análise quanto para testes automatizados em nível de aceitação."
+resumo: "O texto explora o desenvolvimento de ferramentas de suporte à Implementação Orientada por Contrato (BDD), destacando o início do JBehave em 2003 e a posterior criação do RSpec em 2005. O Cucumber foi então desenvolvido como uma melhor versão do Story Runner do RSpec, focando na colaboração de toda a equipe, incluindo não-coders."
 ---
 
 ## Early tools supporting BDD

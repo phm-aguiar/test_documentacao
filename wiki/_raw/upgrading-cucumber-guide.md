@@ -1,5 +1,5 @@
 ---
-resumo: "Este guia explica como atualizar o Cucumber, destacando as mudanças de versão e fornecendo orientações sobre como lidar com atualizações majoristas."
+resumo: "O Cucumber usa a especificação SemVer para numerar as versões, onde mudanças na parte mais à direita (patch) não exigem ação, alterações na meio (minor) também, enquanto uma mudança na mais à esquerda (major) pode quebrar funcionalidades existentes. Para obter detalhes sobre as mudanças e conselhos de atualização em versões maiores, consulte os registros de alterações específicos para cada implementação do Cucumber."
 ---
 
 ## Versioning

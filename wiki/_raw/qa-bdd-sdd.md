@@ -1,24 +1,10 @@
 ---
-resumo: "Este documento explora a estratégia de Quality Assurance (QA) no framework SDD, integrando BDD, TDD e o agente QA para garantir a qualidade desde a especificação até a execução."
+resumo: "No SDD, a qualidade é integrada ao pipeline, combinando BDD (Behavior-Driven Development) para definir os requisitos de negócio em termos de comportamento e TDD (Test-Driven Development) para implementar e validar o código. Essa abordagem garante que tanto o 'o quê' quanto o 'como' do sistema sejam adequadamente especificados e testados."
 ---
 
 # QA & BDD no Framework SDD
 
 > *Qualidade não é uma etapa final — é o fio condutor que conecta a especificação à implementação. No SDD, QA é embedded no pipeline, não um checkpoint externo.*
-
----
-
-## Visão Geral da Estratégia de QA
-
-No framework **Spec-Driven Development (SDD)** — [[concepts/sdd|veja SDD]] —, a qualidade é garantida por um ciclo fechado de validação que começa na especificação e termina na evidência de testes. O guardião desse ciclo é o **agent-qa** (feature 007), um subagente leaf spawnado pelo orchestrator que valida implementações contra a spec, escreve cenários Gherkin, executa testes e tem poder de **rejeitar** tarefas que não atendem aos critérios.
-
-A estratégia se apoia em três pilares:
-
-1. **BDD na especificação** — Cenários Gherkin documentam o comportamento esperado antes de qualquer código.
-2. **TDD na implementação** — Testes unitários guiam o design do código, escritos a partir dos cenários BDD.
-3. **Validação automatizada** — O agent-qa executa lint, testes, cobertura e reporta DONE/REJECTED/BLOCKED.
-
----
 
 ## Como BDD e TDD se Complementam
 
@@ -46,63 +32,6 @@ BDD (especificação) ──define o "o quê"──> TDD (implementação)
 - **TDD responde** "como implementar esse comportamento corretamente?" — Testes unitários.
 - **QA une ambos**: usa os cenários BDD como entrada e executa tanto os testes BDD (Cucumber/Playwright BDD) quanto os testes TDD (unitários) na validação.
 
----
-
-## Fluxo Completo: Specs BDD → TDD → Implementação → Testes
-
-```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                        PIPELINE SDD — QA EMBEDDED                       │
-└─────────────────────────────────────────────────────────────────────────┘
-
-  ┌──────────┐    ┌──────────────┐    ┌──────────┐    ┌──────────┐
-  │ SPEC BDD │───>│  TDD (Dev)   │───>│ IMPLEMENT │───>│ QA VALIDA│
-  │ (Gherkin)│    │ (testes     )│    │ (código)  │    │ (agente) │
-  └──────────┘    └──────────────┘    └──────────┘    └──────────┘
-       │                │                  │               │
-       │ 1. Cenários    │ 2. Testes        │ 3. Código     │ 4. Gherkin +
-       │    Given/When/ │    unitários     │    que passa  │    testes  +
-       │    Then na     │    derivados dos │    nos testes │    lint    +
-       │    spec        │    cenários      │    TDD        │    cobertura
-       │                │                  │               │
-       ▼                ▼                  ▼               ▼
-  ┌──────────┐    ┌──────────────┐    ┌──────────┐    ┌──────────┐
-  │ Feature  │    │ _test.go     │    │ main.go  │    │ DONE /   │
-  │ .feature │    │ *.spec.ts    │    │ *.ts     │    │ REJECTED │
-  └──────────┘    └──────────────┘    └──────────┘    └──────────┘
-```
-
-### Passo a passo detalhado:
-
-1. **Especificação (sdd-brainstorm → spec.md)**
-   - A spec contém cenários Gherkin que definem o comportamento esperado.
-   - Esses cenários são escritos em linguagem de negócio (Given/When/Then).
-   - Referência: [[bdd-specification-process|Processo de Especificação BDD]].
-
-2. **Planejamento (sdd-generate-plan → plan.md)**
-   - Decisões arquiteturais derivadas dos cenários BDD.
-   - Identificação de funções, módulos e interfaces a serem testadas.
-
-3. **Geração de Tarefas ([[sdd-generate-tasks]] → DAG)**
-   - Tasks atômicas com critérios de aceitação derivados dos cenários.
-
-4. **Implementação pelo agent-dev**
-   - Escreve testes unitários primeiro (TDD) baseados nos cenários BDD.
-   - Implementa o código que passa nos testes.
-   - Reporta DONE com evidência de testes passando.
-
-5. **Validação pelo agent-qa**
-   - Lê a spec e os cenários BDD.
-   - Escreve/executa testes Gherkin (Cucumber/Playwright BDD).
-   - Executa testes unitários e lint.
-   - Verifica cobertura.
-   - Reporta: **DONE** (tudo OK), **REJECTED** (testes falham, força re-spawn do Dev), ou **BLOCKED** (spec ambígua).
-
-6. **Ciclo de retry**
-   - Máximo 3 rejeições. Após isso, escala para humano.
-
----
-
 ## Quando Usar Gherkin vs Cucumber vs Playwright BDD
 
 | Ferramenta | Propósito | Quando usar | Quando **não** usar |
@@ -120,49 +49,6 @@ A spec usa Gherkin?  ──Sim──>  O cenário precisa de browser?
 
                           ──Não──>  Testes unitários (TDD puro, sem BDD)
 ```
-
----
-
-## Mapa das Referências Disponíveis
-
-O diretório `wiki/references/` contém seis páginas que formam a base de conhecimento de QA do framework:
-
-| # | Página | Conteúdo | Quando consultar |
-|---|--------|----------|------------------|
-| 1 | [[bdd-specification-process|Processo de Especificação BDD]] | Metodologia BDD, estrutura Gherkin, palavras-chave, cenários, Background, Scenario Outline, Rules, boas práticas de escrita | Durante a especificação (sdd-brainstorm) e quando o agent-qa for interpretar cenários da spec |
-| 2 | [[gherkin-syntax|Sintaxe Gherkin — Referência Completa]] | Referência completa da sintaxe: keywords, step arguments, Doc Strings, Data Tables, tags, internacionalização, organização de diretórios | Consulta rápida durante a escrita de qualquer arquivo `.feature` |
-| 3 | [[gherkin-best-practices|Gherkin — Boas Práticas]] | Regra de ouro, boas práticas essenciais, anti-patterns, estilo declarativo vs imperativo, dicas de revisão, checklist | Revisão e linting de cenários Gherkin pelo agent-qa |
-| 4 | [[gherkin-examples|Exemplos de Gherkin]] | Exemplos reais: busca de produtos, carrinho de compras, login, saque bancário, validação de senha, controle de acesso; comparações lado a lado | Template e inspiração para escrever novos cenários |
-| 5 | [[cucumber-basics|Cucumber & BDD — Referência Completa]] | Core concepts, step definitions (JS/TS/Java/Ruby), hooks, World context, Data Tables, Doc Strings, Page Object, boas práticas e anti-patterns | Quando o agent-qa for implementar step definitions para Cucumber |
-| 6 | [[playwright-bdd|Playwright BDD — Referência Completa]] | Instalação, configuração com `defineBddConfig`, projects, step definitions com `createBdd`, fixtures, POM, Data Tables, tags especiais, execução, troubleshooting | Quando o agent-qa for executar testes E2E com browser via Playwright BDD |
-| 7 | [[tdd-methodology|TDD Methodology]] | Ciclo Red-Green-Refactor-Commit, princípios FIRST, padrão AAA, naming conventions, organização de testes, 8 anti-patterns com exemplos em Python/pytest | Durante implementação (agent-dev) e validação de qualidade de testes (agent-qa) |
-| 8 | [[recipe-step-executor|Recipe Step Executor]] | Implementação de referência em Python: executor de workflows com condições, DAG, retry/backoff, timeout, templates e sub-recipes. Cobertura de testes com 6 features + 7 cross-feature interactions | Referência para smoke-tests e padrão de executor para testes BDD |
-
-### Relação entre as referências:
-
-```
-                    ┌──────────────────────┐
-                    │  qa-overview.md      │ ← Você está aqui
-                    │  (estratégia, mapa)  │
-                    └──────────┬───────────┘
-                               │
-              ┌────────────────┼────────────────┐
-              │                │                │
-              ▼                ▼                ▼
-    ┌─────────────────┐ ┌─────────────┐ ┌──────────────────┐
-    │ BDD Especificação│ │ Ferramentas │ │ Validação & QA   │
-    ├─────────────────┤ ├─────────────┤ ├──────────────────┤
-    │ bdd-specification│ │ gherkin-   │ │ playright-bdd[] │
-    │ -process         │ │ syntax     │ │ cucumber-basics │
-    │                  │ │ gherkin-   │ │                  │
-    │                  │ │ best-      │ │                  │
-    │                  │ │ practices  │ │                  │
-    │                  │ │ gherkin-   │ │                  │
-    │                  │ │ examples   │ │                  │
-    └─────────────────┘ └─────────────┘ └──────────────────┘
-```
-
----
 
 ## Como as Skills do Agent-QA Usarão Essas Referências
 
@@ -219,53 +105,6 @@ O **agent-qa** (spec 007) é um agente claude com persona fixa e **skills de tes
 5. QA executa testes, lint, cobertura
 6. QA formata evidência → reporta DONE/REJECTED/BLOCKED
 ```
-
----
-
-## Recomendações de Próximos Passos
-
-### Imediatos (curto prazo)
-
-1. **Criar as skills de teste do agent-qa**
-   - `gherkin-scenarios` — Skill para gerar cenários Gherkin a partir de specs.
-   - `cucumber-step-defs` — Skill para implementar step definitions.
-   - `playwright-bdd-runner` — Skill para executar testes com Playwright BDD.
-   - `local-test-runner` — Skill para execução de testes unitários e lint.
-
-2. **Definir thresholds de qualidade**
-   - Cobertura mínima: 80% (com exceções documentadas para tasks pequenas).
-   - Lint: zero warnings (golint, ESLint, etc.).
-   - Testes: exit code 0 em toda a suite.
-
-3. **Homologar a stack de teste**
-   - Definir para cada stack homologada (Go, Node/Python futuramente) qual runner usar:
-     - Cucumber vs Playwright BDD.
-     - Framework de teste unitário (Go test, Jest, Vitest, pytest).
-
-### Médio prazo
-
-4. **Integrar QA ao pipeline CI/CD**
-   - O agent-qa deve ser executado automaticamente em PRs.
-   - Evidência de QA deve ser anexada ao PR como comentário.
-
-5. **Criar dashboard de qualidade**
-   - Métricas: cobertura por pacote, taxa de aprovação, tempo médio de validação.
-   - Usar wiki-dashboard para visualizar.
-
-6. **Expandir as referências**
-   - Adicionar guias por stack (ex: `go-test-guide.md`, `jest-config.md`).
-   - Documentar anti-patterns específicos do framework.
-
-### Longo prazo
-
-7. **Automatizar a evolução das referências**
-   - Quando uma skill for atualizada, as referências devem ser revisadas automaticamente via `wiki-ingest`.
-   - Usar wiki-query para verificar consistência entre skills e referências.
-
-8. **QA como gate de release**
-   - O agent-qa deve ser o último gate antes de um release, validando regressão completa.
-
----
 
 ## Notas Técnicas
 

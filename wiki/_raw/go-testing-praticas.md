@@ -1,5 +1,5 @@
 ---
-resumo: "Guia de boas práticas para testes em Go, incluindo padrões, regras de estilo e sugestões de escrita."
+resumo: "Go Testing é uma biblioteca de teste para o Go, que suporta várias abordagens para testes unitários, como t.Error, t.Fatal, cmp.Diff e Table-driven Tests. É recomendado usar a biblioteca padrão do Go em vez de bibliotecas de terceiros para garantir compatibilidade e consistência."
 ---
 
 # Go Testing
@@ -15,28 +15,6 @@ resumo: "Guia de boas práticas para testes em Go, incluindo padrões, regras de
 | Subtests | Need filtering, parallel execution, or naming |
 | `t.Helper()` | Any test helper function (call as first statement) |
 | `t.Cleanup()` | Teardown in helpers instead of defer |
-
----
-
-## Useful Test Failures
-
-> **Normative**: Test failures must be diagnosable without reading the test
-> source.
-
-Every failure message must include: function name, inputs, actual (got), and
-expected (want). Use the format `YourFunc(%v) = %v, want %v`.
-
-```go
-// Good:
-t.Errorf("Add(2, 3) = %d, want %d", got, 5)
-
-// Bad: Missing function name and inputs
-t.Errorf("got %d, want %d", got, 5)
-```
-
-Always print got before want: `got %v, want %v` — never reversed.
-
----
 
 ## No Assertion Libraries
 
@@ -55,27 +33,6 @@ JSON/serialized output — compare semantically instead.
 
 > *Consulte TEST-HELPERS para detalhes.*
 > custom comparison helpers or domain-specific test utilities.
-
----
-
-## t.Error vs t.Fatal
-
-> **Normative**: Use `t.Error` by default to report all failures in one run.
-> Use `t.Fatal` only when continuing is impossible.
-
-**Choose `t.Fatal` when:**
-- Setup fails (DB connection, file load)
-- The next assertion depends on the previous one succeeding (e.g., decode after
-  encode)
-
-**Never call `t.Fatal`/`t.FailNow` from a goroutine** other than the test
-goroutine — use `t.Error` instead.
-
-> *Consulte TEST-HELPERS para detalhes.*
-> helpers that need to choose between t.Error and t.Fatal, or for detailed
-> examples of both.
-
----
 
 ## Table-Driven Tests
 
@@ -98,30 +55,6 @@ or multiple branches — write separate test functions instead.
 
 > **Validation**: After generating or modifying tests, run `go test -run TestXxx -v` to verify the tests compile and pass. Fix any compilation errors before proceeding.
 
----
-
-## Test Helpers
-
-> **Normative**: Test helpers must call `t.Helper()` first and use `t.Cleanup()`
-> for teardown.
-
-```go
-func setupTestDB(t *testing.T) *sql.DB {
-    t.Helper()
-    db, err := sql.Open("sqlite3", ":memory:")
-    if err != nil {
-        t.Fatalf("Could not open database: %v", err)
-    }
-    t.Cleanup(func() { db.Close() })
-    return db
-}
-```
-
-> *Consulte TEST-HELPERS para detalhes.*
-> test helpers, cleanup functions, or custom comparison utilities.
-
----
-
 ## Test Error Semantics
 
 > **Advisory**: Test error semantics, not error message strings.
@@ -142,28 +75,10 @@ if gotErr := err != nil; gotErr != tt.wantErr {
 }
 ```
 
----
-
-## Test Organization
-
-> *Consulte TEST-ORGANIZATION para detalhes.*
-> working with test doubles, choosing test package placement, or scoping test
-> setup.
-
-> *Consulte VALIDATION-APIS para detalhes.*
-> designing reusable test validation functions.
-
----
-
 ## Integration Testing
 
 > *Consulte INTEGRATION para detalhes.*
 > TestMain, acceptance tests, or tests that need real HTTP/RPC transports.
-
----
-
-
----
 
 ## Related Skills
 

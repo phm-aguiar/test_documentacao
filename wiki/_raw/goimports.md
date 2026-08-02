@@ -1,5 +1,5 @@
 ---
-resumo: "O 'goimports' é uma ferramenta do Go que corrige e formata automaticamente as linhas de importação, adicionando aquelas faltantes e removendo as não utilizadas."
+resumo: "O goimports é um comando que atualiza as linhas de importação em arquivos Go, adicionando as necessárias e removendo as não utilizadas. É uma extensão do `gofmt`, formatando o código da mesma forma."
 ---
 
 # goimports
@@ -8,42 +8,9 @@ resumo: "O 'goimports' é uma ferramenta do Go que corrige e formata automaticam
 
 **Fonte**: [pkg.go.dev/golang.org/x/tools/cmd/goimports](https://pkg.go.dev/golang.org/x/tools/cmd/goimports)
 
----
-
-## Installation
-
-```bash
-go install golang.org/x/tools/cmd/goimports@latest
-```
-
----
-
 ## Overview
 
 In addition to fixing imports, goimports also formats your code in the same style as `gofmt` so it can be used as a replacement for your editor's gofmt-on-save hook.
-
----
-
-## Editor Integration
-
-### Emacs
-
-Make sure you have the latest [go-mode.el](https://github.com/dominikh/go-mode.el). Then in your `.emacs`:
-
-```elisp
-(setq gofmt-command "goimports")
-(add-hook 'before-save-hook 'gofmt-before-save)
-```
-
-### Vim
-
-Set `gofmt_command` to `goimports`.
-
-### GoSublime
-
-Follow the steps described [here](http://michaelwhatcott.com/gosublime-goimports/).
-
----
 
 ## Usage with golangci-lint
 

@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo é um modelo de especificação para novas funcionalidades, incluindo metadados, propósito, escopo, comportamento esperado, casos atípicos e critérios de sucesso."
+resumo: "Este documento descreve um esboço técnico para uma nova feature, incluindo seu propósito, escopo, comportamento esperado em diferentes cenários, restrições e critérios de sucesso. É estruturado com seções detalhadas sobre as partes do produto dentro e fora do escopo da funcionalidade, exemplos de uso, casos limites e considerações técnicas."
 ---
 
 # Spec: {{FEATURE_NAME}}

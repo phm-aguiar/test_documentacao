@@ -1,5 +1,5 @@
 ---
-resumo: "Documentação oficial sobre como estender MDX com plugins remark, rehype e recma para transformar conteúdo em diferentes estágios da compilação."
+resumo: "Este texto explora a extensão de conteúdo MDX através de plugins que operam em três estágios da compilação: remark (MD AST), rehype (HAST) e recma (ESTree). Além dos plugins específicos para MDX, aborda como os componentes podem ser passados, definidos ou importados em tempo de execução."
 ---
 
 # Estendendo MDX

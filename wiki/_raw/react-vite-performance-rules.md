@@ -1,5 +1,5 @@
 ---
-resumo: "Guia de otimização de performance para aplicações React usando Vite, abrangendo 23 regras em 6 categorias."
+resumo: "Este guia abrange 23 regras em 6 categorias para otimizar o desempenho de aplicações React com Vite, cobrindo desde configuração de build até análise de bundle."
 ---
 
 # React + Vite Performance Rules
@@ -115,5 +115,3 @@ export default defineConfig({
 - Vite Reference — Config, features, plugins, build/SSR
 - Vite Environment API — Multi-environment (Vite 6+)
 - Vite Rolldown Migration — Migração Vite 7 → 8
-
-

@@ -1,5 +1,5 @@
 ---
-resumo: "Guia passo a passo para escrever e adicionar linters personalizados ao golangci-lint."
+resumo: "O texto explica como escrever e adicionar linters personalizados a ferramentas de linting como o golangci-lint, utilizando a API `go/analysis`."
 ---
 
 ## Table of Contents

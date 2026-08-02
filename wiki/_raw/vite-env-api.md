@@ -1,5 +1,5 @@
 ---
-resumo: "API de múltiplos ambientes do Vite 6+: configuração de runtimes client/server/edge com herança de config e custom environment providers."
+resumo: "A Environment API do Vite 6+ permite configurar múltiplos ambientes de runtime além da divisão tradicional client/SSR, oferecendo maior flexibilidade para projetos complexos."
 ---
 
 # Vite Environment API (Vite 6+)
@@ -94,5 +94,3 @@ Exemplo: o plugin Vite da Cloudflare roda código no runtime `workerd` durante d
   },
 }
 ```
-
-

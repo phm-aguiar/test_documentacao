@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como definir variáveis de ambiente no Cucumber, focando na segurança e instruções específicas para diferentes sistemas operacionais."
+resumo: "O texto explica como definir variáveis de ambiente para executar o Cucumber em diferentes ambientes, incluindo terminais e editores/IDEs."
 ---
 
 ## Terminal

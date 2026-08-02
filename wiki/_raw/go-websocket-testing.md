@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento aborda os padrões e boas práticas para o teste de WebSocket em Go usando a biblioteca gorilla/websocket. Inclui estratégias de teste unitário, integração e end-to-end."
+resumo: "Este texto descreve estratégias e implementações para testar servidores WebSocket em Go, incluindo testes unitários, de integração e E2E. As ferramentas utilizadas são o pacote padrão `testing`, `httptest.Server` com cliente gorilla e testes baseados em goroutines."
 ---
 
 # Go WebSocket Testing

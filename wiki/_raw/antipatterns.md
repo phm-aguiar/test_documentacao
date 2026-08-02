@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre melhores práticas para escrita de testes automatizados em Gherkin, focando em evitar padrões anti-patterns e melhorar a clareza e manutenção dos cenarios de teste."
+resumo: "Gherkin Anti-Patterns é um guia para escrever cenários de teste em Gherkin de forma clara e eficaz, evitando padrões ruins como cenários longos, passos imperativos ou dados irrelevantes. O foco é garantir que os testes avaliem o comportamento esperado do sistema em vez da implementação."
 ---
 
 # Gherkin Anti-Patterns

@@ -1,5 +1,5 @@
 ---
-resumo: "Descreve o padrão de opções funcionais em Go, incluindo seu uso, componentes principais e implementação."
+resumo: "O padrão Functional Options permite configurar objetos de forma flexível, aceitando uma variável de opções que são aplicadas no construtor. Isso é útil para APIs com muitos argumentos opcionais e quando se deseja manter uma interface limpa do chamador."
 ---
 
 # Functional Options Pattern

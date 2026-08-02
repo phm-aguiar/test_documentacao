@@ -1,5 +1,5 @@
 ---
-resumo: "Guia para usar o método de questionamento socrático em AI-assistidos, focando na exposição de premissas e aprofundamento do entendimento."
+resumo: "Socratic questioning é uma técnica que ajuda a identificar falhas na lógica de alguém ao provocar pensamento crítico e expondo premissas ocultas. Os tipos de perguntas incluem clareamento, questionamento sobre suposições e outras categorias para estimular reflexão profunda."
 ---
 
 ## Core Principle

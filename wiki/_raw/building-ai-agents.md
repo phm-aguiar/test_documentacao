@@ -1,5 +1,5 @@
 ---
-resumo: "O artigo documenta a evolução da arquitetura de agentes AI para clientes em compliance, analytics, content generation e customer support. Os principais pontos incluem a abandono do LangChain após três projetos por questões de conveniência, a escolha do Claude 3.5 Sonnet como modelo padrão devido à melhor capacidade de seguir instruções e chamada de ferramentas, e o reconhecimento da importância do design de ferramentas em comparação com a seleção de modelos."
+resumo: "O artigo documenta a evolução da arquitetura em sistemas de agentes AI para clientes em compliance, analytics, content generation e suporte ao cliente, destacando decisões cruciais como o abandono do LangChain favorável ao Claude 3.5 Sonnet por melhor desempenho em instruções e chamadas de ferramentas. Também destaca a importância da infraestrutura de avaliação prévia no desenvolvimento dos agentes."
 ---
 
 # Building AI Agents: Architecture, Trade-offs, and What We've Learned

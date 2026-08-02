@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento explora a integração do subsistema wiki Obsidian com o framework SDD, descrevendo o fluxo de trabalho e os principais componentes envolvidos."
+resumo: "O fluxo Obsidian é um subsistema integrado ao ciclo de vida do framework SDD, orquestrado pelo agente principal para capturar e processar informações na wiki, desde a brainstorming até a atualização da página no repositório."
 ---
 
 # Fluxo Obsidian — Integração com o Framework

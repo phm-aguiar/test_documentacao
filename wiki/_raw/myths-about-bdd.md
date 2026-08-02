@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento explora e desmentge os mitos mais comuns sobre o desenvolvimento orientado por comportamento (Behavior-Driven Development, BDD). O foco está na importância de conversas eficazes antes da automação e no processo contínuo de descoberta."
+resumo: "O texto descreve vários mitos sobre BDD (Behavior-Driven Development), incluindo a ideia de que as práticas podem ser aplicadas em qualquer ordem, que a automação pode começar após o código ser implementado, que a descoberta não requer conversas e que usar Cucumber garante BDD. O texto enfatiza a importância de uma abordagem colaborativa na descoberta de exemplos e cenários."
 ---
 
 ## Myth: You can pick and choose the practices in any order

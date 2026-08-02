@@ -1,5 +1,5 @@
 ---
-resumo: "O documento descreve o padrão de implementação Go para serviços, incluindo estruturas DTO, interfaces de porta e implementações de serviço."
+resumo: "O Go Service é uma arquitetura modular para geração de serviços em GO. Utiliza um padrão de três arquivos (DTO, Port e Service) para organizar funcionalidades específicas, como senders, geradores de tokens, hasheiros de senhas, compiladores de templates e lookup em cache."
 ---
 
 # Go Service

@@ -1,5 +1,5 @@
 ---
-resumo: "Arquivo de configuração para o linter Stylecheck, que é uma substituição para golint."
+resumo: "Stylecheck é um substituto para golint, uma ferramenta de linting em Go que verifica o estilo e a qualidade do código. Ele permite personalizar várias configurações como whitelist de importações, inicialismos permitidos, códigos de status HTTP aceitáveis e checks específicos a serem ignorados."
 ---
 
 # [[stylecheck]]

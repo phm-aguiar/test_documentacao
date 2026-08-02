@@ -1,5 +1,5 @@
 ---
-resumo: "Guia para configurar e integrar MDX em projetos usando diferentes bundlers, JSX runtimes, editores e tipos."
+resumo: "O texto fornece um guia de integração do MDX (Markdown com JSX) em diferentes bundlers e JSX runtimes, incluindo esbuild, Rollup, webpack, Node.js e editores suportados. Também aborda tipagem e integrações específicas para Vite."
 ---
 
 # Getting Started com MDX

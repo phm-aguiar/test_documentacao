@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre a nova funcionalidade 'Fix with AI' do Playwright-BDD v8.1.0, que sugere correções automatizadas para falhas de testes usando inteligência artificial."
+resumo: "O texto descreve como ativar a funcionalidade de correção com IA no Playwright-BDD, incluindo as versões mínimas necessárias, adicionar configurações específicas e explicações sobre como visualizar e copiar prompts nos relatórios HTML do Playwright e Cucumber."
 ---
 
 ## How to enable

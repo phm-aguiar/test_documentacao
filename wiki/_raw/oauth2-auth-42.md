@@ -1,5 +1,5 @@
 ---
-resumo: "Explica como o OAuth2 implementa o fluxo authorization code para a API 42, gerenciando a troca de código por token de acesso e atualizando os dados do usuário no PostgreSQL."
+resumo: "OAuth2 é um protocolo de autorização que permite o acesso seguro a recursos protegidos em API 42, utilizando o fluxo authorization code para gerar tokens de acesso e autenticar usuários."
 ---
 
 # OAuth2 (Autenticação 42)

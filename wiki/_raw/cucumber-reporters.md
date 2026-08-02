@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como usar reporters Cucumber com Playwright-BDD para geração de relatórios."
+resumo: "O Playwright-BDD oferece suporte a formatadores Cucumber que permitem gerar relatórios de testes com recursos como capturas de tela, vídeos e rastreamentos. Além disso, ele adapta os relatórios do Cucumber para exibir o conceito de projetos da Playwright."
 ---
 
 ## Cucumber Reporters

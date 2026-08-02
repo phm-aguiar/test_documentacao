@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo fornece uma referência sobre como usar a API do Cucumber para implementar testes automatizados com base em cenários descritos em arquivos Gherkin."
+resumo: "O Cucumber permite passar argumentos dinâmicos para os métodos de definição de etapas, utilizando capture groups em expressões regulares. Também suporta tabelas de dados que podem ser convertidas em coleções como List e Map, facilitando a transmissão de múltiplos valores."
 ---
 
 ## Step arguments

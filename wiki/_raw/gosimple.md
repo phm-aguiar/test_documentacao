@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre ferramentas de linting para Go, incluindo gocyclo, godot e godox."
+resumo: "O texto apresenta configurações para linters específicos do Go, incluindo gocyclo, godot, godox e gofmt, que verificam complexidade cyclômatica de funções, consistência em comentários e formatação do código."
 ---
 
 # gosimple

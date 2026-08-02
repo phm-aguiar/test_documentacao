@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como escrever passos em estilo Playwright usando BDD (Behavior-Driven Development), explicando as convenções de escrita e exemplos práticos."
+resumo: "Playwright-style é uma abordagem para definir passos em testes Playwright que utiliza uma sintaxe semelhante ao Gherkin, suportando padrões Cucumber expressions e permitindo a definição de passos como funções de seta assíncronas."
 ---
 
 ## Playwright-style steps

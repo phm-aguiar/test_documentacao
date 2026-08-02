@@ -1,5 +1,5 @@
 ---
-resumo: "Documentação de padrões de produção para agentes stateful, incluindo StateGraph, checkpointing e human-in-the-loop, com exemplos práticos."
+resumo: "O artigo descreve os padrões de produção para agentes stateful usando LangGraph, incluindo StateGraph, checkpointing, human-in-the-loop e state pruning, baseado em 6 agentes em uso. O texto destaca lições práticas aprendidas na implementação."
 ---
 
 # LangGraph in Production

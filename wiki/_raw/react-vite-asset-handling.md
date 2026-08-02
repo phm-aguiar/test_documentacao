@@ -1,5 +1,5 @@
 ---
-resumo: "Guia com regras de alta importância para o gerenciamento de ativos em projetos React + Vite, incluindo otimização de imagens, uso de SVG como componentes React e tratamento de fontes."
+resumo: "Este texto discute 4 regras de gerenciamento de ativos (asset handling) para React + Vite, com foco em otimização de imagens. As estratégias incluem otimização de peso, lazy loading, uso de formatos modernos e componentes reutilizáveis."
 ---
 
 # React + Vite Asset Handling
@@ -166,4 +166,3 @@ const src = flags[`./assets/flags/${code}.svg`]
 ---
 
 ← Back to React + Vite Performance MoC
-

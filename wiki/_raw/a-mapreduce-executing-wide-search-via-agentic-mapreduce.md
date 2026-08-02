@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento descreve um framework multi-agente chamado A-MapReduce que utiliza a abordagem de MapReduce para tarefas de busca larga. O diferencial do framework é a utilização da memória experiencial, que armazena e reutiliza informações de execuções passadas para melhorar o desempenho."
+resumo: "O A-MapReduce é um framework multi-agente inspirado em MapReduce para tarefas de busca larga, utilizando uma memória experiencial que acumula e reutiliza insights passados para melhorar os resultados das buscas. O sistema utiliza agentes manager para decompor as tarefas, agentes de busca para executá-las em paralelo e um mecanismo de distilação para refinar os dados."
 ---
 
 # A-MapReduce — Executing Wide Search via Agentic MapReduce

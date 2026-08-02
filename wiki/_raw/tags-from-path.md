@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como usar diretórios e arquivos para automaticamente atribuir tags em recursos de BDD com Playwright."
+resumo: "O uso de diretórios e arquivos com prefixo `@` no caminho das funcionalidades permite a atribuição automática de tags, facilitando a organização e isolamento de testes."
 ---
 
 summary: "Knowledge page - summary pending"

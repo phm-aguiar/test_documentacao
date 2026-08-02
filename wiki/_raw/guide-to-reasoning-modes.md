@@ -1,5 +1,5 @@
 ---
-resumo: "Este guia explora como determinar o modo de raciocínio adequado com base nas sinais do usuário, ajudando a tomar decisões mais informadas."
+resumo: "O Signal-to-Mode Mapping é um sistema para identificar a melhor abordagem com base na linguagem e contexto do usuário. O Decision Type Mapping explica quais modos devem ser usados primariamente e secundariamente em diferentes tipos de decisões."
 ---
 
 ## Signal-to-Mode Mapping

@@ -1,5 +1,5 @@
 ---
-resumo: "Referência para o Microsoft Graph sobre apps instalados, abas e mensagens fixadas em chats e canais."
+resumo: "O Microsoft Graph permite gerenciar apps, abas e mensagens pinadas em chats e canais de equipe. As operações suportadas incluem listar, adicionar, obter, atualizar e remover esses recursos, tanto para canais quanto para chats."
 ---
 
 # Microsoft Graph — Apps, Tabs & Pinned Messages in Chat/Channel
@@ -10,36 +10,6 @@ Chats and channels support installed apps (`teamsAppInstallation`), tabs (`teams
 
 - Resource names differ in the endpoint path: `installedApps`, `tabs`, `pinnedMessages`.
 - The examples in the raw sources focus on **team/channel** paths; analogous **chat** paths also exist under `/chats/{chat-id}`.
-
----
-
-## Apps (`teamsApp` / `teamsAppInstallation`)
-
-### Team/Channel Endpoints
-
-| Operation | Method | Endpoint |
-|---|---|---|
-| List enabled apps | GET | `/teams/{team-id}/channels/{channel-id}/enabledApps` |
-| Install app | POST | `/teams/{team-id}/channels/{channel-id}/enabledApps/$ref` |
-| Get enabled app | GET | `/teams/{team-id}/channels/{channel-id}/enabledApps/{app-id}` |
-| Remove (disable) app | DELETE | `/teams/{team-id}/channels/{channel-id}/enabledApps/{app-id}/$ref` |
-
-### Chat Counterparts
-
-| Operation | Method | Endpoint |
-|---|---|---|
-| List | GET | `/chats/{chat-id}/installedApps` |
-| Install | POST | `/chats/{chat-id}/installedApps` |
-| Get | GET | `/chats/{chat-id}/installedApps/{installation-id}` |
-| Upgrade | POST | `/chats/{chat-id}/installedApps/{installation-id}/upgrade` |
-| Remove | DELETE | `/chats/{chat-id}/installedApps/{installation-id}` |
-
-### Key Notes
-- `enabledApps` (channel) operates on `teamsApp` references by ID; `installedApps` (chat) returns `teamsAppInstallation` objects.
-- Install returns `204 No Content`; remove also returns `204 No Content`.
-- Channel `enabledApps` operations require `membershipType: shared`. Chat operations do not have this restriction.
-
----
 
 ## Tabs (`teamsTab`)
 
@@ -68,24 +38,6 @@ Chats and channels support installed apps (`teamsAppInstallation`), tabs (`teams
 - Static tabs matching the team scope are pinned by default if the app manifest defines them.
 - The Files tab is native to a channel or chat and is **not** returned by this API.
 - Supports OData `$filter`, `$select`, and `$expand`.
-
----
-
-## Pinned Messages (`pinnedChatMessageInfo`)
-
-### Chat Endpoints
-
-| Operation | Method | Endpoint |
-|---|---|---|
-| List pinned messages | GET | `/chats/{chat-id}/pinnedMessages` |
-| Pin a message | POST | `/chats/{chat-id}/pinnedMessages` |
-| Unpin a message | DELETE | `/chats/{chat-id}/pinnedMessages/{pinnedChatMessageInfo-id}` |
-
-### Key Notes
-- Pinned messages are read via `chatMessage` collections under `pinnedMessages`.
-- No channel counterpart; pinned messages are a chat-only concept in this API surface.
-
----
 
 ## Permissions Summary
 

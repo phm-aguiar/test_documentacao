@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como usar snippets para criar definições de etapas em testes automatizados."
+resumo: "Snippets são trechos de código predefinidos que permitem criar rapidamente definições para etapas faltantes em testes automatizados, facilitando a implementação de cenários BDD."
 ---
 
 ## Snippets

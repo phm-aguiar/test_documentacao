@@ -1,5 +1,5 @@
 ---
-resumo: "Guia detalhado para criar um Documento de Requisitos de Produto (PRD), incluindo estrutura e conteúdo a serem abordados."
+resumo: "O texto é uma estrutura para a documentação de um produto ou recurso, incluindo visão geral, objetivos, histórias do usuário, principais recursos, experiência do usuário e restrições técnicas. Cada seção oferece detalhes específicos para garantir que o produto seja bem planejado e implementado."
 ---
 
 ## Overview

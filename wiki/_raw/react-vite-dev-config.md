@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento fornece regras de configuração de alta prioridade para o desenvolvimento React usando Vite, incluindo dependências pré-bundling e configurações de HMR."
+resumo: "O texto explica duas regras de configuração de desenvolvimento para React + Vite com alto impacto: dependência pre-bundling e padrões de atualização rápida. A first-bundling ajuda a acelerar o cold start, enquanto os padrões de atualização rápida garantem que as atualizações sejam instantâneas sem perda de estado."
 ---
 
 # React + Vite Development
@@ -136,4 +136,3 @@ if (import.meta.hot) {
 ---
 
 ← Back to React + Vite Performance MoC
-

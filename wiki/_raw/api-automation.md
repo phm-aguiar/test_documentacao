@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como usar APIs para automatização de testes, cobrindo ferramentas populares em diferentes linguagens."
+resumo: "O texto apresenta diversas ferramentas e bibliotecas para automação de testes de API em diferentes linguagens, incluindo RestAssured para Java, PactumJS para JavaScript, HTTParty, Net::HTTP e Faraday para Ruby, além de IDEs como RubyMine com suporte a testes RESTful."
 ---
 
 ## For JVM

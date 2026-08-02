@@ -1,5 +1,5 @@
 ---
-resumo: "O arquivo descreve conceitos de Definições de Passos em Cucumber, explicando como eles são usados para mapear texto em Gherkin a métodos Java que implementam o comportamento correspondente."
+resumo: "As expressões em definições de passos podem ser regulares ou Cucumber Expressions. O exemplo usa Cucumber Expressions. Se preferir usar expressões regulares, os grupos de captura serão passados como argumentos para o método da definição de passo."
 ---
 
 ## Expressions

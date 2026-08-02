@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como fazer afirmações em testes BDD usando Cucumber."
+resumo: "O texto explica como usar diferentes frameworks de assertion em combinação com Cucumber para testes automatizados em Java, abrangendo JUnit 5 e JUnit 4, e menciona brevemente TestNG."
 ---
 
 ## Java

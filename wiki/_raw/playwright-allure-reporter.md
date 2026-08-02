@@ -1,5 +1,5 @@
 ---
-resumo: "Guia para configurar e usar o reporter Allure com o Playwright BDD."
+resumo: "O Allure Reporter é usado para gerar relatórios de teste detalhados com o Playwright, incluindo resultados de cenários BDD e screenshots."
 ---
 
 ## Allure Reporter

@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo resume os principais conceitos de automação de navegador, focando em Selenium WebDriver e seu uso com Cucumber para testes UI."
+resumo: "Selenium WebDriver é uma ferramenta de automação de testes web que oferece uma interface de programação mais simples e concisa, especialmente para páginas web dinâmicas. Ele suporta vários idiomas de programação e pode ser usado em testes UI através de frameworks como Cucumber."
 ---
 
 ## Selenium WebDriver

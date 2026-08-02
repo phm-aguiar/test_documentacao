@@ -1,5 +1,5 @@
 ---
-resumo: "Este tutorial rápido ensina a instalar e usar Cucumber para desenvolver testes de comportamento usando BDD."
+resumo: "O texto explica como criar um projeto Cucumber usando o Maven e a verificar sua instalação."
 ---
 
 ## Create an empty Cucumber project

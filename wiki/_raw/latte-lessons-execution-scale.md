@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo descreve as lições aprendidas durante a primeira execução em escala real do modo 'coordinate' do LATTE, focando em padrões de coordenação e eficiência operacional."
+resumo: "O texto descreve lições aprendidas na implementação do modo 'coordinate' (protocolo LATTE) em uma feature de escala real, destacando a importância do namespace de pacote, a honra das dependências e a verificação empírica dos planos."
 ---
 
 # LATTE — Lições de Coordenação do Lead

@@ -1,5 +1,5 @@
 ---
-resumo: "Descreve o padrão de implementação do Go para errors, incluindo como criar e estruturar erros personalizados em pacotes de erro."
+resumo: "O texto explica como criar e organizar erros personalizados tipados em um módulo, utilizando pacotes especializados para gerenciar erros, seguindo uma estrutura padronizada com imports necessários e variáveis de erro exportadas. O exemplo demonstra como definir e usar erros específicos para validação e casos de uso comuns."
 ---
 
 # Go Error

@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento descreve uma estratégia de mesclagem igualmente ponderada (equal-weight merge) para resultados de agentes paralelos, com foco em garantir equilíbrio na representação dos domínios, ao invés de alterar a lógica de mesclagem."
+resumo: "A estratégia de merge no LATTE foi alterada para um equal-weighting explícito, respeitando a complexidade dos inputs e evitando over-indexação. Esta mudança é implementada através de uma constraint adicional no prompt do dispatcher, sem necessidade de alterações na lógica de merge, proporcionando custo zero em termos de complexidade de código."
 ---
 
 # ADR-006: Merge Strategy — Merge de resultados de agentes paralelos

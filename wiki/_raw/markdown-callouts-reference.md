@@ -1,5 +1,5 @@
 ---
-resumo: "Referência de callouts em Markdown, incluindo tipos básicos, chamadas aninhadas e estilos personalizados."
+resumo: "O texto explica como criar e estilizar diferentes tipos de chamadas de atenção (callouts) em Markdown, incluindo callouts básicos, expandíveis e aninhados. Também lista os tipos suportados, seus alias e ícones associados."
 ---
 
 # Callouts Reference

@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento descreve o protocolo WebSocket, seu uso em tempo real no 42 Chat e como é implementado com a biblioteca gorilla/websocket."
+resumo: "WebSocket é um protocolo de comunicação full-duplex sobre TCP que permite troca de mensagens em tempo real entre cliente e servidor, sendo usado no projeto 42 Chat para uma conexão estabelecida via upgrade HTTP e mantida com ping/pong keepalive."
 ---
 
 # WebSocket (Protocolo)

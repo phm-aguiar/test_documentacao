@@ -1,5 +1,5 @@
 ---
-resumo: "O documento explica como sintetizar diversos frameworks de marca em um único guia operacional, resolvendo conflitos e fornecendo diretrizes práticas."
+resumo: "Este documento descreve o posicionamento da marca, incluindo declarações de posição, prisma de identidade de marca do Kapferer e resumo de voz e tom. Também aborda a distinção entre a marca fundadora e a organizacional e lista práticas próximas."
 ---
 
 ## Raw
@@ -7,20 +7,6 @@ resumo: "O documento explica como sintetizar diversos frameworks de marca em um 
 <!-- Module 90 consolidates outputs from Modules 10–70; minimal new raw input is
      collected here. Capture any final founder statements or corrections made
      during the synthesis pass below. -->
-
----
-
-## Synthesis
-
-### 1. The Why (from Module 10)
-
-> **Core belief:**
->
-> **Behavioural How (values in action):**
->
-> **What we refuse to be:**
-
----
 
 ### 2. Positioning (from Module 20)
 
@@ -30,18 +16,6 @@ resumo: "O documento explica como sintetizar diversos frameworks de marca em um 
 > **[key differentiator]**.
 >
 > **White-space the brand owns:**
-
----
-
-### 3. Audience (from Module 30)
-
-> **Ideal Client Profile (one-paragraph portrait):**
->
-> **Niche the brand is building toward:**
->
-> **Red-flag / disqualifier:**
-
----
 
 ### 4. Kapferer Brand Identity Prism
 
@@ -54,26 +28,6 @@ resumo: "O documento explica como sintetizar diversos frameworks de marca em um 
 | **Reflection** (how clients see themselves using this brand) | |
 | **Self-image** (how clients feel inside when using this brand) | |
 
----
-
-### 4b. Aaker Brand System (from Module 40)
-
-> **Primary archetype** (Mark & Pearson):
->
-> **Secondary archetype** (if present):
->
-> **Aaker brand identity** — four dimensions:
-> - *Brand as product:*
-> - *Brand as organisation:*
-> - *Brand as person (personality):*
-> - *Brand as symbol:*
->
-> **Brand associations** (3–5 key associations the brand should own):
->
-> **Brand equity signals** (what clients would lose if this brand disappeared):
-
----
-
 ### 5. Voice & Tone summary (from Module 50)
 
 > **Voice statement (one paragraph):**
@@ -83,31 +37,11 @@ resumo: "O documento explica como sintetizar diversos frameworks de marca em um 
 > 2.
 > 3.
 
----
-
-### 6. Narrative assets (from Module 60)
-
-> **Trueline:**
->
-> **Brand story arc (one paragraph, usable as an About page starting point):**
-
----
-
 ### 7. Founder / organisation brand boundary (from Module 70)
 
 > **What the founder brand owns:**
 >
 > **What the organisation brand owns:**
-
----
-
-### 8. Tensions resolved (record any module-to-module conflicts and how they were settled)
-
-| Tension | Module A | Module B | Resolution |
-|---|---|---|---|
-| | | | |
-
----
 
 ### 9. Open questions deferred to next session
 

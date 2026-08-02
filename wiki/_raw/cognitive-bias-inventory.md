@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo descreve um inventário estruturado de vieses cognitivos para ser utilizado durante o processo de resolução de problemas, destacando como detectar e mitigar esses vieses em decisões."
+resumo: "O texto explica que os vieses cognitivos não são acusações, mas padrões de raciocínio humanos que distorcem sistemáticamente as decisões. O papel do 'Fool' é alertar sobre a possibilidade de um viesse influenciando uma decisão, sem responsabilizá-lo. Os vieses devem ser apresentados como tendências comuns em certos tipos de decisões e sugestões para mitigá-los."
 ---
 
 ## Core Principle

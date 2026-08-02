@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento descreve um checklist de casos de uso atípicos, abrangendo diferentes tipos de dados e operações que podem ocorrer em sistemas. Inclui verificação de strings, inteiros, slices/arrays, ponteiros/interfaces e erros."
+resumo: "O texto descreve um conjunto de 'edge cases' (casos limite ou atípicos) a serem considerados em diferentes tipos de dados e operações para garantir a robustez e segurança de sistemas. Ele fornece uma lista de exemplos específicos que devem ser testados, como entradas vazias, valores extremos, divisões por zero, entre outros."
 ---
 
 # Edge Cases — Checklist

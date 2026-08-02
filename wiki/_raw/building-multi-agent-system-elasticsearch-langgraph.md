@@ -1,5 +1,5 @@
 ---
-resumo: "Este texto explica como construir um sistema de agente multi-agente usando Elasticsearch e LangGraph, implementando o padrão de reflexão para agentes autocorrretos alimentados por busca híbrida e embeddings ELSER."
+resumo: "Este texto explora a criação de um sistema multi-agente para o qual implementa o padrão de reflexão, onde os agentes colaboram em loops de feedback estruturados para iterativamente melhorar suas respostas. O sistema usa LangGraph para orquestrar fluxos de trabalho cíclicos, Elasticsearch como base de dados com busca híbrida e modelo ELSER para busca semântica e aprendizado contínuo."
 ---
 
 ## Introduction

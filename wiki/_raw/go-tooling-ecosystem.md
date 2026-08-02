@@ -1,5 +1,5 @@
 ---
-resumo: "O ecossistema de ferramentas Go como uma gradiente de disciplina, desde formatação automática até revisão deliberada com thinking tools."
+resumo: "O ecossistema de ferramentas Go se concentra em resolver problemas um após o outro, começando com formatação automática e avançando até análises estáticas complexas, revisões de código e tools intelectuais."
 ---
 
 # Go Tooling Ecosystem

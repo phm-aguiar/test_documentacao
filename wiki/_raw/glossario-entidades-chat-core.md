@@ -1,5 +1,5 @@
 ---
-resumo: "Glossário completo das entidades e conceitos centrais do projeto 42 Chat Core, incluindo Hub, Client, Message, User, JWT, OAuth2, WebSocket e Chi."
+resumo: "O 42 Chat Core MVP utiliza uma arquitetura baseada em Go com Chi como roteador HTTP, PostgreSQL para armazenamento de dados e WebSocket para comunicação em tempo real. As entidades principais incluem Hub para gerenciamento de conexões WebSocket, Client para manter as conexões ativas, Message para o modelo de mensagem, User para a modelagem do usuário, JWT para autenticação e OAuth2 para o fluxo de autorização."
 ---
 
 # Entities — Glossário do 42 Chat

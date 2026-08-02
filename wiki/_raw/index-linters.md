@@ -1,5 +1,5 @@
 ---
-resumo: "Índice de linters para a ferramenta golangci-lint, incluindo uma visão geral e links para cada linter individual."
+resumo: "O texto é um índice de linters para o Go, ferramentas que analisam código-fonte em busca de erros e práticas recomendadas, incluindo depguard, gocritic, gosimple, gosec, govet, revive, sloglint, staticcheck, stylecheck, tagliatelle, testifylint, varnamelen e wsl."
 ---
 
 # Linters — Índice

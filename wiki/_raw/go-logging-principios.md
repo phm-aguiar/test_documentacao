@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo aborda as boas práticas e regras de estilo para o registro de logs em Go, seguindo os princípios do Google Style Guide e Uber Style Guide."
+resumo: "O Go Logging enfatiza que os logs devem ser úteis para operadores em produção, não desenvolvedores. Sugere o uso de loggin estruturado com pares chave-valor e nomes de chaves em snake_case para diagnóstico eficiente."
 ---
 
 # Go Logging
@@ -8,30 +8,6 @@ resumo: "Este arquivo aborda as boas práticas e regras de estilo para o registr
 
 Logs are for **operators**, not developers. Every log line should help someone
 diagnose a production issue. If it doesn't serve that purpose, it's noise.
-
----
-
-## Choosing a Logger
-
-> **Normative**: Use `log/slog` for new Go code.
-
-`slog` is structured, leveled, and in the standard library (Go 1.21+). It
-covers the vast majority of production logging needs.
-
-```
-Which logger?
-├─ New production code      → log/slog
-├─ Trivial CLI / one-off    → log (standard)
-└─ Measured perf bottleneck → zerolog or zap (benchmark first)
-```
-
-Do not introduce a third-party logging library unless profiling shows `slog`
-is a bottleneck in your hot path. When you do, keep the same structured
-key-value style.
-
-> *Consulte LOGGING-PATTERNS para detalhes.*
-
----
 
 ## Structured Logging
 
@@ -69,35 +45,6 @@ slog.LogAttrs(ctx, slog.LevelInfo, "request handled",
 
 > *Consulte LEVELS-AND-CONTEXT para detalhes.*
 
----
-
-## Log Levels
-
-> **Advisory**: Follow these level semantics consistently.
-
-| Level | When to use | Production default |
-|-------|-------------|--------------------|
-| Debug | Developer-only diagnostics, tracing internal state | Disabled |
-| Info  | Notable lifecycle events: startup, shutdown, config loaded | Enabled |
-| Warn  | Unexpected but recoverable: deprecated feature used, retry succeeded | Enabled |
-| Error | Operation failed, requires operator attention | Enabled |
-
-**Rules of thumb**:
-- If nobody should act on it, it's not Error — use Warn or Info
-- If it's only useful with a debugger attached, it's Debug
-- `slog.Error` should always include an `"err"` attribute
-
-```go
-slog.Error("payment failed", "err", err, "order_id", id)
-slog.Warn("retry succeeded", "attempt", n, "endpoint", url)
-slog.Info("server started", "addr", addr)
-slog.Debug("cache lookup", "key", key, "hit", hit)
-```
-
-> *Consulte LEVELS-AND-CONTEXT para detalhes.*
-
----
-
 ## Request-Scoped Logging
 
 > **Advisory**: Derive loggers from context to carry request-scoped fields.
@@ -119,44 +66,6 @@ All subsequent log calls in that request carry `request_id` automatically.
 
 > *Consulte LOGGING-PATTERNS para detalhes.*
 
----
-
-## Log or Return, Not Both
-
-> **Normative**: Handle each error exactly once — either log it or return it.
-
-Logging an error and then returning it causes duplicate noise as callers up the
-stack also handle the error.
-
-```go
-// Bad: logged here AND by every caller up the stack
-if err != nil {
-    slog.Error("query failed", "err", err)
-    return fmt.Errorf("query: %w", err)
-}
-
-// Good: wrap and return — let the caller decide
-if err != nil {
-    return fmt.Errorf("query: %w", err)
-}
-```
-
-**Exception**: HTTP handlers and other top-of-stack boundaries may log detailed
-errors server-side while returning a sanitized message to the client:
-
-```go
-if err != nil {
-    slog.Error("checkout failed", "err", err, "user_id", uid)
-    http.Error(w, "internal error", http.StatusInternalServerError)
-    return
-}
-```
-
-See [[go-error-handling]] for the full
-handle-once pattern and error wrapping guidance.
-
----
-
 ## What NOT to Log
 
 > **Normative**: Never log secrets, credentials, PII, or high-cardinality unbounded data.
@@ -167,22 +76,6 @@ handle-once pattern and error wrapping guidance.
 - Entire slices or maps of unbounded size
 
 > *Consulte LEVELS-AND-CONTEXT para detalhes.*
-
----
-
-## Quick Reference
-
-| Do | Don't |
-|----|-------|
-| `slog.Info("msg", "key", val)` | `log.Printf("msg %v", val)` |
-| Static message + structured fields | `fmt.Sprintf` in message |
-| `snake_case` keys | camelCase or inconsistent keys |
-| Log OR return errors | Log AND return the same error |
-| Derive logger from context | Create a new logger per call |
-| Use `slog.Error` with `"err"` attr | `slog.Info` for errors |
-| Pre-check `Enabled()` on hot paths | Always allocate log args |
-
----
 
 ## Related Skills
 

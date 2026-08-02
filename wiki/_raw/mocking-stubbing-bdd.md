@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre mocking e stubbing em Cucumber para BDD, incluindo frameworks populares como Mockito, MockServer e WireMock."
+resumo: "O texto discute diferentes frameworks de mock para linguagens como Java, JavaScript e Ruby. Cada framework serve propósitos específicos: Mockito para Java em TDD/BDD, MockServer e WireMock para simular APIs HTTP, e test doubles em RSpec para Ruby."
 ---
 
 ## Java

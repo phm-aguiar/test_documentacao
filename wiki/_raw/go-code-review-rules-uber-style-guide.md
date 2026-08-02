@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo fornece um guia de regras para revisão de código em Go, seguindo o estilo da Uber. Inclui uma lista de 59 regras abrangentes sobre diferentes aspectos do código, como interfaces, mutexes, goroutines e melhores práticas de codificação."
+resumo: "O texto descreve as regras do estilo do Uber Go Code Guide, incluindo pontos sobre ponteiros para interfaces e receptores de métodos em Go. As regras promovem a eficiência e consistência no código Go, sugerindo práticas recomendadas que contribuem para um código limpo e manter."
 ---
 
 # Go Code Review Rules — 59 Regras do Uber Go Style Guide
@@ -9,21 +9,6 @@ resumo: "Este arquivo fornece um guia de regras para revisão de código em Go, 
 **Fontes canônicas**: [Effective Go](https://golang.org/doc/effective_go.html) · [Go Wiki CommonMistakes](https://go.dev/wiki/CommonMistakes) · [Go Wiki CodeReviewComments](https://github.com/golang/go/wiki/CodeReviewComments)
 
 **Ferramentas**: `gofmt` · `goimports` · `golint` · `go vet` · `golangci-lint`
-
----
-
-## Introdução
-
-Estilos são as convenções que governam nosso código. O termo estilo é um pouco enganoso, pois essas convenções abrangem muito mais do que apenas a formatação de arquivos de origem — `gofmt` cuida disso para nós.
-
-O objetivo deste guia é gerenciar essa complexidade descrevendo detalhadamente os (O que fazer e o que não fazer) de escrever código Go na Uber. Essas regras existem para manter a base de código gerenciável, permitindo ainda que os engenheiros usem os recursos da linguagem Go de maneira produtiva.
-
-Todo o código deve estar sem erros ao passar por `golint` e `go vet`. Recomendamos configurar seu editor para:
-
-- Executar `goimports` ao salvar
-- Executar `golint` e `go vet` para verificar erros
-
----
 
 ## Regras
 
@@ -36,68 +21,6 @@ Uma interface possui dois campos:
 2. Ponteiro de dados. Se os dados armazenados são um ponteiro, eles são armazenados diretamente. Se os dados armazenados são um valor, então um ponteiro para o valor é armazenado.
 
 Se você deseja que os métodos da interface modifiquem os dados subjacentes, você deve usar um ponteiro.
-
----
-
-### 02 — Verificar Conformidade de Interface
-
-Verifique a conformidade de interface em tempo de compilação quando apropriado. Isso inclui:
-
-- Tipos exportados que são obrigados a implementar interfaces específicas como parte do seu contrato de API
-- Tipos exportados ou não exportados que fazem parte de uma coleção de tipos implementando a mesma interface
-- Outros casos em que violar uma interface quebraria os usuários
-
-**Ruim:**
-```go
-type Handler struct {
-  // ...
-}
-
-func (h *Handler) ServeHTTP(
-  w http.ResponseWriter,
-  r *http.Request,
-) {
-  ...
-}
-```
-
-**Bom:**
-```go
-type Handler struct {
-  // ...
-}
-
-var _ http.Handler = (*Handler)(nil)
-
-func (h *Handler) ServeHTTP(
-  w http.ResponseWriter,
-  r *http.Request,
-) {
-  // ...
-}
-```
-
-A declaração `var _ http.Handler = (*Handler)(nil)` falhará na compilação se `*Handler` deixar de corresponder à interface `http.Handler`.
-
-O lado direito da atribuição deve ser o valor zero do tipo afirmado. Isso é `nil` para tipos de ponteiro (como `*Handler`), slices e maps, e uma struct vazia para tipos de struct.
-
-```go
-type LogHandler struct {
-  h   http.Handler
-  log *zap.Logger
-}
-
-var _ http.Handler = LogHandler{}
-
-func (h LogHandler) ServeHTTP(
-  w http.ResponseWriter,
-  r *http.Request,
-) {
-  // ...
-}
-```
-
----
 
 ### 03 — Receptores e Interfaces
 
@@ -164,70 +87,6 @@ i = s2Ptr
 ```
 
 O Effective Go tem uma boa explicação sobre [Ponteiros vs. Valores](https://golang.org/doc/effective_go.html#pointers_vs_values).
-
----
-
-### 04 — Mutexes com Valor Zero são Válidos
-
-O valor zero de `sync.Mutex` e `sync.RWMutex` é válido, então você quase nunca precisa de um ponteiro para um mutex.
-
-**Ruim:**
-```go
-mu := new(sync.Mutex)
-mu.Lock()
-```
-
-**Bom:**
-```go
-var mu sync.Mutex
-mu.Lock()
-```
-
-Se você usar uma struct por ponteiro, então o mutex deve ser um campo não ponteiro nele. Não aninhe o mutex na struct, mesmo que a struct não seja exportada.
-
-**Ruim:**
-```go
-type SMap struct {
-  sync.Mutex
-  data map[string]string
-}
-
-func NewSMap() *SMap {
-  return &SMap{
-    data: make(map[string]string),
-  }
-}
-
-func (m *SMap) Get(k string) string {
-  m.Lock()
-  defer m.Unlock()
-  return m.data[k]
-}
-```
-
-**Bom:**
-```go
-type SMap struct {
-  mu sync.Mutex
-  data map[string]string
-}
-
-func NewSMap() *SMap {
-  return &SMap{
-    data: make(map[string]string),
-  }
-}
-
-func (m *SMap) Get(k string) string {
-  m.mu.Lock()
-  defer m.mu.Unlock()
-  return m.data[k]
-}
-```
-
-O campo `Mutex`, e os métodos `Lock` e `Unlock` fazem parte involuntariamente da API exportada de `SMap`. O mutex e seus métodos devem ser detalhes de implementação ocultos de seus chamadores.
-
----
 
 ### 05 — Copie Slices e Maps nos Limites
 
@@ -301,46 +160,6 @@ func (s *Stats) Snapshot() map[string]int {
 snapshot := stats.Snapshot()
 ```
 
----
-
-### 06 — Utilize Defer para Limpeza
-
-Use defer para limpar recursos como arquivos e travas.
-
-**Ruim:**
-```go
-p.Lock()
-if p.count < 10 {
-  p.Unlock()
-  return p.count
-}
-
-p.count++
-newCount := p.count
-p.Unlock()
-
-return newCount
-// fácil perder desbloqueios devido a múltiplos retornos
-```
-
-**Bom:**
-```go
-p.Lock()
-defer p.Unlock()
-
-if p.count < 10 {
-  return p.count
-}
-
-p.count++
-return p.count
-// mais legível
-```
-
-O defer tem uma sobrecarga extremamente pequena e deve ser evitado apenas se você puder provar que o tempo de execução da sua função está na ordem de nanossegundos. O ganho de legibilidade ao usar defers vale o custo minúsculo de usá-los. Isso é especialmente verdadeiro para métodos maiores que têm mais do que simples acessos à memória.
-
----
-
 ### 07 — Tamanho do Canal é Um ou Nenhum
 
 Os canais geralmente devem ter um tamanho de um ou serem não armazenados em buffer. Por padrão, os canais não são armazenados em buffer e têm um tamanho de zero. Qualquer outro tamanho deve ser sujeito a um alto nível de escrutínio.
@@ -358,51 +177,6 @@ c := make(chan int, 1) // ou
 // Canal não armazenado em buffer, tamanho zero
 c := make(chan int)
 ```
-
----
-
-### 08 — Inicie Enums em Um
-
-A maneira padrão de introduzir enumerações em Go é declarar um tipo personalizado e um grupo `const` com `iota`. Como as variáveis têm um valor padrão de 0, você normalmente deve começar suas enums com um valor não nulo.
-
-**Ruim:**
-```go
-type Operation int
-
-const (
-  Add Operation = iota
-  Subtract
-  Multiply
-)
-// Add=0, Subtract=1, Multiply=2
-```
-
-**Bom:**
-```go
-type Operation int
-
-const (
-  Add Operation = iota + 1
-  Subtract
-  Multiply
-)
-// Add=1, Subtract=2, Multiply=3
-```
-
-Existem casos em que usar o valor zero faz sentido, por exemplo, quando o caso de valor zero é o comportamento padrão desejado:
-
-```go
-type LogOutput int
-
-const (
-  LogToStdout LogOutput = iota
-  LogToFile
-  LogToRemote
-)
-// LogToStdout=0, LogToFile=1, LogToRemote=2
-```
-
----
 
 ### 09 — Use `"time"` para lidar com o tempo
 
@@ -481,79 +255,6 @@ type Config struct {
 }
 ```
 
----
-
-### 10 — Tipos de Erro
-
-Existem poucas opções para declarar erros. Considere o seguinte antes de escolher:
-
-| Corresponder ao Erro? | Mensagem de Erro | Orientação |
-|---|---|---|
-| Não | estática | [`errors.New`](https://golang.org/pkg/errors/#New) |
-| Não | dinâmica | [`fmt.Errorf`](https://golang.org/pkg/fmt/#Errorf) |
-| Sim | estática | `var` no nível superior com `errors.New` |
-| Sim | dinâmica | tipo de erro personalizado |
-
-**Sem correspondência de erro:**
-```go
-// package foo
-func Abrir() error {
-  return errors.New("não foi possível abrir")
-}
-
-// package bar
-if err := foo.Abrir(); err != nil {
-  panic("erro desconhecido")
-}
-```
-
-**Com correspondência de erro:**
-```go
-// package foo
-var ErrNaoFoiPossivelAbrir = errors.New("não foi possível abrir")
-
-func Abrir() error {
-  return ErrNaoFoiPossivelAbrir
-}
-
-// package bar
-if err := foo.Abrir(); err != nil {
-  if errors.Is(err, foo.ErrNaoFoiPossivelAbrir) {
-    // manipular o erro
-  } else {
-    panic("erro desconhecido")
-  }
-}
-```
-
-**Erro dinâmico com tipo personalizado:**
-```go
-// package foo
-type ErroNaoEncontrado struct {
-  Arquivo string
-}
-
-func (e *ErroNaoEncontrado) Error() string {
-  return fmt.Sprintf("arquivo %q não encontrado", e.Arquivo)
-}
-
-func Abrir(arquivo string) error {
-  return &ErroNaoEncontrado{Arquivo: arquivo}
-}
-
-// package bar
-if err := foo.Abrir("arquivoteste.txt"); err != nil {
-  var naoEncontrado *foo.ErroNaoEncontrado
-  if errors.As(err, &naoEncontrado) {
-    // Manipular o erro
-  } else {
-    panic("erro desconhecido")
-  }
-}
-```
-
----
-
 ### 11 — Envoltório de Erro
 
 Existem três opções principais para propagar erros se uma chamada falhar:
@@ -583,46 +284,6 @@ if err != nil {
         "novo armazenamento: %w", err)
 }
 ```
-
----
-
-### 12 — Nomeação de Erros
-
-Para valores de erro armazenados como variáveis globais, use o prefixo `Err` ou `err` dependendo se eles são exportados:
-
-```go
-var (
-  // Exportados para uso com errors.Is
-  ErrLinkQuebrado = errors.New("link quebrado")
-  ErrNaoFoiPossivelAbrir = errors.New("não foi possível abrir")
-
-  // Não exportado — uso interno
-  errNaoEncontrado = errors.New("não encontrado")
-)
-```
-
-Para tipos de erro personalizados, use o sufixo `Error`:
-
-```go
-type ErroNaoEncontrado struct {
-  Arquivo string
-}
-
-func (e *ErroNaoEncontrado) Error() string {
-  return fmt.Sprintf("arquivo %q não encontrado", e.Arquivo)
-}
-
-// Não exportado
-type erroResolucao struct {
-  Caminho string
-}
-
-func (e *erroResolucao) Error() string {
-  return fmt.Sprintf("resolver %q", e.Caminho)
-}
-```
-
----
 
 ### 13 — Lide com os Erros Apenas uma Vez
 
@@ -666,27 +327,6 @@ if err != nil {
   }
 }
 ```
-
----
-
-### 14 — Lidar com Falhas na Asserção de Tipo
-
-A forma de retorno único de uma [asserção de tipo](https://golang.org/ref/spec#Type_assertions) gerará um pânico em um tipo incorreto. Portanto, sempre utilize o "idioma do 'comma ok'".
-
-**Ruim:**
-```go
-t := i.(string)
-```
-
-**Bom:**
-```go
-t, ok := i.(string)
-if !ok {
-  // lidar com o erro de forma adequada
-}
-```
-
----
 
 ### 15 — Não entre em Pânico
 
@@ -742,48 +382,6 @@ if err != nil {
 }
 ```
 
----
-
-### 16 — Use go.uber.org/atomic
-
-Operações atômicas com o pacote [sync/atomic](https://golang.org/pkg/sync/atomic/) operam nos tipos brutos (`int32`, `int64`, etc.), então é fácil esquecer de usar a operação atômica para ler ou modificar as variáveis. [go.uber.org/atomic](https://godoc.org/go.uber.org/atomic) adiciona segurança de tipo a essas operações.
-
-**Ruim:**
-```go
-type foo struct {
-  running int32  // atômico
-}
-
-func (f *foo) start() {
-  if atomic.SwapInt32(&f.running, 1) == 1 {
-     return
-  }
-}
-
-func (f *foo) isRunning() bool {
-  return f.running == 1  // corrida!
-}
-```
-
-**Bom:**
-```go
-type foo struct {
-  running atomic.Bool
-}
-
-func (f *foo) start() {
-  if f.running.Swap(true) {
-     return
-  }
-}
-
-func (f *foo) isRunning() bool {
-  return f.running.Load()
-}
-```
-
----
-
 ### 17 — Evite Variáveis Globais Mutáveis
 
 Evite mutar variáveis globais, optando em vez disso pela injeção de dependência. Isso se aplica a ponteiros de funções, assim como outros tipos de valores.
@@ -831,46 +429,6 @@ func TestSigner(t *testing.T) {
 }
 ```
 
----
-
-### 18 — Evite Incorporar Tipos em Structs Públicas
-
-Esses tipos incorporados vazam detalhes de implementação, inibem a evolução do tipo e obscurecem a documentação.
-
-**Ruim:**
-```go
-type ConcreteList struct {
-  *AbstractList
-}
-```
-
-**Bom:**
-```go
-type ConcreteList struct {
-  list *AbstractList
-}
-
-func (l *ConcreteList) Add(e Entity) {
-  l.list.Add(e)
-}
-
-func (l *ConcreteList) Remove(e Entity) {
-  l.list.Remove(e)
-}
-```
-
-Go permite [incorporação de tipos](https://golang.org/doc/effective_go.html#embedding) como um compromisso entre herança e composição. Um tipo incorporado raramente é necessário. É uma conveniência que ajuda a evitar a escrita de métodos delegados tediosos.
-
-Mesmo incorporar uma interface compatível, em vez da struct, ofereceria ao desenvolvedor mais flexibilidade para mudanças no futuro, mas ainda vazaria o detalhe de que as listas concretas usam uma implementação abstrata.
-
-Quer seja com uma struct incorporada ou uma interface incorporada, o tipo incorporado impõe limites à evolução do tipo:
-- Adicionar métodos a uma interface incorporada é uma mudança que quebra a compatibilidade.
-- Remover métodos de uma struct incorporada é uma mudança que quebra a compatibilidade.
-- Remover o tipo incorporado é uma mudança que quebra a compatibilidade.
-- Substituir o tipo incorporado é uma mudança que quebra a compatibilidade.
-
----
-
 ### 19 — Evite Usar Nomes Embutidos
 
 A [especificação da linguagem Go](https://golang.org/ref/spec) delineia vários identificadores embutidos que não devem ser usados como nomes em programas Go. Reutilizar esses identificadores como nomes irá sombrear o original.
@@ -896,42 +454,6 @@ func lidarComMensagemDeErro(msg string) {
 ```
 
 Observe que o compilador não gerará erros ao usar identificadores predefinidos, mas ferramentas como `go vet` devem apontar corretamente esses casos.
-
----
-
-### 20 — Evite `init()`
-
-Evite `init()` sempre que possível. Quando `init()` é inevitável ou desejável, o código deve tentar:
-
-1. Ser completamente determinístico, independentemente do ambiente ou invocação do programa.
-2. Evitar depender da ordem ou efeitos colaterais de outras funções `init()`.
-3. Evitar acessar ou manipular o estado global ou de ambiente.
-4. Evitar I/O, incluindo chamadas de sistema de arquivos, de rede e do sistema.
-
-**Ruim:**
-```go
-type Foo struct { /* ... */ }
-
-var _defaultFoo Foo
-
-func init() {
-    _defaultFoo = Foo{ /* ... */ }
-}
-```
-
-**Bom:**
-```go
-var _defaultFoo = Foo{ /* ... */ }
-
-// ou, melhor, para testabilidade:
-var _defaultFoo = defaultFoo()
-
-func defaultFoo() Foo {
-    return Foo{ /* ... */ }
-}
-```
-
----
 
 ### 21 — Sair no Main
 
@@ -975,49 +497,6 @@ func readFile(path string) (string, error) {
 - Difícil de testar
 - Falta de limpeza (defer não é executado)
 
----
-
-### 22 — Encerrar Apenas uma Vez
-
-Se possível, prefira chamar `os.Exit` ou `log.Fatal` **no máximo uma vez** em seu `main()`. Se houver vários cenários de erro que interrompem a execução do programa, coloque essa lógica em uma função separada e retorne erros dela.
-
-**Ruim:**
-```go
-func main() {
-  args := os.Args[1:]
-  if len(args) != 1 {
-    log.Fatal("arquivo ausente")
-  }
-  f, err := os.Open(args[0])
-  if err != nil { log.Fatal(err) }
-  defer f.Close()
-  // ...
-}
-```
-
-**Bom:**
-```go
-func main() {
-  if err := run(); err != nil {
-    log.Fatal(err)
-  }
-}
-
-func run() error {
-  args := os.Args[1:]
-  if len(args) != 1 {
-    return errors.New("arquivo ausente")
-  }
-  f, err := os.Open(args[0])
-  if err != nil { return err }
-  defer f.Close()
-  // ...
-  return nil
-}
-```
-
----
-
 ### 23 — Use tags de campo em structs serializadas
 
 Qualquer campo de estrutura que seja serializado em JSON, YAML, ou outros formatos que suportam a nomenclatura de campo baseada em tags deve ser anotado com a tag relevante.
@@ -1044,53 +523,6 @@ bytes, err := json.Marshal(Stock{Price: 137, Name: "UBER"})
 ```
 
 **Justificativa**: A forma serializada da estrutura é um contrato entre diferentes sistemas. Alterações na estrutura da forma serializada quebram esse contrato.
-
----
-
-### 24 — Não dispare e esqueça goroutines
-
-Goroutines são leves, mas não são gratuitas: no mínimo, elas consomem memória para suas pilhas e CPU para serem agendadas. Não vaze goroutines em código de produção. Use [go.uber.org/goleak](https://pkg.go.dev/go.uber.org/goleak) para testar vazamentos de goroutine.
-
-Em geral, cada goroutine:
-- Deve ter um momento previsível em que ela vai parar de ser executada; ou
-- Deve haver uma maneira de sinalizar para a goroutine que ela deve parar
-
-**Ruim:**
-```go
-go func() {
-  for {
-    flush()
-    time.Sleep(delay)
-  }
-}()
-```
-
-**Bom:**
-```go
-var (
-  stop = make(chan struct{})
-  done = make(chan struct{})
-)
-go func() {
-  defer close(done)
-  ticker := time.NewTicker(delay)
-  defer ticker.Stop()
-  for {
-    select {
-    case <-ticker.C:
-      flush()
-    case <-stop:
-      return
-    }
-  }
-}()
-
-// Em outro lugar...
-close(stop)  // sinaliza para a goroutine parar
-<-done       // e espera ela sair
-```
-
----
 
 ### 25 — Aguarde as goroutines terminarem
 
@@ -1120,81 +552,9 @@ go func() {
 <-done  // Aguarda a goroutine terminar
 ```
 
----
-
-### 26 — Sem goroutines em `init()`
-
-Funções `init()` não devem criar goroutines. Se um pacote precisa de uma goroutine em segundo plano, ele deve expor um objeto responsável por gerenciar a vida útil da goroutine.
-
-**Ruim:**
-```go
-func init() {
-  go doWork()
-}
-
-func doWork() {
-  for { /* ... */ }
-}
-```
-
-**Bom:**
-```go
-type Worker struct{ /* ... */ }
-
-func NewWorker(...) *Worker {
-  w := &Worker{
-    stop: make(chan struct{}),
-    done: make(chan struct{}),
-  }
-  go w.doWork()
-  return w
-}
-
-func (w *Worker) doWork() {
-  defer close(w.done)
-  for {
-    select {
-    case <-w.stop:
-      return
-    default:
-      // ...
-    }
-  }
-}
-
-func (w *Worker) Shutdown() {
-  close(w.stop)
-  <-w.done
-}
-```
-
----
-
 ### 27 — Desempenho
 
 As diretrizes específicas de desempenho se aplicam apenas ao caminho crítico.
-
----
-
-### 28 — Prefira strconv em vez de fmt
-
-Ao converter primitivos de/para strings, `strconv` é mais rápido do que `fmt`.
-
-**Ruim:**
-```go
-for i := 0; i < b.N; i++ {
-  s := fmt.Sprint(rand.Int())
-}
-```
-
-**Bom:**
-```go
-for i := 0; i < b.N; i++ {
-  s := strconv.Itoa(rand.Int())
-}
-```
-
----
 
 ### 29 — Evite conversões repetidas de string para byte
 
@@ -1215,69 +575,9 @@ for i := 0; i < b.N; i++ {
 }
 ```
 
----
-
-### 30 — Prefira Especificar a Capacidade do Contêiner
-
-Especifique a capacidade do contêiner sempre que possível para alocar memória para o contêiner antecipadamente. Isso minimiza alocações subsequentes.
-
-**Especificando Dicas de Capacidade para Mapas:**
-
-**Ruim:**
-```go
-m := make(map[string]os.FileInfo)
-files, _ := os.ReadDir("./files")
-for _, f := range files {
-    m[f.Name()] = f
-}
-```
-
-**Bom:**
-```go
-files, _ := os.ReadDir("./files")
-m := make(map[string]os.DirEntry, len(files))
-for _, f := range files {
-    m[f.Name()] = f
-}
-```
-
-**Especificando a Capacidade de um Slice:**
-
-**Ruim:**
-```go
-for n := 0; n < b.N; n++ {
-  data := make([]int, 0)
-  for k := 0; k < size; k++{
-    data = append(data, k)
-  }
-}
-```
-
-**Bom:**
-```go
-for n := 0; n < b.N; n++ {
-  data := make([]int, 0, size)
-  for k := 0; k < size; k++{
-    data = append(data, k)
-  }
-}
-```
-
----
-
 ### 31 — Evite linhas excessivamente longas
 
 Evite linhas de código que exijam que os leitores rolem horizontalmente ou virem muito a cabeça. Recomendamos um limite de comprimento de linha suave de **99 caracteres**. Os autores devem tentar quebrar as linhas antes de atingir esse limite, mas não é um limite rígido.
-
----
-
-### 32 — Seja Consistente
-
-Algumas das diretrizes delineadas neste documento podem ser avaliadas objetivamente; outras são situacionais, contextuais ou subjetivas. Acima de tudo, **seja consistente**.
-
-Código consistente é mais fácil de manter, é mais fácil de racionalizar, requer menos carga cognitiva e é mais fácil de migrar ou atualizar. Ao aplicar essas diretrizes a um código, é recomendado que as alterações sejam feitas em um nível de pacote (ou superior).
-
----
 
 ### 33 — Agrupe Declarações Semelhantes
 
@@ -1323,39 +623,6 @@ type (
 
 Agrupe apenas declarações relacionadas. Não agrupe declarações que não têm relação entre si.
 
----
-
-### 34 — Ordem de Agrupamento de Importações
-
-Deve haver dois grupos de importações:
-- Biblioteca padrão
-- Todo o resto
-
-Este é o agrupamento aplicado pelo goimports por padrão.
-
-**Ruim:**
-```go
-import (
-  "fmt"
-  "os"
-  "go.uber.org/atomic"
-  "golang.org/x/sync/errgroup"
-)
-```
-
-**Bom:**
-```go
-import (
-  "fmt"
-  "os"
-
-  "go.uber.org/atomic"
-  "golang.org/x/sync/errgroup"
-)
-```
-
----
-
 ### 35 — Nomes de Pacotes
 
 Ao nomear pacotes, escolha um nome que seja:
@@ -1364,14 +631,6 @@ Ao nomear pacotes, escolha um nome que seja:
 - Curto e sucinto.
 - Não plural. Por exemplo, `net/url`, não `net/urls`.
 - Não "comum" (common), "util", "compartilhado" (shared) ou "lib".
-
----
-
-### 36 — Nomes de Funções
-
-Seguimos a convenção da comunidade Go de usar [MixedCaps para nomes de funções](https://golang.org/doc/effective_go.html#mixed-caps). Uma exceção é feita para funções de teste, que podem conter underscores com o propósito de agrupar casos de teste relacionados, por exemplo, `TestMinhaFuncao_OQueEstaSendoTestado`.
-
----
 
 ### 37 — Alias de Importação
 
@@ -1409,51 +668,6 @@ import (
 )
 ```
 
----
-
-### 38 — Agrupamento e Ordenação de Funções
-
-- As funções devem ser ordenadas de acordo com a ordem de chamada aproximada.
-- As funções em um arquivo devem ser agrupadas pelo receptor.
-
-Portanto, as funções exportadas devem aparecer primeiro em um arquivo, após definições de `struct`, `const`, `var`. Um `newXYZ()`/`NewXYZ()` pode aparecer após o tipo ser definido, mas antes do resto dos métodos no receptor.
-
-**Ruim:**
-```go
-func (s *something) Cost() {
-  return calcCost(s.weights)
-}
-
-type something struct{ ... }
-
-func calcCost(n []int) int {...}
-
-func (s *something) Stop() {...}
-
-func newSomething() *something {
-    return &something{}
-}
-```
-
-**Bom:**
-```go
-type something struct{ ... }
-
-func newSomething() *something {
-    return &something{}
-}
-
-func (s *something) Cost() {
-  return calcCost(s.weights)
-}
-
-func (s *something) Stop() {...}
-
-func calcCost(n []int) int {...}
-```
-
----
-
 ### 39 — Reduza o Aninhamento
 
 O código deve reduzir o aninhamento sempre que possível, lidando com casos de erro/condições especiais primeiro e retornando cedo ou continuando o loop.
@@ -1490,32 +704,6 @@ for _, v := range data {
 }
 ```
 
----
-
-### 40 — Else Desnecessário
-
-Se uma variável é definida em ambos os ramos de um if, pode ser substituído por um único if.
-
-**Ruim:**
-```go
-var a int
-if b {
-  a = 100
-} else {
-  a = 10
-}
-```
-
-**Bom:**
-```go
-a := 10
-if b {
-  a = 100
-}
-```
-
----
-
 ### 41 — Declarações de Variáveis no Nível Superior
 
 No nível superior, use a palavra-chave padrão `var`. Não especifique o tipo, a menos que não seja o mesmo tipo que o da expressão.
@@ -1546,41 +734,6 @@ func F() myError { return myError{} }
 var _e error = F()
 // F retorna um objeto do tipo myError, mas queremos um error.
 ```
-
----
-
-### 42 — Prefixe Variáveis e Constantes Não Exportadas com _
-
-Prefixe `var`s e `const`s não exportadas com `_` para deixar claro quando elas são símbolos globais.
-
-**Ruim:**
-```go
-// foo.go
-const (
-  defaultPort = 8080
-  defaultUser = "user"
-)
-
-// bar.go
-func Bar() {
-  defaultPort := 9090
-  // ...
-  fmt.Println("Default port", defaultPort)
-}
-```
-
-**Bom:**
-```go
-// foo.go
-const (
-  _defaultPort = 8080
-  _defaultUser = "user"
-)
-```
-
-**Exceção**: Valores de erro não exportados podem usar o prefixo `err` sem o sublinhado. Consulte [Nomeação de Erros](#12--nomeação-de-erros).
-
----
 
 ### 43 — Incorporação em Estruturas
 
@@ -1613,50 +766,6 @@ A incorporação deve fornecer benefícios tangíveis. A incorporação **não d
 - Alterar a API ou semântica do tipo externo.
 
 Exceção: Mutexes não devem ser incorporados, mesmo em tipos não exportados.
-
----
-
-### 44 — Declarações Locais de Variáveis
-
-Declarações curtas de variáveis (`:=`) devem ser utilizadas se uma variável estiver sendo atribuída a algum valor explicitamente.
-
-**Ruim:**
-```go
-var s = "foo"
-```
-
-**Bom:**
-```go
-s := "foo"
-```
-
-No entanto, há casos em que o valor padrão é mais claro quando a palavra-chave `var` é utilizada. Por exemplo, [Declarando Fatias Vazias](https://go.dev/wiki/CodeReviewComments#declaring-empty-slices).
-
-**Ruim:**
-```go
-func f(list []int) {
-  filtered := []int{}
-  for _, v := range list {
-    if v > 10 {
-      filtered = append(filtered, v)
-    }
-  }
-}
-```
-
-**Bom:**
-```go
-func f(list []int) {
-  var filtered []int
-  for _, v := range list {
-    if v > 10 {
-      filtered = append(filtered, v)
-    }
-  }
-}
-```
-
----
 
 ### 45 — nil é uma fatia válida
 
@@ -1710,31 +819,6 @@ if add1 { nums = append(nums, 1) }
 if add2 { nums = append(nums, 2) }
 ```
 
----
-
-### 46 — Reduza o Escopo de Variáveis
-
-Sempre que possível, reduza o escopo das variáveis. Não reduza o escopo se isso entrar em conflito com [Reduzir o Aninhamento](#39--reduza-o-aninhamento).
-
-**Ruim:**
-```go
-err := os.WriteFile(name, data, 0644)
-if err != nil {
- return err
-}
-```
-
-**Bom:**
-```go
-if err := os.WriteFile(name, data, 0644); err != nil {
- return err
-}
-```
-
-Se você precisa do resultado de uma chamada de função fora do bloco `if`, então você não deve tentar reduzir o escopo.
-
----
-
 ### 47 — Evite Parâmetros Desnecessários
 
 Parâmetros nus em chamadas de função podem prejudicar a legibilidade. Adicione comentários no estilo C (`/* ... */`) para os nomes dos parâmetros quando o significado deles não for óbvio.
@@ -1767,24 +851,6 @@ const (
 func printInfo(name string, region Region, status Status)
 ```
 
----
-
-### 48 — Use Raw String Literals Para Evitar Sequências de Escape
-
-Go suporta [literais de string "raw"](https://golang.org/ref/spec#raw_string_lit), que podem abranger várias linhas e incluir aspas.
-
-**Ruim:**
-```go
-wantError := "unknown name:\"test\""
-```
-
-**Bom:**
-```go
-wantError := `unknown error:"test"`
-```
-
----
-
 ### 49 — Use Nomes de Campos para Inicializar Estruturas
 
 Você deve quase sempre especificar os nomes dos campos ao inicializar estruturas. Isso agora é aplicado por [`go vet`](https://golang.org/cmd/vet/).
@@ -1815,34 +881,6 @@ tests := []struct{
 }
 ```
 
----
-
-### 50 — Omitir Campos com Valor Zero em Estruturas
-
-Ao inicializar estruturas com nomes de campos, omita os campos que têm valores zero a menos que forneçam contexto significativo.
-
-**Ruim:**
-```go
-user := User{
-  FirstName: "John",
-  LastName: "Doe",
-  MiddleName: "",
-  Admin: false,
-}
-```
-
-**Bom:**
-```go
-user := User{
-  FirstName: "John",
-  LastName: "Doe",
-}
-```
-
-Inclua valores zero onde os nomes dos campos fornecem contexto significativo. Por exemplo, os casos de teste em tabelas de teste podem se beneficiar dos nomes dos campos mesmo quando têm valor zero.
-
----
-
 ### 51 — Use `var` para Estruturas com Valor Zero
 
 Quando todos os campos de uma estrutura são omitidos em uma declaração, use a forma `var` para declarar a estrutura.
@@ -1858,27 +896,6 @@ var user User
 ```
 
 Isso diferencia estruturas com valores zero daquelas com campos não nulos.
-
----
-
-### 52 — Inicializando Referências de Estruturas
-
-Use `&T{}` em vez de `new(T)` ao inicializar referências de estruturas para que seja consistente com a inicialização da estrutura.
-
-**Ruim:**
-```go
-sval := T{Name: "foo"}
-sptr := new(T)
-sptr.Name = "bar"
-```
-
-**Bom:**
-```go
-sval := T{Name: "foo"}
-sptr := &T{Name: "bar"}
-```
-
----
 
 ### 53 — Inicializando Mapas
 
@@ -1921,26 +938,6 @@ m := map[T1]T2{
 
 A regra básica é usar literais de mapas ao adicionar um conjunto fixo de elementos durante a inicialização; caso contrário, use `make` (e especifique uma dica de tamanho se disponível).
 
----
-
-### 54 — Formate Strings fora do Printf
-
-Se você declarar strings de formato para funções estilo `Printf` fora de um literal de string, faça delas valores `const`. Isso ajuda o `go vet` a realizar uma análise estática da string de formato.
-
-**Ruim:**
-```go
-msg := "valores inesperados %v, %v\n"
-fmt.Printf(msg, 1, 2)
-```
-
-**Bom:**
-```go
-const msg = "valores inesperados %v, %v\n"
-fmt.Printf(msg, 1, 2)
-```
-
----
-
 ### 55 — Nomeando Funções no Estilo Printf
 
 Ao declarar uma função no estilo `Printf`, certifique-se de que o `go vet` pode detectá-la e verificar a string de formato. Isso significa que você deve usar nomes de função pré-definidos no estilo `Printf` se possível.
@@ -1950,71 +947,6 @@ Se usar os nomes pré-definidos não for uma opção, termine o nome que você e
 ```shell
 go vet -printfuncs=wrapf,statusf
 ```
-
----
-
-### 56 — Tabelas de Teste
-
-Testes baseados em tabelas com [subtestes](https://blog.golang.org/subtests) podem ser um padrão útil para escrever testes e evitar a duplicação de código quando a lógica central do teste é repetitiva.
-
-**Ruim:**
-```go
-func TestSplitHostPort(t *testing.T) {
-  host, port, err := net.SplitHostPort("192.0.2.0:8000")
-  require.NoError(t, err)
-  assert.Equal(t, "192.0.2.0", host)
-  assert.Equal(t, "8000", port)
-
-  host, port, err = net.SplitHostPort("192.0.2.0:http")
-  require.NoError(t, err)
-  assert.Equal(t, "192.0.2.0", host)
-  assert.Equal(t, "http", port)
-  // ... mais casos
-}
-```
-
-**Bom:**
-```go
-func TestSplitHostPort(t *testing.T) {
-  tests := []struct{
-    give     string
-    wantHost string
-    wantPort string
-  }{
-    {give: "192.0.2.0:8000", wantHost: "192.0.2.0", wantPort: "8000"},
-    {give: "192.0.2.0:http", wantHost: "192.0.2.0", wantPort: "http"},
-    {give: ":8000", wantHost: "", wantPort: "8000"},
-    {give: "1:8", wantHost: "1", wantPort: "8"},
-  }
-
-  for _, tt := range tests {
-    t.Run(tt.give, func(t *testing.T) {
-      host, port, err := net.SplitHostPort(tt.give)
-      require.NoError(t, err)
-      assert.Equal(t, tt.wantHost, host)
-      assert.Equal(t, tt.wantPort, port)
-    })
-  }
-}
-```
-
-Seguimos a convenção de que a fatia de structs é referida como `tests` e cada caso de teste como `tt`. Além disso, incentivamos a explicitação das entradas e saídas para cada caso de teste com os prefixos `give` e `want`.
-
-**Evite Complexidade Desnecessária em Testes de Tabela**: Testes de tabela **NÃO** devem ser usados sempre que houver lógica complexa ou condicional dentro dos subtestes. Testes de tabela grandes e complexos devem ser divididos em várias tabelas de teste ou várias funções individuais `Test...`.
-
-**Testes Paralelos**: Testes paralelos devem tomar cuidado para atribuir explicitamente variáveis de loop dentro do escopo do loop:
-
-```go
-for _, tt := range tests {
-  tt := tt // for t.Parallel
-  t.Run(tt.give, func(t *testing.T) {
-    t.Parallel()
-    // ...
-  })
-}
-```
-
----
 
 ### 57 — Opções Funcionais
 
@@ -2087,24 +1019,6 @@ func Open(addr string, opts ...Option) (*Connection, error) {
   // ...
 }
 ```
-
----
-
-### 58 — Linting
-
-Mais importante do que qualquer conjunto "bendito" de linters é aplicar lint de forma consistente em todo o código.
-
-Recomendamos o uso dos seguintes linters no mínimo:
-
-- [errcheck](https://github.com/kisielk/errcheck) — garantir que os erros sejam tratados
-- [goimports](https://godoc.org/golang.org/x/tools/cmd/goimports) — formatar o código e gerenciar os imports
-- [golint](https://github.com/golang/lint) — apontar erros de estilo comuns
-- [govet](https://golang.org/cmd/vet/) — analisar o código em busca de erros comuns
-- [staticcheck](https://staticcheck.io/) — realizar várias verificações de análise estática
-
-**Lint Runners**: Recomendamos o [golangci-lint](https://github.com/golangci/golangci-lint) como o principal executor de lint para código Go, principalmente devido à sua performance em código-bases maiores e à capacidade de configurar e usar muitos linters canônicos de uma vez.
-
----
 
 ## Ver Também
 

@@ -1,5 +1,5 @@
 ---
-resumo: "Exploração de fixtures no Playwright, um conceito superior a hooks para gerenciamento de dados e configurações em testes BDD."
+resumo: "O Playwright oferece uma alternativa melhor aos hooks chamada fixtures, que podem substituir completamente os hooks e fornecer muitos benefícios. As fixtures permitem encapsular a lógica de setup e teardown em funções reutilizáveis, facilitando a manutenção e a leitura dos testes."
 ---
 
 ## Fixtures

@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre padrões de arquitetura para decisões de projeto."
+resumo: "O texto apresenta um Decision Tree para escolher o padrão arquitetural adequado, considerando fatores como tamanho do time, estrutura organizacional, independência de deploy, consistência e disponibilidade."
 ---
 
 # Padrões de Arquitetura para ADR

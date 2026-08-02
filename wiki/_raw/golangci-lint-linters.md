@@ -1,5 +1,5 @@
 ---
-resumo: "Arquivo de conhecimento sobre os linters disponíveis no golangci-lint, incluindo depguard e bidichk."
+resumo: "O texto descreve configurações de linting para várias ferramentas, incluindo asasalint para verificar uso perigoso de tipos genéricos em funções variádicas, bidichk para identificar sequências Unicode potencialmente arriscadas e copyloopvar para detectar cópias de variáveis de loop."
 ---
 
 # depguard

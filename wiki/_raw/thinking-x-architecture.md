@@ -1,5 +1,5 @@
 ---
-resumo: "Explora como aplicar ferramentas de raciocínio, como a Socratica, Adversarial e Pre-Mortem, nas decisões de arquitetura para criar ADRs mais robustas."
+resumo: "Este texto explora como as ferramentas de 'pensamento' como socratica, adversarial, pre-mortem, red team e bias inventory auxiliam na tomada de decisões de arquitetura, transformando-as em processos de validação científica. Isso aumenta a qualidade e robustez das soluções propostas."
 ---
 
 # Thinking × Architecture

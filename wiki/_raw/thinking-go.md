@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento explora como aplicar ferramentas de raciocínio, como a abordagem socrática e o inventário de vieses cognitivos, no desenvolvimento de software em Go. Ele destaca como essas práticas podem ser integradas ao ciclo de code review e tomada de decisões, promovendo um processo mais disciplinado e respeitoso pelo raciocínio."
+resumo: "O texto destaca como a linguagem Go e ferramentas de pensamento criam um ciclo de desenvolvimento onde o código e as decisões por trás dele são submetidos ao escrutínio, promovendo uma abordagem mais criteriosa e minimalista. O Go Review ++ incorpora técnicas de pensamento analítico no processo de revisão de código."
 ---
 
 # Thinking × Go

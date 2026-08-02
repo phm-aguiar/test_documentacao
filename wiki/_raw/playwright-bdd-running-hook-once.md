@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como executar um hook apenas uma vez em Playwright BDD, utilizando o global-cache para evitar a repetição de código em todos os workers."
+resumo: "O texto explica como usar o `global-cache/playwright` para executar código em hooks apenas uma vez por conjunto de trabalhadores, ao invés de cada trabalho individualmente. Isso pode ser útil para evitar a execução desnecessária de operações caras como preenchimento de banco de dados em tests paralelos."
 ---
 
 summary: "Knowledge page - summary pending"

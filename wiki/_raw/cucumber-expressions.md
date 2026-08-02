@@ -1,5 +1,5 @@
 ---
-resumo: "Cucumber Expressions é uma alternativa mais intuitiva ao uso de expressões regulares em cenários de teste BDD."
+resumo: "Cucumber Expressions é uma alternativa intuitiva às Regular Expressions para definir Step Definitions em Cucumber. Permite criar expressões genéricas com parâmetros de saída, como 'I have {int} cucumbers in my belly', que extraem valores e os passam como argumentos para as definições de etapas."
 ---
 
 ## Cucumber Expressions

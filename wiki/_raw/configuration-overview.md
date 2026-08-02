@@ -1,5 +1,5 @@
 ---
-resumo: "Visão geral da configuração em Playwright-BDD, incluindo como definir e usar opções no arquivo de configuração do Playwright."
+resumo: "Playwright-BDD é configurado no arquivo de configuração do Playwright, onde você passa opções para `defineBddConfig()`, que retorna um caminho de diretório (`testDir`) onde os arquivos de teste serão gerados. Todas as rotas relativas são resolvidas a partir da localização do arquivo de configuração."
 ---
 
 ## Configuration

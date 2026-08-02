@@ -1,59 +1,11 @@
 ---
-resumo: "Guia prático sobre a utilização do PostgreSQL no projeto 42 Chat Core, incluindo pool de conexões, migrações, queries parametrizadas e design de schema."
+resumo: "O PostgreSQL é utilizado no projeto 42 Chat Core para gerenciar banco de dados, incluindo migrations e schemas. As migrations são executadas automaticamente ao iniciar o contêiner Docker."
 ---
 
 # PostgreSQL no 42 Chat Core
 
 Referência prática de como o PostgreSQL é usado no projeto **42 Chat Core** — do pool de conexões ao schema, passando por migrations e patterns de queries.
 
----
-base_confidence: 0.5
-lifecycle: draft
-
-## Connection Pool
-
-A struct `Postgres` (`internal/db/postgres.go`) encapsula um `*sql.DB` — o pool de conexões nativo da stdlib.
-
-### Inicialização
-
-```go
-db, err := sql.Open("postgres", databaseURL)
-```
-
-O driver é registrado via `import _ "github.com/lib/pq"` (blank import no `postgres.go`).
-
-### Parâmetros de pool
-
-Ajustados para **t2.micro (1 GB RAM)** com meta de 300 conexões simultâneas:
-
-| Parâmetro               | Valor         | Motivação                                      |
-|-------------------------|---------------|------------------------------------------------|
-| `SetMaxOpenConns`       | 25            | Limita conexões ativas para não estourar RAM   |
-| `SetMaxIdleConns`       | 10            | Mantém um pool de reuso sem desperdiçar memória|
-| `SetConnMaxLifetime`    | 30 minutos    | Recicla conexões periodicamente                |
-| `SetConnMaxIdleTime`    | 5 minutos     | Fecha conexões ociosas após esse tempo         |
-
-### Health check
-
-```go
-if err := db.Ping(); err != nil {
-    return nil, fmt.Errorf("db.Ping: %w", err)
-}
-```
-
-`Ping()` é chamado na criação para validar conectividade antes de retornar o pool — se falhar, o servidor não sobe.
-
-### Métricas de pool
-
-```go
-func (p *Postgres) Stats() sql.DBStats {
-    return p.DB.Stats()
-}
-```
-
-Expõe `sql.DBStats` (open, idle, in-use, wait duration, etc.) para o endpoint `/metrics`.
-
----
 base_confidence: 0.5
 lifecycle: draft
 
@@ -121,95 +73,6 @@ CREATE TABLE IF NOT EXISTS messages (
 
 O `idx_messages_active` é um **índice parcial** — cobre apenas mensagens não-deletadas. Isso reduz o tamanho do índice e acelera a query principal de listagem (`SelectRecentMessages`), que sempre filtra por `WHERE m.deleted_at IS NULL`.
 
----
-base_confidence: 0.5
-lifecycle: draft
-
-## Query Patterns
-
-Todas as queries estão em `internal/db/queries.go`, na struct `Queries`.
-
-### Upsert (INSERT … ON CONFLICT)
-
-```go
-const query = `
-    INSERT INTO users (id, login, image_url, current_host, level, created_at)
-    VALUES ($1, $2, $3, $4, $5, $6)
-    ON CONFLICT (id) DO UPDATE SET
-        login = EXCLUDED.login,
-        image_url = EXCLUDED.image_url,
-        current_host = EXCLUDED.current_host,
-        level = EXCLUDED.level
-    RETURNING id
-`
-q.db.QueryRow(query, u.ID, u.Login, u.ImageURL, u.CurrentHost, u.Level, u.CreatedAt).Scan(&id)
-```
-
-- **`ON CONFLICT (id) DO UPDATE`**: Se o usuário já existe (mesmo ID 42), atualiza campos mutáveis (login, foto, host, level).
-- **`EXCLUDED`**: Referencia os valores da linha que *seria* inserida — padrão PostgreSQL para upserts limpos.
-- **`RETURNING id`**: Retorna o ID após upsert sem precisar de uma segunda query.
-
-### INSERT com RETURNING
-
-```go
-INSERT INTO messages (user_id, content, created_at)
-VALUES ($1, $2, NOW())
-RETURNING id, created_at
-```
-
-- `NOW()` é usado no SQL (não `time.Now()` no Go) — o timestamp é gerado pelo servidor PostgreSQL.
-- `RETURNING` devolve `id` (UUID) e `created_at` — o Go nunca gera o UUID da mensagem.
-
-### SELECT com JOIN condicional
-
-```go
-func (q *Queries) SelectRecentMessages(before time.Time, limit int) ([]model.Message, error) {
-```
-
-Dois branches de query:
-
-1. **Sem cursor** (`before.IsZero()`):
-   ```sql
-   SELECT m.id, m.user_id, u.login, u.image_url, m.content, m.created_at
-   FROM messages m
-   JOIN users u ON u.id = m.user_id
-   WHERE m.deleted_at IS NULL
-   ORDER BY m.created_at DESC
-   LIMIT $1
-   ```
-
-2. **Com cursor** (`before` preenchido):
-   ```sql
-   -- ...mesmo SELECT...
-   WHERE m.deleted_at IS NULL AND m.created_at < $1
-   ORDER BY m.created_at DESC
-   LIMIT $2
-   ```
-
-- **Paginação por cursor**: usa `created_at < $1` em vez de `OFFSET` — mais eficiente e imune a drift de inserções.
-- **JOIN com `users`**: enriquece cada mensagem com `login` e `image_url` sem query adicional.
-- **Soft delete**: `WHERE deleted_at IS NULL` usa o partial index `idx_messages_active`.
-
-### Soft Delete
-
-```go
-const query = `UPDATE messages SET deleted_at = NOW() WHERE id = $1`
-_, err := q.db.Exec(query, id)
-```
-
-- Apenas define `deleted_at = NOW()` — a linha permanece no banco.
-- Nenhuma query do sistema faz `DELETE` físico em `messages`.
-
-### SELECT por chave alternativa
-
-```go
-const query = `SELECT id, login, image_url, current_host, level, created_at FROM users WHERE login = $1`
-q.db.QueryRow(query, login).Scan(&u.ID, &u.Login, &u.ImageURL, &u.CurrentHost, &u.Level, &u.CreatedAt)
-```
-
-Busca por `login` (campo com `UNIQUE`) — útil para lookup sem ter o ID 42.
-
----
 base_confidence: 0.5
 lifecycle: draft
 
@@ -226,27 +89,6 @@ lifecycle: draft
 | `SERIAL` para `users.id`     | Fallback de auto-increment; valor real sobrescrito pelo upsert |
 | `TIMESTAMPTZ` (com timezone) | Consistência entre servidores em fusos diferentes       |
 
----
-base_confidence: 0.5
-lifecycle: draft
-
-## lib/pq vs pgx
-
-O projeto usa **`github.com/lib/pq`** (v1.12.3), não `pgx`.
-
-| Aspecto              | lib/pq                         | pgx                              |
-|----------------------|--------------------------------|----------------------------------|
-| Interface            | `database/sql` nativa          | API própria + adaptador `database/sql` |
-| Performance          | Boa                            | Melhor (protocolo binário)       |
-| Features             | Básicas                        | Avançadas (COPY, listen/notify, etc.) |
-| Complexidade         | Mínima                         | Maior                            |
-| Manutenção           | Modo archive (2024+)           | Ativa                            |
-
-**Escolha**: lib/pq foi escolhida por simplicidade. O projeto não precisa de features avançadas do pgx (sem LISTEN/NOTIFY, sem COPY). O WebSocket gerencia tempo real, não o PostgreSQL.
-
-**Atenção**: lib/pq entrou em modo archive. Para projetos novos, considere `pgx/v5` com `stdlib` adapter se quiser manter `database/sql`.
-
----
 base_confidence: 0.5
 lifecycle: draft
 

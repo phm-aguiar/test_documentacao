@@ -1,5 +1,5 @@
 ---
-resumo: "Explica como criar tipos de parâmetros personalizados em Cucumber usando expressões Cucumber e tabelas de dados/documentos."
+resumo: "Parameter types in Cucumber permitem converter parâmetros de expressões Cucumber em objetos, suportando data tables, doc strings e tipos personalizados."
 ---
 
 ## Parameter types

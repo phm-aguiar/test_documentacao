@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como usar e configurar diferentes relatórios do Playwright, com foco em seus reportes padrão e suporte a BDD."
+resumo: "O texto explica como usar reportadores do Playwright, com foco no HTML reporter, e apresenta um exemplo de configuração em JavaScript. Também menciona que existem opções para relatórios mais adotados na BDD."
 ---
 
 ## Playwright Reporters

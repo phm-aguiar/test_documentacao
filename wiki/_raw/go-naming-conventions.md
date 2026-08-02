@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento destaca as boas práticas e regras de estilo em nomeação de identificadores em Go, seguindo princípios como brevidade, contexto e unicidade."
+resumo: "O Go possui convenções de nomenclatura específicas para identificadores, interfaces, constantes e funções/métodos, com o objetivo de manter o código limpo, conciso e fácil de entender."
 ---
 
 # Go Naming Conventions
@@ -15,50 +15,12 @@ Names should:
 Naming is more art than science—Go names tend to be shorter than in other
 languages.
 
----
-
-## Naming Decision Flow
-
-```
-What are you naming?
-├─ Package       → Short, lowercase, singular noun (no underscores, no mixedCaps)
-├─ Interface     → Method name + "-er" suffix when single-method (Reader, Writer)
-├─ Receiver      → 1-2 letter abbreviation of type (c for Client); consistent across methods
-├─ Constant      → MixedCaps; use iota for enums; no ALL_CAPS
-├─ Exported func → Verb or verb-phrase in MixedCaps; no Get prefix for getters
-├─ Variable      → Length proportional to scope distance
-│                  ├─ Tiny scope (1-7 lines) → single letter (i, n, r)
-│                  ├─ Medium scope           → short word (count, buf)
-│                  └─ Package-level / wide   → descriptive (userAccountCount)
-└─ Any name      → Check: does it repeat package name or context? If yes, shorten it
-```
-
----
-
 ## MixedCaps (Required)
 
 > **Normative**: All Go identifiers must use MixedCaps.
 
 Underscores are allowed only in: test functions (`TestFoo_InvalidInput`),
 generated code, and OS/cgo interop.
-
----
-
-## Package Names
-
-> **Normative**: Packages must be lowercase with no underscores.
-
-Short, lowercase, singular nouns. Avoid generic names like `util`, `common`,
-`helper` — prefer specific names: `stringutil`, `httpauth`, `configloader`.
-
-```go
-// Good: user, oauth2, tabwriter
-// Bad:  user_service, UserService, count (shadows var)
-```
-
-> *Consulte IDENTIFIERS para detalhes.*
-
----
 
 ## Interface Names
 
@@ -69,20 +31,6 @@ Name one-method interfaces by the method plus `-er`: `Reader`, `Writer`,
 and their signatures.
 
 > *Consulte IDENTIFIERS para detalhes.*
-
----
-
-## Receiver Names
-
-> **Normative**: Receivers must be short abbreviations, used consistently.
-
-One or two letters abbreviating the type, consistent across all methods:
-`func (c *Client) Connect()`, `func (c *Client) Send()`.
-Never use `this` or `self`.
-
-> *Consulte IDENTIFIERS para detalhes.*
-
----
 
 ## Constant Names
 
@@ -98,19 +46,6 @@ const defaultTimeout = 30 * time.Second
 
 > *Consulte IDENTIFIERS para detalhes.*
 
----
-
-## Initialisms and Acronyms
-
-> **Normative**: Initialisms maintain consistent case throughout.
-
-Initialisms (URL, ID, HTTP, API) must be all uppercase or all lowercase:
-`HTTPClient`, `userID`, `ParseURL()` — not `HttpClient`, `orderId`, `ParseUrl()`.
-
-> *Consulte IDENTIFIERS para detalhes.*
-
----
-
 ## Function and Method Names
 
 > **Advisory**: No `Get` prefix for simple accessors; use verb-like names for actions.
@@ -123,30 +58,6 @@ When functions differ only by type, include type at the end:
 
 > *Consulte IDENTIFIERS para detalhes.*
 
----
-
-## Variable Names
-
-Variable naming balances brevity with clarity. Key principles:
-
-- **Scope-based length**: Short names (`i`, `v`) for small scopes; longer,
-  descriptive names for larger scopes
-- **Single-letter conventions**: Use familiar patterns (`i` for index,
-  `r`/`w` for reader/writer)
-- **Avoid type in name**: Use `users` not `userSlice`, `name` not `nameString`
-- **Prefix unexported globals**: Use `_` prefix for package-level unexported
-  vars/consts to prevent shadowing
-
-```go
-for i, v := range items { ... }           // small scope
-pendingOrders := filterPending(orders)    // larger scope
-const _defaultPort = 8080                 // unexported global
-```
-
-> *Consulte VARIABLES para detalhes.*
-
----
-
 ## Avoiding Repetition
 
 Go names should not feel repetitive when used. Consider the full context:
@@ -156,18 +67,6 @@ Go names should not feel repetitive when used. Consider the full context:
 - **Context + type**: In package `sqldb`, use `Connection` not `DBConnection`
 
 > *Consulte REPETITION para detalhes.*
-
----
-
-## Avoid Built-In Names
-
-Never shadow Go's predeclared identifiers (`error`, `string`, `len`, `cap`,
-`append`, `copy`, `new`, `make`, etc.) as variable, parameter, or type names.
-
-**For detailed guidance**: See `go-declarations` — "Avoid Using Built-In Names"
-section.
-
----
 
 ## Quick Reference
 

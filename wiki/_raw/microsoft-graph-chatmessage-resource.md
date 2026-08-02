@@ -1,5 +1,5 @@
 ---
-resumo: "Guia de referência para o recurso chatMessage do Microsoft Graph, incluindo propriedades, endpoints e funcionalidades."
+resumo: "O recurso `chatMessage` do Microsoft Graph representa uma única mensagem em um canal ou chat, suportando reações, menções, exclusão suave e notificações de mudança."
 ---
 
 # Microsoft Graph — chatMessage Resource

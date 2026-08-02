@@ -1,5 +1,5 @@
 ---
-resumo: "Este artigo apresenta AdaptOrch, um framework para a orquestração multi-agente adaptável por tarefa que seleciona dinamicamente entre quatro topologias de orquestração baseadas em dependências de tarefas e características domésticas empíricas. O framework introduz uma lei de escala para convergência de desempenho, um algoritmo de roteamento de topologia e um protocolo de síntese adaptativa com garantias de terminação prováveis."
+resumo: "O texto apresenta AdaptOrch, um framework para orquestração multi-agente adaptativa que usa topologias diferentes para tarefas específicas, demonstrando melhor desempenho em comparação com métodos estáticos. O foco é na estrutura de como múltiplos agentes são coordenados e combinados, em vez da capacidade individual dos modelos."
 ---
 
 ###### Abstract

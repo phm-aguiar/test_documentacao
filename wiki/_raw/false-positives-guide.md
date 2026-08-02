@@ -1,5 +1,5 @@
 ---
-resumo: "Guia para lidar com falso positivos em linters do Go, incluindo estratégias de exclusão e ajustes de configuração."
+resumo: "O texto explica como lidar com falsos positivos em analisadores de código, incluindo verificação de configurações de linters, exclusão por texto e opções de linha de comando para ignorar determinados tipos de problemas."
 ---
 
 ## Table of Contents

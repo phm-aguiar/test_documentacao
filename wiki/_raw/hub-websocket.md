@@ -1,5 +1,5 @@
 ---
-resumo: "O Hub é o gerenciador central de conexões WebSocket do 42 Chat, responsável por registrar, desconectar e fazer broadcast de mensagens para todos os clients conectados."
+resumo: "O Hub é o componente central do 42 Chat que gerencia conexões WebSocket, coordena broadcasts e notificações de sistema. Ele utiliza uma abordagem híbrida de concorrência para lidar com múltiplos clientes."
 ---
 
 # Hub (WebSocket Hub)

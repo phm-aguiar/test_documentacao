@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo contém um framework e metodologia para criar a narrativa e a história de marca, incluindo conceitos como o trueline, arco da história da marca e viagem do herói."
+resumo: "O texto apresenta estruturas para a criação de histórias e arquitetura de marca, incluindo sua fundação, conflitos, sucesso, efeitos na indústria e o chamado 'brand story arc'. Destaca que a marca deve ser uma guia, não um herói, e aborda questões sobre sua posição e motivo de existência."
 ---
 
 ## Raw

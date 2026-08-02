@@ -1,5 +1,5 @@
 ---
-resumo: "A documentação explica conceitos e modelos de workshop de descoberta, focando na colaboração entre equipes técnicas e de negócios para explorar e definir comportamentos desejados em histórias de usuário."
+resumo: "Um workshop de descoberta é uma conversa onde técnicos e pessoas de negócios colaboram para explorar, descobrir e concordar sobre o comportamento desejado para uma User Story. Eles usam diferentes métodos como Mapping de Exemplo, OOPSI Mapping e Feature Mapping."
 ---
 
 ## What is a discovery workshop?

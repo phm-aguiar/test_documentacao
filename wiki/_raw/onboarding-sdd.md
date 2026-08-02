@@ -1,5 +1,5 @@
 ---
-resumo: "Guia passo a passo para iniciar um projeto com o framework SDD, cobrindo init repo, brainstorm e primeiras especificações."
+resumo: "Este guia explica como usar o framework SDD para transformar uma ideia de projeto em código. Começa com a inicialização do repositório e continua com um brainstorm inicial para a primeira feature."
 ---
 
 # Onboarding — Começando com o Framework SDD

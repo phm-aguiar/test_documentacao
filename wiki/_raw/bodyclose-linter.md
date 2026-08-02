@@ -1,5 +1,5 @@
 ---
-resumo: "Um ferramenta de análise estática para Go que verifica se o corpo da resposta HTTP é corretamente fechado."
+resumo: "O 'bodyclose' é uma ferramenta de análise estática que verifica se o 'res.Body' em código HTTP cliente é corretamente fechado, evitando vazamentos de conexão TCP."
 ---
 
 # bodyclose
@@ -7,16 +7,6 @@ resumo: "Um ferramenta de análise estática para Go que verifica se o corpo da 
 > [!tldr] Static analysis tool which checks whether `res.Body` is correctly closed. Essential for HTTP client code to prevent TCP connection leaks.
 
 **Repo**: [github.com/timakin/bodyclose](https://github.com/timakin/bodyclose)
-
----
-
-## Install
-
-```bash
-go install github.com/timakin/bodyclose@latest
-```
-
----
 
 ## How to Use
 
@@ -33,36 +23,6 @@ Enable additional checks with `-check-consumption` to verify response bodies are
 ```bash
 go vet -vettool=$(which bodyclose) -check-consumption ./...
 ```
-
----
-
-## Problem Detected
-
-`bodyclose` validates whether `*net/http.Response` of HTTP request calls method `Body.Close()`:
-
-**Wrong:**
-```go
-resp, err := http.Get("http://example.com/")
-if err != nil {
-    // handle error
-}
-body, err := io.ReadAll(resp.Body)
-// BUG: resp.Body.Close() never called
-```
-
-**Correct:**
-```go
-resp, err := http.Get("http://example.com/")
-if err != nil {
-    // handle error
-}
-defer resp.Body.Close()
-body, err := io.ReadAll(resp.Body)
-```
-
-If you forget to close the body, the HTTP client cannot re-use a persistent TCP connection for subsequent "keep-alive" requests.
-
----
 
 ## Supported Consumption Patterns
 

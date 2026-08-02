@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento descreve a implementação de um sistema de controle de custo por sessão multi-agente, utilizando o padrão 'BudgetedState', para evitar que runs problemáticos consumam excessivamente LLM calls e interrompam a execução proativamente."
+resumo: "A implementação de budget tracking no estado do Coordenamento Graph permite controlar efetivamente os custos por sessão em sistemas multi-agente, previnindo loops de execução indesejados e melhorando a visibilidade dos gastos."
 ---
 
 # ADR-001: Budget Tracking — Limites de custo por sessão multi-agente

@@ -1,23 +1,8 @@
 ---
-resumo: "Guia sobre declarações em Go, incluindo boas práticas de estilo e regras para constantes e inicializações."
+resumo: "Este texto aborda práticas de declaração e inicialização em Go, incluindo agrupamento de declarações relacionadas, limitação do escopo das variáveis, formatação de literais compostos, uso de literais de string bruta e evitar sombreamento de nomes de identificadores internos."
 ---
 
 # Go Declarations and Initialization
-
----
-
-## Quick Reference: var vs :=
-
-| Context | Use | Example |
-|---------|-----|---------|
-| Top-level | `var` (always) | `var _s = F()` |
-| Local with value | `:=` | `s := "foo"` |
-| Local zero-value (intentional) | `var` | `var filtered []int` |
-| Type differs from expression | `var` with type | `var _e error = F()` |
-
-> *Consulte SCOPE para detalhes.*
-
----
 
 ## Group Similar Declarations
 
@@ -46,26 +31,6 @@ var (
 )
 ```
 
----
-
-## Constants and iota
-
-Start enums at one so the zero value represents invalid/unset:
-
-```go
-const (
-    Add Operation = iota + 1
-    Subtract
-    Multiply
-)
-```
-
-Use zero when the default behavior is desirable (e.g., `LogToStdout`).
-
-> *Consulte IOTA para detalhes.*
-
----
-
 ## Variable Scope
 
 Use if-init to limit scope when the result is only needed for the error check:
@@ -81,20 +46,6 @@ the `if`. Move constants into functions when only used there.
 
 > *Consulte SCOPE para detalhes.*
 
----
-
-## Initializing Structs
-
-- **Always use field names** (enforced by `go vet`). Exception: test tables
-  with ≤3 fields.
-- **Omit zero-value fields** — let Go set defaults.
-- **Use `var` for zero-value structs**: `var user User` not `user := User{}`
-- **Use `&T{}` over `new(T)`**: `sptr := &T{Name: "bar"}`
-
-> *Consulte STRUCTS para detalhes.*
-
----
-
 ## Composite Literal Formatting
 
 Use field names for external package types. Match closing brace indentation
@@ -104,21 +55,6 @@ with the opening line. Omit repeated type names in slice/map literals
 > *Consulte INITIALIZATION para detalhes.*
 
 > *Consulte LITERALS para detalhes.*
-
----
-
-## Initializing Maps
-
-| Scenario | Use | Example |
-|----------|-----|---------|
-| Empty, populated later | `make(map[K]V)` | `m := make(map[string]int)` |
-| Nil declaration | `var` | `var m map[string]int` |
-| Fixed entries at init | Literal | `m := map[string]int{"a": 1}` |
-
-`make()` visually distinguishes empty-but-initialized from nil. Use size hints
-when the count is known.
-
----
 
 ## Raw String Literals
 
@@ -133,14 +69,6 @@ wantError := `unknown name:"test"`
 ```
 
 Ideal for regex, SQL, JSON, and multi-line text.
-
----
-
-## Prefer `any` Over `interface{}`
-
-Go 1.18+: use `any` instead of `interface{}` in all new code.
-
----
 
 ## Avoid Shadowing Built-In Names
 

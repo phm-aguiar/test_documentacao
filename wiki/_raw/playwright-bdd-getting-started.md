@@ -1,5 +1,5 @@
 ---
-resumo: "Guia introdutório sobre o básico de testes Behavior-Driven Development (BDD) usando a biblioteca Playwright-BDD."
+resumo: "Este tutorial introduz o básico de testes BDD com Playwright, cobrindo a instalação do pacote `playwright-bdd`, configuração, escrita de recursos com sintaxe `Given-When-Then` e execução de testes para gerar um relatório HTML."
 ---
 
 ## Getting started

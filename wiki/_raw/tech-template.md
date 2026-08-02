@@ -1,5 +1,5 @@
 ---
-resumo: "Página de conhecimento estruturada para tecnologias, incluindo linguagens, frameworks, ferramentas de build e testes, CI/CD, linting e formatação, e infraestrutura."
+resumo: "O documento descreve uma stack tecnológica, incluindo linguagens de programação, frameworks e bibliotecas, ferramentas de build e teste, CI/CD, linting e formatação, além de uma infraestrutura. As informações são atualizadas automaticamente pela skill `sdd-explore-tech`."
 ---
 
 # Stack Tecnológica

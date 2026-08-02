@@ -1,24 +1,9 @@
 ---
-resumo: "Guia completo da sintaxe Gherkin para BDD, cobrindo estrutura de feature files, keywords, step arguments e mais."
+resumo: "O Gherkin é uma linguagem usada para escrever especificações de comportamento em testes automatizados. A estrutura básica inclui 'Feature', 'Rule', 'Scenario' e os passos Given, When, Then para descrever o contexto, ação e resultado esperado."
 ---
 
 # Sintaxe Gherkin — Referência Completa
 
----
-base_confidence: 0.5
-
-## O que é Gherkin?
-
-Gherkin é uma linguagem de domínio específico (DSL) para especificar o comportamento de aplicações de forma legível por humanos. Utiliza texto simples em linguagem natural, preenchendo a lacuna de comunicação entre stakeholders de negócio, desenvolvedores e testadores.
-
-### Características Principais
-
-- **Linguagem legível**: elimina jargão técnico; qualquer pessoa do time pode entender
-- **Documentação viva**: os cenários servem como especificação executável
-- **Testes executáveis**: pode ser executado como testes automatizados com ferramentas como Cucumber, Behat, SpecFlow, etc.
-- **Internacionalizado**: suporta dezenas de idiomas com keywords localizadas
-
----
 base_confidence: 0.5
 
 ## Estrutura Básica de um Feature File
@@ -47,41 +32,6 @@ Feature: Título Curto da Feature
       Then um resultado diferente
 ```
 
----
-base_confidence: 0.5
-
-## Keyword Reference
-
-### Keywords Principais
-
-| Keyword | Propósito | Exemplo |
-|---------|-----------|---------|
-| `Feature:` | Agrupamento de alto nível (um por arquivo) | `Feature: Autenticação de Usuário` |
-| `Scenario:` / `Example:` | Um caso de teste concreto (são sinônimos) | `Scenario: Login bem-sucedido` |
-| `Given` | Estabelece contexto inicial (pré-condições) | `Given o usuário está na página de login` |
-| `When` | Descreve a ação ou evento | `When o usuário insere credenciais válidas` |
-| `Then` | Afirma o resultado esperado | `Then o usuário é logado no sistema` |
-| `And` | Passo adicional do mesmo tipo anterior | `And o dashboard é exibido` |
-| `But` | Passo adicional negativo | `But a mensagem de erro não é exibida` |
-| `*` | Keyword curinga para passos (listas) | `* item na lista de tarefas` |
-| `Background:` | Setup compartilhado executado antes de cada cenário | — |
-| `Scenario Outline:` | Template parametrizado para múltiplos casos de teste | — |
-| `Examples:` | Tabela de dados para o Scenario Outline | — |
-| `Rule:` | Agrupamento de cenários por regra de negócio (Gherkin 6+) | — |
-
-### Tabela de Keywords Avançadas
-
-| Keyword | Propósito | Uso |
-|---------|-----------|-----|
-| `Background:` | Setup comum para todos os cenários da feature | Executa antes de cada cenário |
-| `Scenario Outline:` | Template para múltiplos casos de teste | Usado com tabela Examples |
-| `Examples:` | Tabela de dados para o Scenario Outline | Fornece variações de dados de teste |
-| `Rule:` | Agrupamento de regra de negócio (Gherkin 6+) | Agrupa cenários relacionados |
-| `*` | Keyword curinga | Substitui Given/When/Then em listas |
-| `@tag` | Tags para organizar e filtrar cenários | `@smoke @regression @wip` |
-| `#` | Comentários (linha inteira apenas) | `# Isto é um comentário` |
-
----
 base_confidence: 0.5
 
 ## A Estrutura Given-When-Then
@@ -135,39 +85,6 @@ Then o usuário vê o dashboard
   But o painel de administração não está visível
 ```
 
----
-base_confidence: 0.5
-
-## A Seção Feature
-
-```gherkin
-Feature: Login de Usuário
-  Como um usuário registrado
-  Eu quero fazer login na minha conta
-  Para que eu possa acessar meu dashboard personalizado
-
-  Esta feature garante acesso seguro às contas de usuário
-  e fornece tratamento adequado de erros para falhas de autenticação.
-```
-
-### Template de Injeção de Feature
-
-Para identificar features no sistema, use o template de injeção:
-
-```
-Para <atingir algum objetivo>
-Como um <tipo de usuário>
-Eu quero <uma funcionalidade>
-```
-
-### Boas Práticas para a Descrição da Feature
-
-- Comece com um título claro e descritivo
-- Inclua o formato "Como um... Eu quero... Para que..." para contexto
-- Adicione descrição adicional para features complexas
-- Mantenha em alto nível — não descreva implementação
-
----
 base_confidence: 0.5
 
 ## Background — Setup Compartilhado
@@ -198,36 +115,6 @@ Feature: Saques em Conta Bancária
 - Reduz repetição entre cenários
 - Torna os cenários mais focados no comportamento único
 
----
-base_confidence: 0.5
-
-## Scenario Outline — Variações de Dados
-
-O `Scenario Outline` permite executar o mesmo cenário múltiplas vezes com diferentes conjuntos de dados. A seção de outline é sempre seguida por uma ou mais seções `Examples`, que contêm uma tabela.
-
-```gherkin
-Feature: Validação de Senha
-
-  Scenario Outline: Requisitos de força de senha
-    Given um usuário está registrando uma conta
-    When o usuário insere a senha "<senha>"
-    Then o sistema exibe "<mensagem>"
-      And a senha é marcada como "<status>"
-
-    Examples:
-      | senha      | mensagem                             | status   |
-      | abc        | Muito curta (mínimo 8 caracteres)    | inválida |
-      | abcdefgh   | Sem números ou caracteres especiais  | fraca    |
-      | Abcd123!   | Senha boa                            | válida   |
-      | P@ssw0rd!  | Senha forte                          | forte    |
-```
-
-**Quando usar Scenario Outline:**
-- Testar o mesmo comportamento com diferentes entradas
-- Focar em classes de equivalência únicas em vez de testar "tudo"
-- Variações de dados são importantes para a especificação
-
----
 base_confidence: 0.5
 
 ## Rule — Agrupamento por Regra de Negócio (Gherkin 6+)
@@ -255,40 +142,6 @@ Feature: Controle de Acesso à Conta
       Then o artigo é exibido
 ```
 
----
-base_confidence: 0.5
-
-## Step Arguments
-
-### Doc Strings — Texto Multilinha
-
-Doc strings permitem passar blocos de texto maiores como argumento de um passo. São delimitadas por três aspas duplas (`"""`).
-
-```gherkin
-Given um ticket de suporte com a descrição:
-  """
-  A página de checkout falha ao carregar quando uso Safari.
-  Isso aconteceu três vezes esta semana.
-  """
-```
-
-### Data Tables — Dados Estruturados
-
-Data tables fornecem dados estruturados em formato tabular para um passo.
-
-```gherkin
-Given os seguintes produtos estão no catálogo:
-  | nome             | sku     |
-  | Caneca Cerâmica  | MUG-001 |
-  | Caderno Bambu    | NB-042  |
-
-When o usuário adiciona ao carrinho:
-  | produto         | quantidade |
-  | Caneca Cerâmica | 2          |
-  | Caderno Bambu   | 1          |
-```
-
----
 base_confidence: 0.5
 
 ## Internacionalização (i18n)
@@ -323,34 +176,6 @@ Funcionalidade: Reserva de Mesa
 
 > Para a lista completa de idiomas suportados e traduções de keywords, consulte a [referência i18n do Cucumber](https://cucumber.io/docs/gherkin/languages/).
 
----
-base_confidence: 0.5
-
-## Convenções de Nomenclatura de Arquivos
-
-Convenção padrão: converter o nome da feature para **minúsculas** e substituir **espaços por underlines**.
-
-| Nome da Feature                 | Nome do Arquivo                          |
-|---------------------------------|------------------------------------------|
-| User Authentication             | `user_authentication.feature`            |
-| Shopping Cart Checkout          | `shopping_cart_checkout.feature`         |
-| Password Reset Flow             | `password_reset_flow.feature`            |
-| Feedback When Entering Invalid Credit Card Details | `feedback_when_entering_invalid_credit_card_details.feature` |
-
-### Convenções Alternativas (encontradas em projetos reais)
-
-- `reservations.feature` — minúsculas, sem hífen (mais comum)
-- `booking-cancellation.feature` — minúsculas com hífens
-- `BookingCancellation.feature` — PascalCase (menos comum)
-- `booking_cancellation.feature` — snake_case
-
-**Regras gerais:**
-- Use o nome que uma pessoa de produto usaria para a feature
-- Seja específico: `listing-visibility.feature` é melhor que `catalogue.feature`
-- Siga a convenção já existente no projeto (consistência > qualquer convenção)
-- Uma feature por arquivo — não combine features não relacionadas
-
----
 base_confidence: 0.5
 
 ## Organização de Diretórios
@@ -425,102 +250,6 @@ Funciona bem quando a aplicação tem contextos delimitados ou módulos de domí
 - O novo comportamento é conceitualmente distinto de qualquer arquivo existente
 - O arquivo mais próximo já é grande o suficiente para que adicionar mais prejudicaria a legibilidade
 
----
-base_confidence: 0.5
-
-## Quick Reference
-
-### Template de Feature File
-
-```gherkin
-Feature: [Nome da Feature]
-  [Opcional: Como um... Eu quero... Para que...]
-
-  [Opcional: descrição multilinha]
-
-  Background:
-    Given [setup comum que se aplica a todos os cenários]
-
-  Scenario: [Nome do cenário descrevendo comportamento específico]
-    Given [contexto/pré-condição]
-      And [contexto adicional]
-    When [ação/trigger]
-      And [ação adicional]
-    Then [resultado esperado]
-      And [resultado adicional]
-      But [asserção negativa]
-
-  Scenario Outline: [Template para múltiplos casos de teste]
-    Given [contexto com "<parâmetro>"]
-    When [ação com "<parâmetro>"]
-    Then [resultado com "<parâmetro>"]
-
-    Examples:
-      | parâmetro  | outro_param |
-      | valor1     | resultado1  |
-      | valor2     | resultado2  |
-```
-
-### Guia Rápido Given-When-Then
-
-| Passo | Propósito | Exemplos |
-|-------|-----------|----------|
-| **Given** | Contexto inicial | `Given o usuário está logado` / `Given o carrinho contém 3 itens` |
-| **When** | Ação que dispara o comportamento | `When o usuário clica em "Checkout"` / `When o formulário é submetido` |
-| **Then** | Resultado esperado | `Then o usuário vê confirmação` / `Then o carrinho está vazio` |
-
-### Checklist de Cenários de Qualidade
-
-- [ ] Nome do cenário é claro e descritivo
-- [ ] Usa terceira pessoa consistentemente
-- [ ] Focado em um comportamento específico
-- [ ] Passos em presente do indicativo
-- [ ] Sem detalhes específicos de UI (botões, campos)
-- [ ] Sem detalhes de implementação (APIs, banco de dados)
-- [ ] Dados de teste significativos e realistas
-- [ ] Cenário pode ser executado independentemente
-- [ ] Menos de 10 passos no total
-- [ ] Resultados claros e específicos nos passos Then
-- [ ] Usa `And`/`But` para evitar repetição desnecessária de keywords
-
-### Árvore de Decisão Rápida
-
-**É uma nova feature de negócio?**
-- Sim → Crie novo arquivo `.feature`
-
-**O cenário se relaciona a uma feature existente?**
-- Sim → Adicione ao arquivo `.feature` existente
-
-**A feature tem mais de 20 cenários?**
-- Sim → Divida em múltiplos arquivos ou use `Rule`
-
-**Múltiplos cenários compartilham o mesmo setup?**
-- Sim → Use `Background`
-
-**Precisa testar o mesmo comportamento com dados diferentes?**
-- Sim → Use `Scenario Outline`
-
-### Lembretes Importantes
-
-**FAÇA:**
-- Use estilo declarativo (o quê, não como)
-- Mantenha cenários focados (< 10 passos)
-- Use presente do indicativo
-- Seja específico e claro
-- Use dados de teste significativos
-- Torne cenários independentes
-- Escreva para stakeholders de negócio
-
-**NÃO FAÇA:**
-- Incluir detalhes de implementação
-- Usar jargão técnico
-- Criar cenários que dependam uns dos outros
-- Misturar múltiplos comportamentos em um cenário
-- Usar asserções vagas
-- Acoplar a elementos específicos de UI
-- Escrever cenários com mais de 10 passos
-
----
 base_confidence: 0.5
 
 > **Regra de Ouro:** Trate os outros leitores como você gostaria de ser tratado. Escreva cenários que qualquer pessoa do time — stakeholders de negócio, desenvolvedores, testadores — possa entender sem conhecimento técnico.

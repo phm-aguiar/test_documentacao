@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre tags especiais em BDD com Playwright, incluindo como usar @only, @skip, @fail e @slow."
+resumo: "O texto explica como usar várias tags especiais em cenários de teste para controlar o fluxo e as propriedades dos testes, como executar apenas um caso específico (@only), pular casos (@skip/@fixme), marcar como falhado (@fail), definir como lento (@slow) e definir timeout personalizado (@timeout:N)."
 ---
 
 ## Special tags

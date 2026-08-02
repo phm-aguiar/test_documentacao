@@ -1,31 +1,8 @@
 ---
-resumo: "Guia sobre estruturas de dados em Go, incluindo práticas recomendadas e exemplos."
+resumo: "O texto discute estruturas de dados em Go, com foco nos slices. Explora como usar a função append para adicionar elementos e como criar e gerenciar slices bidimensionais. Também aborda a declaração de slices vazios e a importância do uso de nil slices ao lidar com interfaces."
 ---
 
 # Go Data Structures
-
----
-
-## Choosing a Data Structure
-
-```
-What do you need?
-├─ Ordered collection of items
-│  ├─ Fixed size known at compile time → Array [N]T
-│  └─ Dynamic size → Slice []T
-│     ├─ Know approximate size? → make([]T, 0, capacity)
-│     └─ Unknown size or nil-safe for JSON? → var s []T (nil)
-├─ Key-value lookup
-│  └─ Map map[K]V
-│     ├─ Know approximate size? → make(map[K]V, capacity)
-│     └─ Need a set? → map[T]struct{} (zero-size values)
-└─ Need to pass to a function?
-   └─ Copy at the boundary if the caller might mutate it
-```
-
-> **When this skill does NOT apply**: For concurrent access to data structures (mutexes, atomic operations), see [[go-concurrency]]. For defensive copying at API boundaries, see [[go-defensive]]. For pre-sizing capacity for performance, see [[go-performance]].
-
----
 
 ## Slices
 
@@ -83,23 +60,6 @@ encodes to `[]`. Use non-nil when you need a JSON array.
 
 When designing interfaces, avoid distinguishing between nil and non-nil
 zero-length slices.
-
----
-
-## Maps
-
-### Implementing a Set
-
-Use `map[T]bool` — idiomatic and reads naturally:
-
-```go
-attended := map[string]bool{"Ann": true, "Joe": true}
-if attended[person] {  // false if not in map
-    fmt.Println(person, "was at the meeting")
-}
-```
-
----
 
 ## Copying
 

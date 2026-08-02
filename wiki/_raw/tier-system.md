@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre o sistema de camadas para commits, categorizando-os em críticos, padrões e menores."
+resumo: "O sistema de camadas para commits no Git é um guia que define três níveis de detalhamento: Tier 1 para alterações críticas que requerem documentação, Tier 2 para melhorias internas com contexto breve e Tier 3 para tarefas menores sem necessidade de detalhes extensos."
 ---
 
 # Tier System para Commits

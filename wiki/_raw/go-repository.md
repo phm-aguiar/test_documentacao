@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo descreve o padrão de implementação Go para repository, incluindo sua utilização, estrutura e dois arquivos principais: a interface de porta (port interface) e a implementação do repositório."
+resumo: "O Go Repository é um padrão de design para a criação de interfaces e implementações de repositórios em arquiteturas modulares Go. Ele define operações de persistência CRUD e permite consultas personalizadas, paginação e transações."
 ---
 
 # Go Repository

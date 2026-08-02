@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como integrar o BDD com o Continuous Integration usando o Cucumber."
+resumo: "O texto explica como integrar Cucumber com diferentes sistemas de integração contínua, incluindo Rake, JUnit e Jenkins. Sugere o uso do formato JUnit para gerar relatórios que podem ser facilmente interpretados por esses sistemas."
 ---
 
 ## Rake

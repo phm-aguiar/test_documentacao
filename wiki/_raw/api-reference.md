@@ -1,5 +1,5 @@
 ---
-resumo: "Guia de referência para a API do Playwright BDD, incluindo funções como defineBddConfig e defineBddProject."
+resumo: "O texto descreve funções para configurar e simplificar o BDD em projetos Playwright, incluindo definição de configurações BDD personalizadas e a criação de relatórios em formatos Cucumber."
 ---
 
 ## API

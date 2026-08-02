@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre padrões proibidos em commits Git, incluindo mensagens genéricas, atribuição a ferramentas e regras de formatação."
+resumo: "Este documento descreve regras para mensagens de commit em projetos git, incluindo tipos de commits, nomes genéricos, atribuição a ferramentas e formatos específicos. O objetivo é manter uma nomenclatura consistente e informativa."
 ---
 
 # Padrões Proibidos em Commits

@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento explica as melhores práticas de tratamento de erros em Go, incluindo estratégias para escolher o tipo de erro e regras para formatação de strings de erro."
+resumo: "Este texto discute estratégias de tratamento de erros em Go, incluindo como escolher o método de envolvimento de erro com base na localização do código e no contexto necessário para o chamador. Também aborda como lidar com erros, decidir entre ignorá-los, retorná-los ou registrar fatalmente/paniciar."
 ---
 
 # Go Error Handling
@@ -13,49 +13,6 @@ resumo: "Este documento explica as melhores práticas de tratamento de erros em 
 4. Leaf function, no wrapping needed? → Return the error directly
 
 **Default**: wrap with `%w` and place it at the end of the format string.
-
----
-
-## Core Rules
-
-### Never Return Concrete Error Types
-
-**Never return concrete error types from exported functions** — a concrete `nil`
-pointer can become a non-nil interface:
-
-```go
-// Bad: Concrete type can cause subtle bugs
-func Bad() *os.PathError { /*...*/ }
-
-// Good: Always return the error interface
-func Good() error { /*...*/ }
-```
-
-### Error Strings
-
-Error strings should **not** be capitalized and should **not** end with
-punctuation. Exception: exported names, proper nouns, or acronyms.
-
-```go
-// Bad
-err := fmt.Errorf("Something bad happened.")
-
-// Good
-err := fmt.Errorf("something bad happened")
-```
-
-For displayed messages (logs, test failures, API responses), capitalization is
-appropriate.
-
-### Return Values on Error
-
-When a function returns an error, callers must treat all non-error return values
-as unspecified unless explicitly documented.
-
-**Tip**: Functions taking a `context.Context` should usually return an `error`
-so callers can determine if the context was cancelled.
-
----
 
 ## Handling Errors
 
@@ -98,33 +55,6 @@ func Lookup(key string) (string, bool)
 This prevents callers from writing `Parse(Lookup(key))` — it causes a
 compile-time error since `Lookup(key)` has 2 outputs.
 
----
-
-## Error Flow
-
-Handle errors before normal code. Early returns keep the happy path unindented:
-
-```go
-// Good: Error first, normal code unindented
-if err != nil {
-    return err
-}
-// normal code
-```
-
-**Handle errors once** — either log or return, never both:
-
-```
-Error encountered?
-├─ Caller can act on it? → Return (with context via %w)
-├─ Top of call chain? → Log and handle
-└─ Neither? → Log at appropriate level, continue
-```
-
-> *Consulte ERROR-FLOW para detalhes.*
-
----
-
 ## Error Types
 
 > **Advisory**: Recommended best practice.
@@ -140,24 +70,6 @@ Error encountered?
 `errors.Is()`, to custom types for `errors.As()`.
 
 > *Consulte ERROR-TYPES para detalhes.*
-
----
-
-## Error Wrapping
-
-> **Advisory**: Recommended best practice.
-
-- **Use `%v`**: At system boundaries, for logging, to hide internal details
-- **Use `%w`**: To preserve error chain for `errors.Is`/`errors.As`
-
-**Key rules**: Place `%w` at the end. Add context callers don't have. If
-annotation adds nothing, return `err` directly.
-
-> *Consulte WRAPPING para detalhes.*
-
-> **Validation**: After implementing error handling, run `bash scripts/check-errors.sh` to detect common anti-patterns. Then run `go vet ./...` to catch additional issues.
-
----
 
 ## Related Skills
 

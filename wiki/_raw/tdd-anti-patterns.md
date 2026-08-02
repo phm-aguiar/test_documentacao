@@ -1,5 +1,5 @@
 ---
-resumo: "Catálogo dos 8 anti-patterns mais comuns em TDD, incluindo The Liar e Excessive Setup."
+resumo: "O TDD Anti-Patterns aborda problemas como testes sem asserções reais e configuração excessiva, sugerindo práticas melhores para garantir que os testes sejam confiáveis e eficientes."
 ---
 
 # TDD Anti-Patterns — Catálogo de Referência
@@ -30,28 +30,6 @@ def test_user_is_saved():
 - Sempre inclua asserções que verifiquem o comportamento esperado
 - Teste o resultado observável, não apenas se o código executa sem erros
 - Se não há asserção, o teste está mentindo sobre o que verifica
-
----
-
-### 2. Evergreen Tests (Testes Perenes) — Testes que Nunca Falham
-
-**Problema:** Testes escritos após o código, projetados para passar imediatamente. Fornecem falsa confiança porque nunca provaram que podem capturar bugs.
-
-**Por que é problemático:**
-- Você não sabe se o teste realmente valida algo
-- O teste pode estar verificando a coisa errada
-- Pode passar mesmo quando a funcionalidade está quebrada
-
-**Solução:**
-- **Sempre veja seu teste falhar primeiro!**
-- Escreva o teste antes da implementação
-- Se escrever testes depois, quebre ou delete temporariamente a implementação para verificar se o teste falha
-- Um teste que nunca falhou nunca provou seu valor
-
-**A regra do TDD:**
-> Você não pode escrever um teste sem vê-lo falhar primeiro. Se você não o viu vermelho, você não testou nada.
-
----
 
 ### 3. Excessive Setup — Configuração Excessiva
 
@@ -112,41 +90,6 @@ def test_process_order(order_processor):
 - Extraia setup complexo em fixtures bem nomeadas
 - Considere se sua classe está fazendo demais
 
----
-
-### 4. Assertion-Free Tests — Testes sem Asserções
-
-**Problema:** Testes que executam código mas nunca verificam nada. Podem passar mesmo quando o sistema está quebrado.
-
-**Evite isso:**
-```python
-def test_email_sending():
-    email_service = EmailService()
-    email_service.send("test@example.com", "Subject", "Body")
-    # Nenhuma verificação — sempre passa, mesmo se o email não for enviado
-```
-
-**Faça isso:**
-```python
-def test_email_sending():
-    email_service = EmailService()
-    email_service.send("test@example.com", "Subject", "Body")
-    assert email_service.sent_count == 1
-    sent = email_service.get_last_sent()
-    assert sent.recipient == "test@example.com"
-    assert sent.subject == "Subject"
-```
-
-**Como detectar:**
-- Testes sem a palavra-chave `assert`
-- Testes que só chamam funções sem verificar resultados
-- Testes com `print()` ou logging em vez de asserções
-- Testes marcados como `@pytest.mark.skip` permanentemente
-
-**Regra de ouro:** Se não há `assert`, não é um teste.
-
----
-
 ### 5. Fragile Tests (Testes Frágeis) — Testes que Quebram Sem Motivo
 
 **Problema:** Testes que quebram quando código não relacionado muda, ou quando a estrutura interna muda apesar do comportamento externo permanecer o mesmo.
@@ -202,61 +145,6 @@ def test_cache_returns_none_for_missing_keys():
 ```
 
 **O princípio:** Teste o "o quê", não o "como". Teste comportamento, não implementação.
-
----
-
-### 6. Slow Tests (Testes Lentos) — Testes que Demoram Demais
-
-**Problema:** Testes que levam segundos ou minutos para rodar, desencorajando execução frequente.
-
-**O que causa testes lentos:**
-
-| Causa | Exemplo | Solução |
-|-------|---------|---------|
-| I/O real | Conexão com banco, chamadas HTTP | Use repositórios em memória, mocks |
-| Operações pesadas | Processamento de milhões de registros | Teste com conjuntos pequenos |
-| Sleep/wait | `time.sleep(5)` para simular latência | Use mocks de tempo, não espere |
-| Setup desnecessário | Criar objetos complexos para teste simples | Use fábricas ou builders |
-
-**Exemplo de teste lento:**
-```python
-def test_generate_report():
-    # Lento: banco real, email server, sistema de arquivos
-    db = create_test_database()
-    email_server = start_test_email_server()
-    file_system = create_test_file_system()
-    config = load_config_file()
-
-    report_generator = ReportGenerator(db, email_server, file_system, config)
-
-    report = report_generator.generate(user_id=123)
-    assert report.total > 0
-```
-
-**Solução — Separe lógica de I/O:**
-```python
-class ReportBuilder:
-    """Lógica pura — fácil de testar, rápida"""
-    def build(self, user_data: dict) -> Report:
-        return Report(
-            title=f"Report for {user_data['name']}",
-            data=self._format_data(user_data)
-        )
-
-# Teste rápido sem I/O
-def test_report_builder_formats_user_data():
-    builder = ReportBuilder()
-    report = builder.build({"name": "Alice", "sales": 1000})
-    assert report.title == "Report for Alice"
-```
-
-**Diretrizes:**
-- Testes unitários: milissegundos
-- Testes de integração: segundos (execute separadamente)
-- Se um teste leva > 100ms, pergunte-se por quê
-- Separe testes lentos em diretório/suíte própria
-
----
 
 ### 7. Interdependent Tests (Testes Interdependentes) — Testes que Dependem Uns dos Outros
 
@@ -316,87 +204,6 @@ def reset_database():
     Database.reset()
     yield
 ```
-
----
-
-### 8. Testing Implementation Details — Testar Detalhes de Implementação
-
-**Problema:** Testes que quebram durante refatoração mesmo quando o comportamento externo não mudou.
-
-**Evite isso:**
-```python
-def test_user_password_stored_with_bcrypt():
-    user = User(password="secret")
-    assert user._password_hash.startswith("$2b$")  # Detalhe de implementação!
-    assert len(user._salt) == 16  # Estrutura interna!
-```
-
-**Por que é ruim:**
-- Testes se tornam frágeis — quebram durante refatoração
-- Você não pode mudar a implementação sem mudar os testes
-- Os testes não verificam o comportamento real para o usuário
-- Viola encapsulamento ao depender de detalhes privados
-
-**Faça isso:**
-```python
-def test_user_password_can_be_verified():
-    user = User(password="secret")
-    assert user.verify_password("secret") is True
-    assert user.verify_password("wrong") is False
-```
-
-**Mais exemplos:**
-
-**Ruim — Testar estado interno:**
-```python
-def test_cache_uses_dictionary():
-    cache = Cache()
-    cache.set("key", "value")
-    assert isinstance(cache._data, dict)  # Detalhe interno
-    assert "key" in cache._data           # Estrutura interna
-```
-
-**Bom — Testar comportamento:**
-```python
-def test_cache_retrieves_stored_values():
-    cache = Cache()
-    cache.set("key", "value")
-    assert cache.get("key") == "value"
-
-def test_cache_returns_none_for_missing_keys():
-    cache = Cache()
-    assert cache.get("missing") is None
-```
-
-**O princípio:**
-> Teste comportamento, não implementação. Teste o "o quê", não o "como".
-
-**Benefícios:**
-- Liberdade para refatorar a implementação sem tocar nos testes
-- Testes documentam como os usuários interagem com o código
-- Suíte de testes mais estável
-- Testes permanecem valiosos à medida que o código evolui
-
-**E se a lógica interna for complexa demais?** Extraia para um componente público separado e teste-o independentemente:
-
-```python
-# Extrair para módulo próprio
-class OrderValidator:
-    def validate(self, order):
-        if not order.items:
-            return ValidationResult(False, "No items")
-        return ValidationResult(True)
-
-# Agora é testável independentemente
-def test_validator_rejects_empty_orders():
-    validator = OrderValidator()
-    result = validator.validate(Order(items=[]))
-    assert not result.success
-```
-
----
-
-
 
 ## Ver Também
 

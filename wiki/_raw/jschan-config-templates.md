@@ -1,5 +1,5 @@
 ---
-resumo: "Guia de configuração para instalar e rodar uma instância do jschan, incluindo templates de configuração com credenciais e conexões necessárias."
+resumo: "Os templates de configuração `secrets.js` e `template.js` definem as credenciais, conexões e configurações globais necessárias para executar uma instância do jschan, um servidor web em JavaScript."
 ---
 
 # jschan Configuration Templates

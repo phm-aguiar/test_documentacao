@@ -1,5 +1,5 @@
 ---
-resumo: "Guia de implementação SDD para o arquivo AGENTS.md, incluindo template e regras."
+resumo: "O documento descreve um workflow para desenvolvimento baseado em especificações (Spec-Driven Development - SDD), incluindo as etapas de criação de especificações funcionais, planos arquiteturais e tarefas. Ele também menciona regras importantes como a necessidade de aprovação das especificações antes da implementação e o uso de ferramentas como `sdd-validate` para validar a estrutura do projeto."
 ---
 
 # Seção SDD Workflow para AGENTS.md

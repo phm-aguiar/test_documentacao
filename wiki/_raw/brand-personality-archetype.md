@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo aborda o conceito de Personagem e Arquétipo do Brand, fornecendo um framework para definir a personalidade e o arquétipo de uma marca, baseado em modelos como os 12 arquétipos de Mark & Pearson e as cinco dimensões de personalidade da marca de J. Aaker."
+resumo: "O texto é um guia para a criação de uma personalidade de marca, incluindo escolher o arquétipo principal, as características desejadas, evitando determinados modelos e definindo como os clientes devem se sentir. Também aborda a síntese do arquétipo e das dimensões da personalidade."
 ---
 
 ## Raw

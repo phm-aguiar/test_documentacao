@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo contém um template para registro de decisões arquiteturais (ADR), incluindo estrutura e exemplo de uso."
+resumo: "O ADR Format é um modelo estruturado para documentar decisões de arquitetura, incluindo o contexto do problema, a decisão tomada, as consequências positivas e negativas, alternativas consideradas e referências relevantes. O exemplo apresenta como selecionar PostgreSQL como banco de dados principal para uma plataforma de e-commerce."
 ---
 
 ## ADR Format

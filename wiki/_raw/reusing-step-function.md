@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como reutilizar funções de etapa em testes BDD usando Playwright-BDD, compartilhando funcionalidades comuns."
+resumo: "O texto explica como criar passos em cucumber-style usando a função `.call()` para acessar o contexto global (`World`) e invocar funções de maneira assíncrona."
 ---
 
 #### Passing World

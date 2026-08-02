@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como adicionar fixtures personalizadas em testes Playwright BDD, incluindo recomendações de setup e uso."
+resumo: "Para testes complexos em Playwright BDD, é recomendado usar fixtures personalizadas criadas com `test.extend()`, que devem ser passadas para a função `createBdd()` para acessar essas fixtures nas definições de etapas. Isso permite definir e reutilizar variáveis de contexto específicas em cada teste."
 ---
 
 ## Add fixtures

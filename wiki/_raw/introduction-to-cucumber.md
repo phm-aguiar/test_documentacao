@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento introduz o conceito de Cucumber e como ele é usado em conjunto com a metodologia Behaviour-Driven Development (BDD). Ele explica o que são os cenários, as etapas e a sintaxe Gherkin usada por Cucumber."
+resumo: "Cucumber é uma ferramenta de automação de testes baseada em comportamento, que lê especificações executáveis escritas em linguagem humana usando o formato Gherkin. Essas especificações são usadas para validar se o software atende aos requisitos estabelecidos."
 ---
 
 ## What is Cucumber?

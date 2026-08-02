@@ -1,5 +1,5 @@
 ---
-resumo: "Guia para atualizar do Playwright-BDD v8 para v9, incluindo a necessidade de upgrade do Node.js e remoção do opção depreciada enrichReporterData."
+resumo: "O texto descreve atualizações e mudanças de comportamento no Playwright, incluindo a necessidade de atualizar o Node.js para a versão 20+, remoção da opção `enrichReporterData` do configurador e alterações nos nomes padrão dos casos de teste em relatórios JUnit."
 ---
 
 ## Required actions

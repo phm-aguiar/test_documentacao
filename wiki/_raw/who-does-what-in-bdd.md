@@ -1,5 +1,5 @@
 ---
-resumo: "Explora as responsabilidades de produto, teste e desenvolvimento em ambientes BDD, destacando a importância do 'The Three Amigos' na criação de cenários Gherkin."
+resumo: "O Three Amigos é uma técnica de reunião que envolve o produto owner, tester e desenvolvedor trabalhando juntos para transformar histórias do usuário em cenários Gherkin claros. Esta abordagem promove a colaboração e a geração de exemplos a partir das perspectivas de diferentes papéis."
 ---
 
 ## The Three Amigos

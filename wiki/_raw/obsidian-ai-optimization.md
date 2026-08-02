@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento aborda estratégias de engenharia para otimizar vaults Obsidian em bases de conhecimento adequadas para sistemas de linguagem grande (LLMs) e recuperação de informações por gramática (RAG)."
+resumo: "Este texto discute estratégias de engenharia para otimizar vaults Obsidian como bases de conhecimento adequadas para LLMs e RAG, enfatizando heading-aware chunking, atomicidade e pesquisa híbrida."
 ---
 
 # Otimização de Obsidian para IA

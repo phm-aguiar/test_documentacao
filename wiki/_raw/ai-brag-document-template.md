@@ -1,5 +1,5 @@
 ---
-resumo: "Template para documentar conquistas e impacto no trabalho utilizando Inteligência Artificial."
+resumo: "O Brag Document é uma ferramenta que transforma o trabalho de engenharia em declarações com base em evidências para relatórios de desempenho, revisões pessoais, pacotes de promoção e atualizações semanais. Ele usa a especificação do produto como fonte principal de contexto."
 ---
 
 # Brag Document — Work Impact Writer

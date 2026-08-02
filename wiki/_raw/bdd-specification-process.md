@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo detalha o processo completo de especificação Behavior-Driven Development (BDD) utilizando a linguagem Gherkin, incluindo fluxos, design de cenários e estratégias de tri-path."
+resumo: "O Behavior-Driven Development (BDD) é uma metodologia que usa linguagem compartilhada para capturar requisitos e expressar o comportamento de features através de exemplos concretos. O Gherkin é a linguagem usada para escrever esses cenários BDD, sendo simples, legível por humanos e executável como testes automatizados."
 ---
 
 # Processo de Especificação BDD com Gherkin
@@ -44,36 +44,6 @@ Feature: Login do Usuário
 
 Use minúsculas com underscores: `user_authentication.feature`, `shopping_cart_checkout.feature` — exceto quando o ecossistema do projeto ditar outra regra.
 
----
-base_confidence: 0.5
-
-## Quando Usar (e Quando NÃO Usar)
-
-### ✅ USE Gherkin Quando:
-
-- **Fluxos comportamentais multi-passo** com muitos casos de borda
-- **Interações multi-ator** (usuário → sistema → admin → serviço externo)
-- **Regras de negócio com condições combinatórias** (cenários com tabelas de Examples)
-- **Critérios de aceitação que stakeholders precisam validar**
-- **Features onde "o que é feito" é ambíguo em linguagem natural**
-- **Workflows que serão referenciados durante testes**
-- **Documentação viva** que evolui com o código
-- **Pontes de comunicação** entre equipes técnicas e não-técnicas
-
-### ❌ NÃO USE Gherkin Quando:
-
-- **Requisitos puramente técnicos** (arquitetura, refatoração)
-- **Time pequeno e co-localizado** com comunicação constante
-- **Features muito simples** para justificar especificação formal
-- **CRUD simples** com comportamento óbvio
-- **Utilitários internos** usados por um único desenvolvedor
-- **Mudanças de configuração, estilo, documentação**
-- **Problemas puramente algorítmicos** (considere TLA+ para concorrência)
-- **Scripts descartáveis** ou código de uso único
-
-> **Nota:** Gherkin é uma ferramenta, não uma regra. Use julgamento. Quando em dúvida, comece com inglês natural. Atualize para especificação formal apenas se a complexidade justificar.
-
----
 base_confidence: 0.5
 
 ## Fluxo do Gherkin Expert
@@ -116,81 +86,6 @@ O fluxo completo de trabalho do agente Gherkin Expert segue estas etapas:
 - Registre suposições e limitações
 - Atualize a documentação de referência
 
----
-base_confidence: 0.5
-
-## Princípios de Design de Cenários
-
-### 1. Um Comportamento por Cenário
-
-Cada cenário testa **exatamente uma** regra de negócio. Se você precisa de "E" no título do cenário, divida-o.
-
-```gherkin
-# RUIM — testa múltiplos comportamentos
-Scenario: Usuário faz login e vê o dashboard e recebe notificações
-
-# BOM — um comportamento por cenário
-Scenario: Login bem-sucedido com credenciais válidas
-Scenario: Dashboard exibe últimas notificações após login
-```
-
-### 2. Declarativo (não Imperativo)
-
-Descreva **O QUE** deve acontecer, não **COMO** é implementado.
-
-```gherkin
-# RUIM — imperativo (como)
-Given navego para "/login"
-And digito "user@example.com" no campo "email"
-And digito "password123" no campo "senha"
-And clico no botão "Entrar"
-
-# BOM — declarativo (o quê)
-Given sou um usuário registrado
-When faço login com credenciais válidas
-Then devo ver meu dashboard
-```
-
-### 3. Linguagem de Domínio
-
-Cenários devem soar como conversas entre especialistas do domínio, usando a **linguagem ubíqua** do contexto delimitado (*bounded context*). Se um stakeholder não entender o cenário, ele está técnico demais.
-
-### 4. Cenários Focados e Independentes
-
-- Máximo de **5-7 passos** por cenário (se exceder, divida)
-- Cenários **não devem depender uns dos outros**
-- Cada cenário deve ser compreensível **isoladamente**
-- Máximo de **20 cenários** por feature file (divida se maior)
-
-### 5. Use Background para Setup Compartilhado
-
-```gherkin
-Feature: Gerenciamento de Pedidos
-
-  Background:
-    Given que existe um cliente cadastrado
-    And que o cliente está logado no sistema
-
-  Scenario: Cliente cria um novo pedido
-    ...
-```
-
-### 6. Use Scenario Outline para Regras Combinatórias
-
-```gherkin
-Scenario Outline: Frete calculado por faixa de CEP
-  Given um pedido com destino no CEP <cep>
-  When o frete é calculado
-  Then o valor do frete deve ser <valor>
-
-  Examples:
-    | cep    | valor  |
-    | 01000  | R$ 15  |
-    | 20000  | R$ 25  |
-    | 30000  | R$ 35  |
-```
-
----
 base_confidence: 0.5
 
 ## Estruturação de Acceptance Criteria
@@ -237,39 +132,6 @@ Feature: Transferência Bancária
 
 > **Regra de ouro:** Se você só tem cenários de caminho feliz, você não terminou. Cada `When` deve ter pelo menos um cenário onde ele **falha**.
 
----
-base_confidence: 0.5
-
-## Domain Modeling Através de Cenários
-
-Cenários BDD revelam conceitos do domínio. Cada palavra-chave mapeia para um elemento do modelo:
-
-| Elemento Gherkin | Artefato de Domínio     | Pergunta Guia                      |
-| ---------------- | ----------------------- | ---------------------------------- |
-| **Given**        | **Papéis e Estados**    | Quem são os atores? Em que estado? |
-| **When**         | **Comandos e Ações**    | Que ações são tomadas?             |
-| **Then**         | **Eventos e Consultas** | O que muda? O que é observável?    |
-| Vocabulário      | **Linguagem Ubíqua**    | Que termos se repetem?             |
-
-### Exemplo de Modelagem
-
-```gherkin
-Feature: Cancelamento de Assinatura
-
-  # Given → Revela o papel "Assinante" no estado "ativa"
-  Given que sou um assinante com assinatura ativa
-
-  # When → Revela o comando "cancelar assinatura"
-  When cancelo minha assinatura
-
-  # Then → Revela o evento "assinatura cancelada" e a consulta "status"
-  Then minha assinatura deve estar com status "cancelada"
-  And devo receber um e-mail de confirmação de cancelamento
-```
-
-**Benefício:** O vocabulário compartilhado entre cenários revela a linguagem ubíqua do domínio e pode alimentar diretamente o glossário do projeto e os agregados no design do software.
-
----
 base_confidence: 0.5
 
 ## Evidência Empírica
@@ -293,57 +155,6 @@ Experimento controlado (N=3 consenso de agentes, tarefa de executor de passos de
 
 **Fonte:** `experiments/hive_mind/gherkin_v2_recipe_executor/` (Issue #3939 do roadmap de integração de especificações formais)
 
----
-base_confidence: 0.5
-
-## Tabela Comparativa: Gherkin vs. English vs. TLA+
-
-### Para Requisitos Comportamentais
-
-| Critério                | English Only              | Gherkin                              | TLA+                                    |
-| ----------------------- | ------------------------- | ------------------------------------ | --------------------------------------- |
-| **Ganho vs. English**   | —                         | **+26%**                             | +51% (sistemas concorrentes)            |
-| **Melhor para**         | CRUD simples, tarefas óbvias | Requisitos comportamentais complexos | Invariantes de segurança, concorrência |
-| **Pergunta-chave**      | "O que fazer?"            | "Qual é a aparência de 'pronto'?"    | "O que deve sempre/nunca ser verdade?"  |
-| **Público-alvo**        | Desenvolvedores           | Stakeholders + Devs + Testers        | Engenheiros de sistemas                 |
-| **Curva de aprendizado** | Nenhuma                  | Baixa                                | Alta                                    |
-| **Executável como teste** | Não                     | Sim (Cucumber, SpecFlow, etc.)       | Sim (TLC model checker)                 |
-| **Documentação viva**   | Não                       | Sim                                  | Parcial                                 |
-
-### Guia de Decisão (Tri-Path do PromptWriter)
-
-```
-[Requisito Chegou]
-       │
-       ▼
-┌──────────────────────────────────────┐
-│ O problema principal é               │
-│ comportamento ou estado?             │
-└──────────────────────────────────────┘
-       │                    │
-       ▼                    ▼
-  COMPORTAMENTAL        ESTADO/CONCORRÊNCIA
-       │                    │
-       ▼                    ▼
-┌─────────────────┐  ┌─────────────────┐
-│ Complexidade    │  │ Invariantes de  │
-│ comportamental  │  │ segurança?      │
-│ é alta?         │  │ Ordenação?      │
-└─────────────────┘  │ Liveness?       │
-       │       │     └────────┬────────┘
-       ▼       ▼              ▼
-   ENGLISH  GHERKIN        TLA+
-   (default) (+26%)       (+51%)
-```
-
-### Critérios de Julgamento (Indicadores, Não Regras)
-
-- Se a parte difícil é **"qual é a aparência de 'pronto'?"** → considere **Gherkin**
-- Se a parte difícil é **"o que deve sempre/nunca ser verdade?"** → considere **TLA+**
-- Se a parte difícil **não é nenhuma das duas** → **English** é suficiente
-- Quando em dúvida, comece com **English**. Atualize se provar insuficiente.
-
----
 base_confidence: 0.5
 
 ## Anti-Padrões Comuns
@@ -389,44 +200,6 @@ Scenario: Login após cadastro
   Given que sou um usuário registrado
 ```
 
----
-base_confidence: 0.5
-
-## Template de Feature File
-
-```gherkin
-@tag
-Feature: [Descrição curta da funcionalidade]
-  Como um [papel]
-  Eu quero [capacidade]
-  Para que [benefício]
-
-  Background:
-    Given [pré-condição compartilhada entre todos os cenários]
-
-  Scenario: Happy path — [descrição clara do comportamento]
-    Given [pré-condição específica]
-    When [ação do ator]
-    Then [resultado observável]
-
-  Scenario: Caso de erro — [o que acontece quando X falha]
-    Given [pré-condição]
-    When [ação que dispara o erro]
-    Then [comportamento de tratamento de erro]
-    And [feedback visível ao usuário]
-
-  Scenario Outline: [Regra de negócio com múltiplas condições]
-    Given [pré-condição com <parâmetro>]
-    When [ação com <entrada>]
-    Then [resultado com <esperado>]
-
-    Examples:
-      | parâmetro | entrada | esperado |
-      | valor1    | in1     | out1     |
-      | valor2    | in2     | out2     |
-```
-
----
 base_confidence: 0.5
 
 ## Tri-Path Judgment System (PromptWriter)

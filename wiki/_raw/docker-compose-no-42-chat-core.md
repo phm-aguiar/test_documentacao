@@ -1,74 +1,11 @@
 ---
-resumo: "Este documento descreve a estrutura Docker do projeto 42 Chat Core, incluindo o uso de multistage build, docker-compose, health checks, variáveis de ambiente e padrões dev vs prod."
+resumo: "O texto descreve a configuração de infraestrutura utilizando Docker e Docker Compose para o projeto 42 Chat Core, incluindo um serviço PostgreSQL e um volume persistente. O docker-compose.yml define dois serviços (postgres e server), uma rede isolada e um volume para armazenamento do banco de dados."
 ---
 
 # Docker & Compose no 42 Chat Core
 
 Referência da infraestrutura Docker do projeto — do `Dockerfile` multistage ao `docker-compose.yml` com PostgreSQL integrado.
 
----
-base_confidence: 0.5
-lifecycle: draft
-
-## Multistage Build
-
-O `Dockerfile` usa **dois estágios** para produzir uma imagem final mínima.
-
-### Estágio 1 — Builder
-
-```dockerfile
-FROM golang:1.25-alpine AS builder
-
-RUN apk add --no-cache git ca-certificates
-
-WORKDIR /app
-
-COPY go.mod go.sum ./
-RUN go mod download
-
-COPY . .
-
-RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /server ./cmd/server/
-```
-
-**Decisões chave:**
-
-| Decisão                  | Justificativa                                         |
-|--------------------------|-------------------------------------------------------|
-| `golang:1.25-alpine`     | Imagem Alpine é ~5x menor que Debian; Go 1.25 bate `go.mod` |
-| `go mod download` antes  | Otimiza cache de layer — só re-download quando `go.mod`/`go.sum` mudam |
-| `CGO_ENABLED=0`          | Gera binário estático, sem dependência de libc        |
-| `-ldflags="-s -w"`       | Strip symbols (`-s`) e DWARF debug info (`-w`) — binário ~30% menor |
-| `-o /server`             | Output explícito na raiz do container, fácil de copiar |
-
-### Estágio 2 — Runtime
-
-```dockerfile
-FROM alpine:3.21
-
-RUN apk add --no-cache ca-certificates tzdata
-
-COPY --from=builder /server /server
-
-EXPOSE 8080
-
-ENTRYPOINT ["/server"]
-```
-
-| Decisão                  | Justificativa                                         |
-|--------------------------|-------------------------------------------------------|
-| `alpine:3.21`            | Imagem base de ~7 MB — sem Go toolchain               |
-| `ca-certificates`        | Necessário para TLS (OAuth2 ↔ api.intra.42.fr)        |
-| `tzdata`                 | Timezone data para `TIMESTAMPTZ` funcionar corretamente |
-| `EXPOSE 8080`            | Documenta a porta (não publica — isso é feito no compose) |
-| `ENTRYPOINT ["/server"]` | Forma exec — recebe sinais UNIX corretamente          |
-
-### Tamanho estimado da imagem
-
-- Builder: ~350 MB (Go toolchain + source)
-- Final: **~15 MB** (Alpine + binário estático de ~8 MB + certs + tzdata)
-
----
 base_confidence: 0.5
 lifecycle: draft
 
@@ -157,42 +94,6 @@ server:
 | `sslmode=disable`                 | Conexão interna na bridge network — sem TLS       |
 | `${VAR:-default}`                 | Todas as env vars têm fallback seguro             |
 
----
-base_confidence: 0.5
-lifecycle: draft
-
-## Dev vs Prod
-
-### Modo desenvolvimento
-
-```bash
-# .env
-DEV_MODE=true
-DEV_USER=seu_login_42
-POSTGRES_PASSWORD=banana42
-JWT_SECRET=dev-secret
-```
-
-- `DEV_MODE=true` ativa endpoints de debug e bypass de OAuth2.
-- `DEV_USER` define qual login da 42 é usado no modo dev.
-- PostgreSQL com senha fraca (`banana42`) — aceitável só localmente.
-
-### Modo produção
-
-```bash
-# .env
-DEV_MODE=false
-JWT_SECRET=<random-64-chars>
-POSTGRES_PASSWORD=<strong-password>
-FORTYTWO_CLIENT_ID=<real-client-id>
-FORTYTWO_CLIENT_SECRET=<real-client-secret>
-```
-
-- `DEV_MODE=false` desabilita endpoints de dev.
-- Senhas e secrets devem ser gerados aleatoriamente.
-- OAuth2 configurado com credenciais reais da API 42.
-
----
 base_confidence: 0.5
 lifecycle: draft
 
@@ -216,56 +117,6 @@ healthcheck:
 
 O server **não tem healthcheck explícito no compose**, mas o `NewPostgres()` faz `db.Ping()` no startup — se o banco não responder, o container crasha e o `restart: unless-stopped` tenta de novo.
 
----
-base_confidence: 0.5
-lifecycle: draft
-
-## env -u KEY Pattern
-
-O projeto usa **fallback com valor padrão** em todas as variáveis de ambiente no `docker-compose.yml`:
-
-```yaml
-environment:
-  PORT: ${PORT:-8080}
-  DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
-```
-
-**Sintaxe**: `${VAR:-default}`
-
-- Se `VAR` está definida no `.env` ou no ambiente do shell → usa o valor.
-- Se `VAR` **não** está definida → usa `default`.
-
-### Exemplos
-
-| Variável                      | Fallback                     |
-|-------------------------------|------------------------------|
-| `${PORT:-8080}`               | 8080                         |
-| `${POSTGRES_USER:-chat}`      | chat                         |
-| `${POSTGRES_PASSWORD:-banana42}` | banana42                   |
-| `${DEV_MODE:-false}`          | false                        |
-| `${FORTYTWO_CLIENT_ID:-}`     | string vazia (OAuth2 desabilitado) |
-
-### Como o .env é carregado
-
-O Docker Compose **automaticamente** carrega variáveis de um arquivo `.env` no mesmo diretório do `docker-compose.yml`. Basta criar:
-
-```bash
-cp .env.example .env   # se .env.example existir
-# ou criar .env manualmente
-```
-
-### Variáveis com string vazia
-
-`${FORTYTWO_CLIENT_ID:-}` — o fallback é string vazia. Isso permite que o servidor suba **sem** OAuth2 configurado (útil para dev local). Se não fosse definida, o compose falharia com erro de variável ausente.
-
-### Boas práticas observadas
-
-1. **Nunca hardcode secrets no compose file** — sempre `${VAR}`.
-2. **Fallback seguro para dev** — valores padrão como `banana42` e `change-me` são aceitáveis localmente.
-3. **String vazia como fallback intencional** — para features opcionais (OAuth2).
-4. **Sem `env_file` directive** — usa o `.env` automático do compose, mais simples.
-
----
 base_confidence: 0.5
 lifecycle: draft
 

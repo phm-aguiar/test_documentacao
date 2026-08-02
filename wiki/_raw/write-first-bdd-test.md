@@ -1,5 +1,5 @@
 ---
-resumo: "Guia passo a passo para criar e executar o primeiro teste BDD usando Playwright-BDD."
+resumo: "O texto explica como criar e executar o primeiro teste BDD usando Playwright-BDD, incluindo a configuração do arquivo de configuração, criação do arquivo de recursos (feature), implementação dos passos em JavaScript e TypeScript."
 ---
 
 ## Write your first BDD test

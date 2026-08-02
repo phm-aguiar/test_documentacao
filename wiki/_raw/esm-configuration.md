@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como configurar e executar testes Playwright-BDD usando ECMAScript Modules (ESM)"
+resumo: "O texto explica como configurar e executar projetos em modo ECMAScript Modules (ESM) usando Playwright-BDD e Playwright, destacando a necessidade de configurações específicas em `package.json` e `tsconfig.json`, além de fornecer exemplos práticos."
 ---
 
 ## ESM

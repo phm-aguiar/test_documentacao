@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo destina-se a cobrir as melhores práticas de concorrência em Go, incluindo a criação e gerenciamento de goroutines, práticas de sincronização e regras para evitar vazamentos de recursos."
+resumo: "Goroutines em Go devem ter um mecanismo de parada claro e a capacidade de sincronização deve estar limitada ao escopo da função. Evite goroutines no bloco init() e use métodos de ciclo de vida para gerenciar suas vidas."
 ---
 
 # Go Concurrency
@@ -47,23 +47,6 @@ go func() { for { flush(); time.Sleep(delay) } }()
 > implementing stop/done channel patterns, goroutine waiting strategies, or
 > lifecycle-managed workers.
 
----
-
-## Share by Communicating
-
-> "Do not communicate by sharing memory; instead, share memory by communicating."
-
-This is Go's foundational concurrency design principle. Use **channels** for
-ownership transfer and orchestration — when one goroutine produces a value and
-another consumes it. Use **mutexes** when multiple goroutines access shared
-state and channels would add unnecessary complexity.
-
-**Default to channels.** Fall back to `sync.Mutex` / `sync.RWMutex` when the
-problem is naturally about protecting a shared data structure (e.g., a cache or
-counter) rather than passing data between goroutines.
-
----
-
 ## Synchronous Functions
 
 > **Normative**: Prefer synchronous functions over asynchronous ones.
@@ -81,26 +64,6 @@ counter) rather than passing data between goroutines.
 
 > *Consulte GOROUTINE-PATTERNS para detalhes.*
 > writing synchronous-first APIs that callers may wrap in goroutines.
-
----
-
-## Zero-value Mutexes
-
-The zero-value of `sync.Mutex` and `sync.RWMutex` is valid — almost never need
-a pointer to a mutex.
-
-```go
-// Good: Zero-value is valid    // Bad: Unnecessary pointer
-var mu sync.Mutex                mu := new(sync.Mutex)
-```
-
-**Don't embed mutexes** — use a named `mu` field to keep `Lock`/`Unlock` as
-implementation details, not exported API.
-
-> *Consulte SYNC-PRIMITIVES para detalhes.*
-> implementing mutex-protected structs or deciding how to structure mutex fields.
-
----
 
 ## Channel Direction
 
@@ -133,28 +96,6 @@ c := make(chan int, 64) // arbitrary — needs justification
 > *Consulte SYNC-PRIMITIVES para detalhes.*
 > reviewing detailed channel direction examples with error-prone patterns.
 
----
-
-## Atomic Operations
-
-Use `atomic.Bool`, `atomic.Int64`, etc. (stdlib `sync/atomic` since Go 1.19, or
-[go.uber.org/atomic](https://pkg.go.dev/go.uber.org/atomic)) for type-safe
-atomic operations. Raw `int32`/`int64` fields make it easy to forget atomic
-access on some code paths.
-
-```go
-// Good: Type-safe              // Bad: Easy to forget
-var running atomic.Bool          var running int32 // atomic
-running.Store(true)              atomic.StoreInt32(&running, 1)
-running.Load()                   running == 1 // race!
-```
-
-> *Consulte SYNC-PRIMITIVES para detalhes.*
-> choosing between sync/atomic and go.uber.org/atomic, or implementing atomic
-> state flags in structs.
-
----
-
 ## Documenting Concurrency
 
 > **Advisory**: Document thread-safety when it's not obvious from the operation
@@ -167,16 +108,6 @@ operations are not. Document concurrency when:
 2. **API provides synchronization** — e.g., thread-safe clients
 3. **Interface has concurrency requirements** — document in type definition
 
----
-
-## Context Usage
-
-> For context.Context guidance (parameter placement, struct storage, custom
-> types, derivation patterns), see the dedicated
-> [[go-context]] skill.
-
----
-
 ## Buffer Pooling with Channels
 
 Use a buffered channel as a free list to reuse allocated buffers. This "leaky
@@ -185,16 +116,6 @@ buffer" pattern uses `select` with `default` for non-blocking operations.
 > *Consulte BUFFER-POOLING para detalhes.*
 > implementing a worker pool with reusable buffers or choosing between
 > channel-based pools and `sync.Pool`.
-
----
-
-## Advanced Patterns
-
-> *Consulte ADVANCED-PATTERNS para detalhes.*
-> implementing request-response multiplexing with channels of channels, or
-> CPU-bound parallel computation across cores.
-
----
 
 ## Related Skills
 

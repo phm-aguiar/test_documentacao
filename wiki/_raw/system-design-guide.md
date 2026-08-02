@@ -1,5 +1,5 @@
 ---
-resumo: "Este guia aborda uma abordagem estruturada para projetar sistemas distribuídos, incluindo requisitos funcionais e não funcionais, arquitetura de alto nível e considerações práticas."
+resumo: "O texto descreve um design de template para um sistema incluindo requisitos funcionais e não funcionais, uma arquitetura elevada e detalhes dos componentes. O sistema deve ser altamente escalável, seguro e ter alta disponibilidade. A arquitetura usa Node.js como API Gateway, PostgreSQL como banco de dados principal, Redis para cache e S3 para armazenamento de dados."
 ---
 
 ## Design Template

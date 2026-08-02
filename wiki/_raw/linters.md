@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre linters do golangci-lint, incluindo a lista de ferramentas suportadas e suas configurações."
+resumo: "O texto descreve a ferramenta golangci-lint, listando linters suportados e seus estados (habilitados ou desabilitados). Oferece detalhes sobre linters como errcheck, gosimple, govet, ineffassign, staticcheck e unused."
 ---
 
 # _intro

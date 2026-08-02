@@ -1,5 +1,5 @@
 ---
-resumo: "Este guia explica como construir sistemas que exigem uma saída estruturada dos modelos linguísticos (LLMs) e como isso elimina a necessidade de validação e retenção, resultando em uma saída sempre conforme o especificado."
+resumo: "Outlines é uma técnica que elimina a incerteza na geração de dados estruturados por limitar a produção em si, garantindo uma saída sempre conforme o esquema especificado e sem a necessidade de validação ou retries. Ele usa processos como Máquina de Estado Finita (FSM) e Máscara de Logits para controlar a geração em nível de token."
 ---
 
 ## Why Outlines

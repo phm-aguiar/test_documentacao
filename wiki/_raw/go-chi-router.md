@@ -1,5 +1,5 @@
 ---
-resumo: "Arquivo de referência para a implementação do Go Chi Router, incluindo padrões de roteamento HTTP e gerenciamento de middlewares."
+resumo: "O Go Chi Router é uma biblioteca para gerar implementações de rotas HTTP usando o framework Chi em Go, destinada a ser usada em camadas de transporte backend HTTP. Ele suporta CRUD routes, endpoints personalizados e grupos de rotas com middleware."
 ---
 
 # Go Chi Router

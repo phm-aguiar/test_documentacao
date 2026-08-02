@@ -1,5 +1,5 @@
 ---
-resumo: "Explica como usar doc strings no Playwright-BDD para adicionar conteúdo multi-linha a definições de etapas."
+resumo: "O Playwright-BDD suporta 'doc strings', blocos de texto multi-linha após passos que podem conter conteúdo longo e anotar com um tipo de mídia. O conteúdo da doc string é adicionado como uma string simples aos argumentos de definição do passo."
 ---
 
 ## Using Doc Strings

@@ -1,5 +1,5 @@
 ---
-resumo: "Síntese dialética hegeliana usando steel manning para criar contra-argumentos robustos."
+resumo: "O conceito principal é o uso da técnica de 'steel manning' para fortalecer uma posição argumentando contra ela de forma convincente, seguido pela construção de um 'antítesis forte'. Este processo visa clarear conflitos entre a tese e o antítesis, promover sinergia entre ambos e avaliar a confiabilidade da síntese."
 ---
 
 ## Core Principle

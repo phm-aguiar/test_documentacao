@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento explica o conceito de table-driven tests em Go, mostrando como estruturar e executar esses tipos de testes de forma eficaz."
+resumo: "Table-driven tests em Go são um método de teste onde múltiplos cenários são executados dentro de um único loop, facilitando a adição de novos casos e melhorando a legibilidade do código. Essa abordagem usa a função `t.Run()` para isolar cada subteste."
 ---
 
 # Table-Driven Tests em Go

@@ -1,5 +1,5 @@
 ---
-resumo: "Este guia explica como estruturar e escrever boas histórias de usuário para equipes ágeis, usando a linguagem do Cucumber."
+resumo: "As User Stories e os critérios de aceitação são usados para descrever funcionalidades de software e as condições que eles devem atender, respectivamente. Eles ajudam a garantir que o produto seja desenvolvido conforme o esperado pelos usuários."
 ---
 
 ## Story format

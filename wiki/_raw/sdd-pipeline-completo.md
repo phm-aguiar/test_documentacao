@@ -1,5 +1,5 @@
 ---
-resumo: "Pipeline completo do processo de desenvolvimento orientado por especificações, incluindo etapas de brainstorming, planejamento e coordenação direta de agentes Dev/QA."
+resumo: "O SDD Workflow é um pipeline de 5 etapas que transforma ideias em código funcional, envolvendo brainstorming, geração de planos e tarefas, aprovação humana e coordenação por agentes. O modo LATTE adiciona uma coordenação dinâmica para resiliência e descentralização."
 ---
 
 # SDD Workflow — Pipeline Completo

@@ -1,5 +1,5 @@
 ---
-resumo: "Compara LangGraph e LangChain em termos de desempenho, uso recomendado e casos de aplicação. Sugere a utilização do custom loop para situações específicas."
+resumo: "O texto compara LangChain (LCEL) e LangGraph em termos de suas vantagens e desvantagens para diferentes cenários de produção. Ele apresenta uma matriz de decisão que ajuda a determinar qual framework é mais adequado com base na situação específica. O LATTE, um exemplo de um loop personalizado, é destacado como o melhor choice para situações que exigem fine-grained observabilidade e tratamento explícito de erros."
 ---
 
 # LangGraph vs LangChain in Production

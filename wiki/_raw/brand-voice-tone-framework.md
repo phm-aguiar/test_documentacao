@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo contém informações sobre o framework de voz e tom da marca, incluindo métodos para codificar a identidade verbal da marca, garantir consistência na comunicação e definir como a marca deve soar em diferentes tipos de conteúdo."
+resumo: "O texto descreve uma estrutura para analisar e sintetizar a voz e o tom de um brand, incluindo exemplos de copy que os fundadores admiram ou desadmiram, termos a serem usados e evitados pelo brand, como ele deve se expressar em diferentes tipos de conteúdo e quais são declarações frequentes do brand."
 ---
 
 ## Raw

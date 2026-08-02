@@ -1,5 +1,5 @@
 ---
-resumo: "Descreve um pacote Go para detecção de vazamento de Goroutines, explicando como instalá-lo e usar em testes."
+resumo: "O 'goleak' é um detector de vazamento de goroutine para ajudar a evitar vazamentos de goroutine em Go. Ele pode ser instalado usando go get e pode ser usado para verificar leaks em testes individuais ou em pacotes de teste."
 ---
 
 ## README

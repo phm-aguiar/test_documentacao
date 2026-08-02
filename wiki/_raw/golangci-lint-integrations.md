@@ -1,5 +1,5 @@
 ---
-resumo: "Guia de integração do golangci-lint em diferentes editores de código, incluindo VS Code, Sublime Text, GoLand e GNU Emacs."
+resumo: "O texto aborda a integração de golangci-lint em diferentes editores de código e ambientes, como Visual Studio Code, Sublime Text, GoLand, GNU Emacs, Vim, LSP Server, entre outros. Ele fornece instruções específicas para configurar o linting no contexto de cada editor."
 ---
 
 ## Table of Contents

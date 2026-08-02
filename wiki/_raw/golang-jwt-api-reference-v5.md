@@ -1,5 +1,5 @@
 ---
-resumo: "Referência completa da API golang-jwt v5, incluindo detalhes sobre o Token e a Claims."
+resumo: "Este documento descreve a biblioteca Go JWT v5.3.1, que fornece estruturas e métodos para criar, manipular e validar tokens JSON Web Token (JWT). A principal estrutura é `Token`, que contém as partes de um token JWT (cabeçalho, payload, assinatura) e métodos para assinar e codificar o token. A interface `Claims` define getters para os claims padrão do JWT, como issuer, subject e expiração."
 ---
 
 # Go JWT API Reference (v5.3.1)

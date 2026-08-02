@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo documenta o conceito de MDX, um formato que combina Markdown com JSX, permitindo a integração de componentes React e expressões JavaScript em conteúdos markdown."
+resumo: "MDX é uma linguagem que combina markdown com JSX, permitindo a criação de conteúdo dinâmico e interativo em formatos de texto simples."
 ---
 
 # What is MDX?

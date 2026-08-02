@@ -1,5 +1,5 @@
 ---
-resumo: "Primeira parte de uma série de 5 artigos sobre Spec-Driven Development como nova arquitetura de engenharia de software na era dos Agentes de IA, explorando a transição do Vibe Coding para engenharia guiada por intenção."
+resumo: "O Spec-Driven Development é uma abordagem de engenharia de software focada em especificações executáveis que permitem orquestrar LLMs com contexto rígido e validação, promovendo um desenvolvimento mais eficiente e seguro."
 ---
 
 # Spec-Driven Development — Série DSA Academy
@@ -16,76 +16,6 @@ resumo: "Primeira parte de uma série de 5 artigos sobre Spec-Driven Development
 - **Parte 4** — A Arquitetura Agêntica: Orquestrando LLMs com Contexto Rígido e Validação
 - **Parte 5** — O Futuro do Desenvolvimento: A Redefinição do Papel do Engenheiro de Software
 
----
-base_confidence: 0.5
-
-## Parte 1 — Sai o "Vibe Coding" Entra a Engenharia Guiada Por Intenção
-
-O argumento central da série é que estamos migrando de um modelo centrado em
-código como artefato principal para um modelo centrado em especificação como
-fonte primária de verdade.
-
-Em vez de tratar LLMs como assistentes improvisando soluções a partir de
-prompts vagos, passamos a utilizá-los como executores de intenções formalizadas,
-operando dentro de contratos explícitos, restrições verificáveis e estruturas
-semânticas bem definidas.
-
-### O Fenômeno do "Vibe Coding"
-
-Com a evolução da IA Generativa, surgiu a prática do "Vibe Coding": você envia
-um prompt para a IA, vê se o resultado "parece" funcionar, ajusta e segue.
-É programação por tentativa e erro, guiada mais por intuição do que por
-compreensão real do que está acontecendo.
-
-> Para um script rápido ou um protótipo? Funciona. Para um sistema empresarial
-> que vai rodar por anos? É uma receita para o desastre.
-
-O problema não é a IA escrever código ruim — é que não estamos sabendo dizer
-para ela o que queremos com clareza suficiente.
-
-### Código Gerado por IA Dura Mais
-
-Pesquisas mostram que código gerado por IA tende a sobreviver mais tempo nos
-repositórios (taxa de modificação ~16 pontos percentuais menor por linha), mas
-precisa de mais correções de bugs ao longo do tempo. O código fica parado,
-carregando problemas sutis — não é um problema de execução, é de especificação.
-
-### SDD — Spec-Driven Development
-
-O SDD coloca a especificação no centro de tudo. Ela vira a fonte da verdade.
-O código passa a ser um produto derivado dela, algo que pode ser regenerado
-sempre que a especificação mudar.
-
-> Na construção civil, a planta do engenheiro tem mais autoridade do que a
-> parede que o pedreiro levantou. Se a parede não está de acordo com a planta,
-> a parede é refeita. No SDD, a lógica é a mesma.
-
-### SDD vs TDD vs BDD
-
-O SDD não substitui TDD ou BDD — ele opera em um nível acima, orquestrando
-o processo:
-
-| Prática | Foco |
-|---------|------|
-| **TDD** | Validar a implementação |
-| **BDD** | Descrever comportamentos esperados |
-| **SDD** | Definir a intenção e planejar a construção |
-
-Uma boa especificação SDD pode incluir instruções para gerar testes TDD ou
-cenários BDD como parte do plano.
-
-### Da Ambiguidade à Precisão
-
-Requisitos vagos sempre foram um problema. Mas quando um desenvolvedor humano
-encontra algo ambíguo, ele pergunta. A IA não faz isso — ela tenta adivinhar
-em silêncio. Essas suposições silenciosas se acumulam como dívida técnica
-invisível.
-
-O SDD exige "desacelerar para acelerar": escrever uma boa especificação dá
-trabalho, mas esse investimento se paga em menos idas e vindas, menos bugs,
-menos retrabalho — o conceito de **correção por construção**.
-
----
 base_confidence: 0.5
 
 ## Parte 2 — Anatomia de Uma Especificação Executável

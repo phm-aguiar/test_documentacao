@@ -1,5 +1,5 @@
 ---
-resumo: "Descreve o modelo de dados Message, que representa uma mensagem no chat do sistema 42 Chat, incluindo a estrutura da entidade e seu uso em comunicação WebSocket."
+resumo: "O 'Message' é um modelo de dados para representar mensagens em um chat, incluindo uma struct 'Message' persistente e uma struct 'WSMessage' para comunicação via WebSocket. O fluxo de mensagem envolve a ingestão, validação, armazenamento e broadcast das mensagens."
 ---
 
 # Message (Modelo de Mensagem)

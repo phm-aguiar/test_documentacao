@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo destina-se a explicar as melhores práticas e regras de estilo relacionadas a pacotes Go, baseadas em guias como o Google Style Guide e o Uber Style Guide."
+resumo: "O texto aborda a organização e best practices de pacotes em Go, destacando a importância de nomes específicos para os pacotes, evitar o uso de nomes genéricos como 'util' ou 'helper', e a necessidade de manter pacotes organizados em torno de responsabilidades específicas. Também aborda a evitação do uso de funções init() e as regras associadas."
 ---
 
 # Go Packages and Imports
@@ -41,38 +41,6 @@ if it would create circular dependencies.
 
 > *Consulte PACKAGE-SIZE para detalhes.*
 
----
-
-## Imports
-
-Imports are organized in groups separated by blank lines. Standard library
-packages always come first. Use
-[goimports](https://pkg.go.dev/golang.org/x/tools/cmd/goimports) to manage this
-automatically.
-
-```go
-import (
-    "fmt"
-    "os"
-
-    "github.com/foo/bar"
-    "rsc.io/goversion/version"
-)
-```
-
-**Quick rules:**
-
-| Rule | Guidance |
-|------|----------|
-| Grouping | stdlib first, then external. Extended: stdlib → other → protos → side-effects |
-| Renaming | Avoid unless collision. Rename the most local import. Proto packages get `pb` suffix |
-| Blank imports (`import _`) | Only in `main` packages or tests |
-| Dot imports (`import .`) | Never use, except for circular-dependency test files |
-
-> *Consulte IMPORTS para detalhes.*
-
----
-
 ## Avoid init()
 
 Avoid `init()` where possible. When unavoidable, it must be:
@@ -86,30 +54,6 @@ Avoid `init()` where possible. When unavoidable, it must be:
 pluggable hooks (e.g., `database/sql` dialects), deterministic precomputation.
 
 > *Consulte PACKAGE-SIZE para detalhes.*
-
----
-
-## Exit in Main
-
-Call `os.Exit` or `log.Fatal*` **only in `main()`**. All other functions should
-return errors.
-
-**Why**: Non-obvious control flow, untestable, `defer` statements skipped.
-
-**Best practice**: Use the `run()` pattern — extract logic into
-`func run() error`, call from `main()` with a single exit point:
-
-```go
-func main() {
-    if err := run(); err != nil {
-        log.Fatal(err)
-    }
-}
-```
-
-> *Consulte PACKAGE-SIZE para detalhes.*
-
----
 
 ## Command-Line Flags
 

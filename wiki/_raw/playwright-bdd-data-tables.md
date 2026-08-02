@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre como usar Data Tables no Playwright-BDD, incluindo exemplos e explicações."
+resumo: "O texto explica como usar `DataTables` no Playwright-BDD para preencher formulários com múltiplos conjuntos de dados em formatos tabulares."
 ---
 
 ## Using DataTables

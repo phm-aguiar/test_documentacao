@@ -1,5 +1,5 @@
 ---
-resumo: "Documentação dos linters whitespace e wrapcheck do wsl."
+resumo: "O texto descreve dois linters, 'whitespace' e 'wrapcheck', que são ferramentas para analisar e corrigir problemas de formatação e manipulação de erros em código Go. O linter 'whitespace' verifica a presença de linhas em branco desnecessárias em funções e estruturas de controle, enquanto o 'wrapcheck' garante que erros retornados por pacotes externos sejam adequadamente embrulhados."
 ---
 
 # wsl

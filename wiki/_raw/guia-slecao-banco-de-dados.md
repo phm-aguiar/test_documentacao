@@ -1,5 +1,5 @@
 ---
-resumo: "Este guia aborda as principais considerações na seleção de bancos de dados, incluindo tipos diferentes e critérios de decisão."
+resumo: "Este texto apresenta diferentes tipos de bancos de dados, incluindo relacionais, documentos, chave-valor, timeseries, gráficos e de busca. Cada tipo tem suas características e adequações específicas para determinados usos."
 ---
 
 ## Database Types

@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo descreve o modelo de dados 'User' para representar alunos da 42 autenticados no chat, incluindo sincronização de dados via OAuth2 e operações de Upsert no PostgreSQL."
+resumo: "O User é um modelo de dados representando um aluno da 42 autenticado no 42 Chat, com campos como ID, login, imagem URL, localização e nível. O modelo é atualizado durante o fluxo OAuth2 viaUpsertUser, que insere ou atualiza o usuário conforme necessário."
 ---
 
 # User (Modelo de Usuário)

@@ -1,5 +1,5 @@
 ---
-resumo: "Descreve a entidade Client, uma conexão WebSocket ativa que representa um usuário autenticado no 42 Chat, com goroutines para leitura e escrita."
+resumo: "O Client é uma struct em Go que representa uma conexão WebSocket ativa no 42 Chat, gerenciada por duas goroutines: readPump para leitura e processamento de mensagens recebidas, e writePump para envio de mensagens e manutenção da conexão. Cada client carrega o UserID, Login do usuário autenticado, um canal Send para comunicação outbound e uma referência ao Hub."
 ---
 
 # Client (WebSocket Client)

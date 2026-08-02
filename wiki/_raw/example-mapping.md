@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre o método Example Mapping, uma técnica para melhorar as conversas de requisitos e definir criteiros de aceitação de forma mais eficaz."
+resumo: "O resumo principal do texto é que os exemplos concretos são uma ferramenta útil para explorar e entender o domínio de problema, servindo como base para nossas testes de aceitação. O texto descreve como organizar essas informações em cartões coloridos (amarelo, azul, verde e vermelho) para criar um mapa que ajude a definir claramente o escopo da história do usuário."
 ---
 
 ## How it works

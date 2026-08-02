@@ -1,5 +1,5 @@
 ---
-resumo: "Este documento destina-se a fornecer boas práticas e regras de estilo Go, destacando a importância da clareza, simplicidade, concisão e manutenibilidade em código Go."
+resumo: "O Go Style Core Principles enfatiza princípios como clareza, simplicidade, concisão e manutenibilidade ao escrever código legível. Sugere evitar aninhamento profundo e usar padrões de codificação consistentes."
 ---
 
 # Go Style Core Principles
@@ -17,16 +17,6 @@ When writing readable Go code, apply these principles in order of importance:
 5. **Consistency** — Does it match surrounding code and project conventions?
 
 > *Consulte PRINCIPLES para detalhes.*
-
----
-
-## Formatting
-
-Run `gofmt` — no exceptions. There is **no rigid line length limit**, but Uber suggests a soft limit of 99 characters. Break by semantics, not length — refactor rather than just wrap.
-
-> *Consulte FORMATTING para detalhes.*
-
----
 
 ## Reduce Nesting
 
@@ -81,60 +71,6 @@ if b {
     a = 100
 }
 ```
-
----
-
-## Naked Returns
-
-A `return` statement without arguments returns the named return values. This is
-known as a "naked" return.
-
-```go
-func split(sum int) (x, y int) {
-    x = sum * 4 / 9
-    y = sum - x
-    return // returns x, y
-}
-```
-
-### Guidelines for Naked Returns
-
-- **OK in small functions**: Naked returns are fine in functions that are just a
-  handful of lines
-- **Be explicit in medium+ functions**: Once a function grows to medium size, be
-  explicit with return values for clarity
-- **Don't name results just for naked returns**: Clarity of documentation is
-  always more important than saving a line or two
-
-```go
-// Good: Small function, naked return is clear
-func minMax(a, b int) (min, max int) {
-    if a < b {
-        min, max = a, b
-    } else {
-        min, max = b, a
-    }
-    return
-}
-
-// Good: Larger function, explicit return
-func processData(data []byte) (result []byte, err error) {
-    result = make([]byte, 0, len(data))
-
-    for _, b := range data {
-        if b == 0 {
-            return nil, errors.New("null byte in data")
-        }
-        result = append(result, transform(b))
-    }
-
-    return result, nil // explicit: clearer in longer functions
-}
-```
-
-See **go-documentation** for guidance on Named Result Parameters.
-
----
 
 ## Semicolons
 

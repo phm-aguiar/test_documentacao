@@ -1,5 +1,5 @@
 ---
-resumo: "Guia sobre hooks de cenário no Playwright-BDD, incluindo como usar `BeforeScenario` e `AfterScenario` para executar código antes e depois de cada cenário."
+resumo: "O Playwright-BDD suporta a hook scenario-level `BeforeScenario`, que é executada antes de cada cenário. A partir da versão 8, você pode alinhar essa hook com particularidades de funcionalidade/cenário usando tags."
 ---
 
 ## Scenario Hooks

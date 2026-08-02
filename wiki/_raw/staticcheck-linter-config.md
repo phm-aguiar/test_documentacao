@@ -1,5 +1,5 @@
 ---
-resumo: "Guia de configuração para o linter staticcheck, focado em verificação de erros e status em spans OpenTelemetry/Census."
+resumo: "O spancheck é uma ferramenta de linting para OpenTelemetry/Census spans, que verifica erros comuns como o uso incorreto de métodos de finalização, registro de erros e definição de status em spans. Ele pode ser configurado para ignorar certos padrões de função e incluir métodos personalizados para iniciar spans."
 ---
 
 # [[staticcheck]]

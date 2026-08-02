@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo apresenta uma metodologia para definir e comunicar o propósito central de uma marca, utilizando frameworks como Sinek Golden Circle e Lencioni organisational purpose."
+resumo: "O texto descreve estruturas para um projeto de criação de identidade corporativa, incluindo partes como crenças centrais, comportamentos específicos e declarações dos fundadores. O objetivo é sintetizar essas informações em formulados claros, questionamentos abertos e considerações sobre possíveis conflitos entre os participantes."
 ---
 
 ## Raw

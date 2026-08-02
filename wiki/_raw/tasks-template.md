@@ -1,5 +1,5 @@
 ---
-resumo: "Este arquivo é um modelo de lista de tarefas com DAG para o pipeline SDD, incluindo uma seção de tarefas em formato de lista não ordenada."
+resumo: "O texto apresenta um resumo de tarefas para implementar uma nova funcionalidade (feature), listando três principais tarefas a serem realizadas."
 ---
 
 # Implementation Task Summary for [Feature]
