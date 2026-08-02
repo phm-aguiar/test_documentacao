@@ -1,21 +1,7 @@
 ---
-title: React + Vite Asset Handling
-category: references
-tags: ["assets", "fonts", "frontend", "images", "svg", "tools"]
-sources: ["_raw/asset-image-optimization.md", "_raw/asset-svg-components.md", "_raw/asset-fonts.md", "_raw/asset-public-dir.md"]
-summary: "4 regras HIGH de asset handling React+Vite: otimização de imagens (WebP/AVIF, lazy loading), SVG como React components com SVGR, fontes self-hosted com font-display: swap, e public/ vs import."
-provenance:
-  extracted: 0.85
-  inferred: 0.10
-  ambiguous: 0.05
-base_confidence: 0.55
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: 2026-06-16
-rag_score: 0.485
-updated: 2026-06-16
+resumo: "Guia com regras de alta importância para o gerenciamento de ativos em projetos React + Vite, incluindo otimização de imagens, uso de SVG como componentes React e tratamento de fontes."
 ---
+
 # React + Vite Asset Handling
 
 4 regras de asset handling para React + Vite. Todas com impacto **HIGH**.

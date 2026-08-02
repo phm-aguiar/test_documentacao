@@ -1,21 +1,5 @@
 ---
-title: "Go Websocket Client"
-category: references
-tags: ["backend", "go", "patterns"]
-sources:
-  - "wiki/_raw/go-websocket-client/SKILL.md"
-summary: "Go Websocket Client: padrões e boas práticas para WebSocket em Go com gorilla/websocket. Fontes: gorilla/websocket docs, gorilla/websocket examples."
-provenance:
-  extracted: 0.40
-  inferred: 0.55
-  ambiguous: 0.05
-base_confidence: 0.62
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.482
-updated: "2026-06-16T00:00:00Z"
+resumo: "Este documento aborda padrões e boas práticas para criar clientes WebSocket em Go usando a biblioteca gorilla/websocket. Inclui exemplos de um cliente básico e um cliente que se reconecta automaticamente."
 ---
 
 # Go WebSocket Client

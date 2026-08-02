@@ -1,33 +1,5 @@
 ---
-base_confidence: 0.5
-title: "BDD Specification Process"
-category: references
-tags:
-  - bdd
-  - gherkin
-  - specification
-  - reference
-  - methodology
-  - agile
-  - testing
-summary: "Processo completo de especificação BDD com Gherkin: fluxo do Gherkin Expert (7 etapas), design de cenários, estruturação de acceptance criteria (happy path → erro → borda), domain modeling, tri-path PromptWriter (English vs Gherkin vs TLA+), evidência empírica (+26% Gherkin sobre English), anti-padrões e templates."
-aliases:
-  - BDD
-  - Gherkin
-  - Processo de Especificação BDD
-created: "2026-06-13"
-rag_score: 0.4811
-updated: "2026-06-15"
-lifecycle: reviewed
-lifecycle_changed: "2026-06-15"
-lifecycle_reason: "auto-promoted by wiki-lint: well-established reference page"
-sources:
-  - "/home/zeenyt__/Projetos/42_chat/qafiles/bdd-spec/"
-  - "wiki/_raw/qa/bdd-spec/bdd-gherkin-specification.md"
-  - "wiki/_raw/qa/bdd-spec/gherkin-expert-steps.md"
-  - "wiki/_raw/qa/bdd-spec/gherkin-expert.md"
-  - "wiki/_raw/qa/bdd-spec/prompt-writer.md"
-  - "wiki/_raw/qa/bdd-spec/use_gherkin_expert.md"
+resumo: "Este arquivo detalha o processo completo de especificação Behavior-Driven Development (BDD) utilizando a linguagem Gherkin, incluindo fluxos, design de cenários e estratégias de tri-path."
 ---
 
 # Processo de Especificação BDD com Gherkin

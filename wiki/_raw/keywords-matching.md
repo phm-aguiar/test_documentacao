@@ -1,19 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Keywords matching"
-tags:
-  - playwright-bdd
-  - writing-steps
-  - configuration
-created: 2026-06-21
-rag_score: 0.5
-source: "https://vitalets.github.io/playwright-bdd/#/writing-steps/keywords-matching"
+resumo: "Explica como, por padrão, os keywords (como 'Given', 'When' e 'Then') não são considerados na correspondência com os passos do cenário. No entanto, desde a versão 8 do Playwright-BDD, é possível restringir esse comportamento e exigir que os keywords sejam correspondidos."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## Keywords matching
 

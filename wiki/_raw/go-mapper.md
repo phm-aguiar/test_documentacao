@@ -1,21 +1,5 @@
 ---
-title: "Go Mapper"
-category: references
-tags: ["go", "implementation", "patterns"]
-sources:
-  - "wiki/_raw/go-mapper/SKILL.md"
-summary: "Go Mapper: padrão de implementação Go para mapper."
-provenance:
-  extracted: 0.30
-  inferred: 0.65
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.482
-updated: "2026-06-16T00:00:00Z"
+resumo: "Guia sobre como implementar mappers em Go, incluindo padrões de design e exemplos práticos."
 ---
 
 # Go Mapper

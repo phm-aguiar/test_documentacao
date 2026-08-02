@@ -1,21 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Worker hooks"
-tags:
-  - playwright-bdd
-  - writing-steps
-  - hooks
-  - beforeall
-  - afterall
-created: 2026-06-21
-rag_score: 0.5
-source: "https://vitalets.github.io/playwright-bdd/#/writing-steps/hooks/worker-hooks"
+resumo: "Guia sobre hooks do Playwright-BDD, incluindo BeforeWorker e BeforeAll."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## Worker Hooks
 

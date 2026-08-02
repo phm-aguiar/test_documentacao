@@ -1,16 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "ADR-003: Failure Propagation"
-tags: ["hardening", "latte", "methodology"]
-status: accepted
-created: "2026-06-20"
-rag_score: 0.5
+resumo: "Este documento descreve a decisão adotada para propagar falhas entre subagentes em um sistema de orquestração, garantindo que os downstream workers estejam cientes da degradação do input e que as falhas sejam registradas no grafo de coordenação."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 # ADR-003: Failure Propagation — Como falhas em subagentes propagam para o orchestrator
 

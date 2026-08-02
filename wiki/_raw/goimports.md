@@ -1,21 +1,5 @@
 ---
-title: "goimports — Go Import Manager"
-category: references
-tags: ["formatter", "go", "imports", "tools"]
-sources:
-  - "wiki/_raw/goimports command - golang.orgxtoolscmdgoimports.md"
-summary: "Command goimports updates your Go import lines, adding missing ones and removing unreferenced ones. Also formats code in the same style as gofmt."
-provenance:
-  extracted: 1.00
-  inferred: 0.00
-  ambiguous: 0.00
-base_confidence: 0.98
-lifecycle: draft
-lifecycle_changed: "2026-06-21"
-tier: supporting
-created: "2026-06-21T00:00:00Z"
-rag_score: 0.5
-updated: "2026-06-21T00:00:00Z"
+resumo: "O 'goimports' é uma ferramenta do Go que corrige e formata automaticamente as linhas de importação, adicionando aquelas faltantes e removendo as não utilizadas."
 ---
 
 # goimports

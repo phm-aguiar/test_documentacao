@@ -1,15 +1,7 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Interview Dimensions"
-tags: ["documentation", "methodology"]
-created: 2026-06-20
-rag_score: 0.4833
+resumo: "Este documento descreve as dimensões que a habilidade `sdd-brainstorm` deve cobrir durante a entrevista com `AskUserQuestion`, incluindo regras gerais, perguntas-base, dicas de follow-up e critérios para considerar uma dimensão concluída."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
+
 # Dimensões da Entrevista Interativa
 
 Este documento define as dimensões que a skill `sdd-brainstorm` deve cobrir durante

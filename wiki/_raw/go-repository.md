@@ -1,21 +1,5 @@
 ---
-title: "Go Repository"
-category: references
-tags: ["go", "implementation", "patterns"]
-sources:
-  - "wiki/_raw/go-repository/SKILL.md"
-summary: "Go Repository: padrão de implementação Go para repository."
-provenance:
-  extracted: 0.30
-  inferred: 0.65
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.4815
-updated: "2026-06-16T00:00:00Z"
+resumo: "Este arquivo descreve o padrão de implementação Go para repository, incluindo sua utilização, estrutura e dois arquivos principais: a interface de porta (port interface) e a implementação do repositório."
 ---
 
 # Go Repository

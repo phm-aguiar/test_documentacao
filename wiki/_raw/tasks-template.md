@@ -1,21 +1,5 @@
 ---
-title: "Tasks Template"
-category: references
-tags: ["methodology", "tasks", "templates"]
-sources:
-  - "wiki/_raw/tasks-template.md"
-summary: "Template de tasks.md: lista de tarefas com DAG para o pipeline SDD."
-provenance:
-  extracted: 0.50
-  inferred: 0.45
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.4867
-updated: "2026-06-16T00:00:00Z"
+resumo: "Este arquivo é um modelo de lista de tarefas com DAG para o pipeline SDD, incluindo uma seção de tarefas em formato de lista não ordenada."
 ---
 
 # Implementation Task Summary for [Feature]

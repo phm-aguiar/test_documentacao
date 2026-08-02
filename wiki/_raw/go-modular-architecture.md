@@ -1,21 +1,5 @@
 ---
-title: "Go Modular Architecture"
-category: references
-tags: ["design", "go", "patterns"]
-sources:
-  - "wiki/_raw/go-modular-architecture.md"
-summary: "Go Modular Architecture: padrão de arquitetura modular para aplicações Go com separação de camadas."
-provenance:
-  extracted: 0.25
-  inferred: 0.70
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.4825
-updated: "2026-06-16T00:00:00Z"
+resumo: "Guia para implementar a arquitetura modular em Go, utilizando princípios de design como separação de camadas e injeção de dependências."
 ---
 
 # Go Modular Architecture

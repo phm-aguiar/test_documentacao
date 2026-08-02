@@ -1,23 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-title: "API Automation"
-category: references
-tags:
-  - cucumber
-  - bdd
-source: "wiki/_raw/API automation.md"
-created: "2026-06-21"
-rag_score: 0.5
-updated: "2026-06-21"
-lifecycle: draft
-lifecycle_reason: "ingested from _raw/ Cucumber/BDD clippings"
+resumo: "Guia sobre como usar APIs para automatização de testes, cobrindo ferramentas populares em diferentes linguagens."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-Cucumber is not an API automation tool, but it works well with other API automation tools.
-
-Using API's for your automation, can make your tests faster and less flaky than going through the UI. In general, API's change less frequently than the UI; keeping your automation up to date for longer.
 
 ## For JVM
 

@@ -1,15 +1,7 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Best Practices"
-tags: ["documentation", "qa"]
-created: 2026-06-20
-rag_score: 0.4844
+resumo: "Guia sobre práticas recomendadas para escrever cenários em Gherkin, focando na clareza e descritividade."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
+
 # Gherkin Best Practices
 
 ## 1. Cenarios focados

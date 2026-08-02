@@ -1,21 +1,7 @@
 ---
-title: React + Vite Code Splitting
-category: references
-tags: ["code-splitting", "frontend", "lazy-loading", "suspense", "tools"]
-sources: ["_raw/split-route-lazy.md", "_raw/split-suspense-boundaries.md", "_raw/split-dynamic-imports.md", "_raw/split-component-lazy.md", "_raw/split-prefetch-hints.md"]
-summary: "5 regras CRITICAL de code splitting React+Vite: route-based lazy loading (50-80% menor), Suspense boundaries estratégicos, dynamic imports para libs pesadas, lazy de componentes não-críticos e prefetch hints."
-provenance:
-  extracted: 0.85
-  inferred: 0.10
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: 2026-06-16
-rag_score: 0.4844
-updated: 2026-06-16
+resumo: "Este documento aborda 5 regras CRÍTICAS de code splitting para React + Vite, incluindo lazy loading baseado em rotas, uso estratégico de Suspense boundaries, imports dinâmicos para bibliotecas pesadas, e otimizações de carregamento de componentes não-crítiocs."
 ---
+
 # React + Vite Code Splitting
 
 5 regras de code splitting para React + Vite. Todas com impacto **CRITICAL**.

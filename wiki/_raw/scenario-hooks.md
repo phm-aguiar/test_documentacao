@@ -1,21 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Scenario hooks"
-tags:
-  - playwright-bdd
-  - [[writing-steps]]
-  - hooks
-  - before
-  - after
-created: 2026-06-21
-rag_score: 0.5
-source: "https://vitalets.github.io/playwright-bdd/#/[[writing-steps]]/hooks/scenario-hooks"
+resumo: "Guia sobre hooks de cenário no Playwright-BDD, incluindo como usar `BeforeScenario` e `AfterScenario` para executar código antes e depois de cada cenário."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## Scenario Hooks
 

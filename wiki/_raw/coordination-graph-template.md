@@ -1,15 +1,7 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Coordination Graph Template"
-tags: ["documentation", "methodology"]
-created: 2026-06-20
-rag_score: 0.4844
+resumo: "O documento descreve um modelo de gráfico de coordenação, apresentando metadados e uma tabela de tarefas relacionadas a um processo específico."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
+
 # Coordination Graph — Feature `{{FEATURE_ID}}`
 
 > **Gerado em:** {{DATE}}

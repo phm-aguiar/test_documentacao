@@ -1,26 +1,5 @@
 ---
-title: "Go Tooling Ecosystem"
-category: synthesis
-tags: ["effective-go", "go", "golangci-lint", code-review, synthesis]
-sources:
-  - "tools/golangci-lint/index.md"
-  - "references/go-style-guide.md"
-  - "references/go/[[effective-go]].md"
-  - "references/go-code-review.md"
-  - "references/go/go-code-review-rules.md"
-  - "synthesis/thinking-go.md"
-created: "2026-06-21T00:00:00Z"
-rag_score: 0.5
-updated: "2026-06-21T00:00:00Z"
-summary: "O ecossistema de tooling Go como um gradiente de disciplinas — do automático (gofmt) ao manual (code review com thinking tools). Como linting, estilo e revisão formam camadas complementares de qualidade."
-provenance:
-  extracted: 0.15
-  inferred: 0.80
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-21"
-tier: supporting
+resumo: "O ecossistema de ferramentas Go como uma gradiente de disciplina, desde formatação automática até revisão deliberada com thinking tools."
 ---
 
 # Go Tooling Ecosystem

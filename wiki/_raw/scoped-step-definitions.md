@@ -1,34 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Scoped step definitions"
-tags:
-  - playwright-bdd
-  - writing-steps
-  - scoping
-  - tags
-created: 2026-06-21
-rag_score: 0.5
-source: "https://vitalets.github.io/playwright-bdd/#/writing-steps/scoped"
+resumo: "Explora como scoper definicoes de passos em projetos large utilizando o Playwright-BDD, permitindo uma maior unidade e organizacao."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-
-By default, step definitions are global and [not bound to a particular feature](https://cucumber.io/docs/guides/anti-patterns/#feature-coupled-step-definitions). Although it follows Cucumber design, in large projects it can be tricky to keep steps unique for all possible domains.
-
-Playwright-BDD provides a way to scope step definitions to a particular feature or scenario. You can pass a `tags` expression, narrowing the scope of the definition:
-
-```js
-Given('a step', { tags: '@foo' }, async () => {
-  // ...
-});
-```
-
-This definition of `a step` will be used only for features/scenarios with the `@foo` tag. It allows having multiple definitions of the same step in a project.
-
-> You can use the [Tags from path](#/writing-features/tags-from-path) approach to automatically bind step definitions to features without adding explicit tags.
 
 #### Example
 

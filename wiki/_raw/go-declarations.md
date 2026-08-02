@@ -1,21 +1,5 @@
 ---
-title: "Go Declarations"
-category: references
-tags: ["go", "standards"]
-sources:
-  - "wiki/_raw/go-declarations/SKILL.md"
-summary: "Go Declarations: boas práticas e regras de estilo Go destiladas de Google Style Guide, Uber Style Guide."
-provenance:
-  extracted: 0.35
-  inferred: 0.60
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.4814
-updated: "2026-06-16T00:00:00Z"
+resumo: "Guia sobre declarações em Go, incluindo boas práticas de estilo e regras para constantes e inicializações."
 ---
 
 # Go Declarations and Initialization

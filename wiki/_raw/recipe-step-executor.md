@@ -1,28 +1,5 @@
 ---
-title: "Recipe Step Executor — Executor de Workflows Multi-Step"
-summary: "Implementação de referência (Python) de um executor de passos de receita com suporte a condições, dependências (DAG), retry com backoff exponencial, timeout, captura de output via templates e delegação de sub-recipes. Cobertura de testes completa com 6 features e interações cross-feature."
-tags:
-  - qa
-  - bdd
-  - testing
-  - python
-  - reference
-category: references
-sources:
-  - "wiki/_raw/qa/code/recipe_step_executor.py"
-  - "wiki/_raw/qa/code/test_recipe_step_executor.py"
-  - "wiki/_raw/qa/code/test_gherkin_expert_deliverables.py"
-base_confidence: 0.75
-lifecycle: draft
-lifecycle_changed: "2026-06-15"
-tier: supporting
-provenance:
-  extracted: 0.15
-  inferred: 0.85
-  ambiguous: 0.0
-created: "2026-06-15"
-rag_score: 0.4822
-updated: "2026-06-15"
+resumo: "Implementação em Python de um executor de workflows multi-passo com suporte a condições, DAGs, retry exponencial, timeout e captura de output via templates."
 ---
 
 # Recipe Step Executor — Executor de Workflows Multi-Step

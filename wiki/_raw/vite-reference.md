@@ -1,22 +1,7 @@
 ---
-title: Vite Reference
-category: references
-tags: ["bundler", "frontend", "oxc", "rolldown", "tools"]
-aliases: [Vite Core Reference]
-sources: ["_raw/vite.md", "_raw/core-config.md", "_raw/core-features.md", "_raw/core-plugin-api.md", "_raw/build-and-ssr.md"]
-summary: "Referência consolidada do Vite: configuração (vite.config.ts), features (glob import, HMR API, asset queries), plugin API (hooks, virtual modules) e build/SSR (library mode, JS API, multi-page)."
-provenance:
-  extracted: 0.90
-  inferred: 0.05
-  ambiguous: 0.05
-base_confidence: 0.75
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: 2026-06-16
-rag_score: 0.4822
-updated: 2026-06-16
+resumo: "Este arquivo fornece uma referência detalhada sobre o Vite, incluindo sua configuração, funcionalidades, API de plugins e processos de build e SSR."
 ---
+
 # Vite Reference
 
 > Vite 8 beta (Rolldown-powered, Oxc transformer). Vite é um build tool frontend com dev server rápido (ESM nativo + HMR) e builds de produção otimizadas.

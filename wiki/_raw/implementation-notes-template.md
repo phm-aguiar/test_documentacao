@@ -1,21 +1,5 @@
 ---
-title: "Implementation Notes Template"
-category: references
-tags: ["implementation", "methodology", "templates"]
-sources:
-  - "wiki/_raw/implementation-notes-template.md"
-summary: "Template para notas de implementação: task, abordagem, decisões, rollback."
-provenance:
-  extracted: 0.30
-  inferred: 0.65
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.4867
-updated: "2026-06-16T00:00:00Z"
+resumo: "Template para criação de notas de implementação, incluindo tarefas, abordagens, decisões e mais."
 ---
 
 ## Task

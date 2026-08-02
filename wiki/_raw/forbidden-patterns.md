@@ -1,15 +1,7 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Forbidden Patterns"
-tags: ["documentation", "github"]
-created: 2026-06-20
-rag_score: 0.484
+resumo: "Guia sobre padrões proibidos em commits Git, incluindo mensagens genéricas, atribuição a ferramentas e regras de formatação."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
+
 # Padrões Proibidos em Commits
 
 Referência para o `git-conventional-commit`. Absorvido de `dev-git-commit-message` (AI-Agents-public).

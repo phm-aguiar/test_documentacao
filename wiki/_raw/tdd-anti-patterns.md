@@ -1,21 +1,5 @@
 ---
-title: "TDD Anti-Patterns — Catálogo de Referência"
-category: references
-tags:
-  - tdd
-  - testing
-  - anti-patterns
-  - reference
-summary: "Catálogo dos 8 anti-patterns mais comuns em TDD com exemplos em Python/pytest: The Liar, Excessive Setup, The Giant, The Mockery, The Inspector, The Slow Poke, The Generous Leftovers, The Free Ride. Cada anti-pattern inclui problema, exemplo ruim, diagnóstico e solução."
-sources:
-  - "references/tdd-methodology.md"
-base_confidence: 0.80
-lifecycle: draft
-lifecycle_changed: "2026-06-15"
-tier: supporting
-created: "2026-06-15"
-rag_score: 0.4833
-updated: "2026-06-15"
+resumo: "Catálogo dos 8 anti-patterns mais comuns em TDD, incluindo The Liar e Excessive Setup."
 ---
 
 # TDD Anti-Patterns — Catálogo de Referência

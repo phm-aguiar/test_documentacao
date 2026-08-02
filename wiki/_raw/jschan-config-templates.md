@@ -1,19 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "jschan Configuration Templates"
-category: references
-tags: ["config", "mongodb", "redis", "secrets", "templates", "tools"]
-created: "2026-06-20"
-rag_score: 0.5
-author: phm-aguiar
-source: "jschan/configs/secrets.js.example + template.js.example"
-aliases: ["jschan config", "jschan template"]
+resumo: "Guia de configuração para instalar e rodar uma instância do jschan, incluindo templates de configuração com credenciais e conexões necessárias."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 # jschan Configuration Templates
 

@@ -1,21 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-title: "Testable Architecture"
-category: references
-tags:
-  - cucumber
-  - bdd
-source: "wiki/_raw/Testable architecture.md"
-created: "2026-06-21"
-rag_score: 0.5
-updated: "2026-06-21"
-lifecycle: draft
-lifecycle_reason: "ingested from _raw/ Cucumber/BDD clippings"
+resumo: "Esta página de conhecimento explica o conceito de arquitetura testável, que permite realizar testes rápidos e confiáveis para software. A arquitetura testável facilita a decuplificação dos componentes do sistema, permitindo testes em diferentes níveis com maior eficiência."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-Automated tests and executable specifications can only work with software that has a testable architecture. A testable architecture enables fast and reliable tests that are easy to write, execute and maintain.
 
 ## Fast feedback
 

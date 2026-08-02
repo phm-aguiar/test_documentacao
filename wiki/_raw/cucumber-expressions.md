@@ -1,20 +1,7 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-title: "Cucumber Expressions"
-category: references
-tags:
-  - cucumber
-  - bdd
-source: "wiki/_raw/cucumbercucumber-expressions Human friendly alternative to Regular Expressions.md"
-created: "2026-06-21"
-rag_score: 0.5
-updated: "2026-06-21"
-lifecycle: draft
-lifecycle_reason: "ingested from _raw/ Cucumber/BDD clippings"
+resumo: "Cucumber Expressions é uma alternativa mais intuitiva ao uso de expressões regulares em cenários de teste BDD."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
+
 ## Cucumber Expressions
 
 Cucumber Expressions is an alternative to [Regular Expressions](https://en.wikipedia.org/wiki/Regular_expression) with a more intuitive syntax.

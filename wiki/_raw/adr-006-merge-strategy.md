@@ -1,16 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "ADR-006: Merge Strategy"
-tags: ["hardening", "latte", "methodology"]
-status: accepted
-created: "2026-06-20"
-rag_score: 0.5
+resumo: "Este documento descreve uma estratégia de mesclagem igualmente ponderada (equal-weight merge) para resultados de agentes paralelos, com foco em garantir equilíbrio na representação dos domínios, ao invés de alterar a lógica de mesclagem."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 # ADR-006: Merge Strategy — Merge de resultados de agentes paralelos
 

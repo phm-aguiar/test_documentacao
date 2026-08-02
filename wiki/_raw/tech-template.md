@@ -1,15 +1,7 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Tech Template"
-tags: ["documentation", "methodology"]
-created: 2026-06-20
-rag_score: 0.4844
+resumo: "Página de conhecimento estruturada para tecnologias, incluindo linguagens, frameworks, ferramentas de build e testes, CI/CD, linting e formatação, e infraestrutura."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
+
 # Stack Tecnológica
 
 > Preenchido automaticamente pela skill `sdd-explore-tech` em {{date}}.

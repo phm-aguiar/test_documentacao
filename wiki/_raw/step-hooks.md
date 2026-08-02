@@ -1,21 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Step hooks"
-tags:
-  - playwright-bdd
-  - writing-steps
-  - hooks
-  - beforestep
-  - afterstep
-created: 2026-06-21
-rag_score: 0.5
-source: "https://vitalets.github.io/playwright-bdd/#/writing-steps/hooks/step-hooks"
+resumo: "Este arquivo aborda como usar hooks no Playwright-BDD para executar código antes de cada etapa em um teste."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## Step Hooks
 

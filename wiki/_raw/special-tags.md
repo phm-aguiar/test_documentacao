@@ -1,23 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Special tags"
-tags:
-  - playwright-bdd
-  - writing-features
-  - tags
-  - skip
-  - only
-  - fail
-  - timeout
-created: 2026-06-21
-rag_score: 0.5
-source: "https://vitalets.github.io/playwright-bdd/#/writing-features/special-tags"
+resumo: "Guia sobre tags especiais em BDD com Playwright, incluindo como usar @only, @skip, @fail e @slow."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## Special tags
 

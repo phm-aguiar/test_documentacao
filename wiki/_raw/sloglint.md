@@ -1,16 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "sloglint"
-tags: ["golangci-lint", "linting"]
-created: 2026-06-21
-rag_score: 0.5
-part_of: "tools/golangci-lint/Linters.md"
+resumo: "Documentação de configurações do linter sloglint, focada em regras para log/slog."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 # sloglint
 

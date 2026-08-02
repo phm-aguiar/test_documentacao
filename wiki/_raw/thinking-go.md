@@ -1,24 +1,5 @@
 ---
-title: "Thinking × Go"
-category: synthesis
-tags: ["code-review", "go", "knowledge", "thinking"]
-sources:
-  - "references/socratic-questioning.md"
-  - "references/[[cognitive-bias-inventory]].md"
-  - "references/go-code-review.md"
-  - "references/go-style-guide.md"
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.4825
-updated: "2026-06-16T00:00:00Z"
-summary: "Como aplicar ferramentas de reasoning (socrático, bias inventory, pre-mortem) no ciclo de desenvolvimento Go: code review, design decisions, debugging."
-provenance:
-  extracted: 0.1
-  inferred: 0.85
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
+resumo: "Este documento explora como aplicar ferramentas de raciocínio, como a abordagem socrática e o inventário de vieses cognitivos, no desenvolvimento de software em Go. Ele destaca como essas práticas podem ser integradas ao ciclo de code review e tomada de decisões, promovendo um processo mais disciplinado e respeitoso pelo raciocínio."
 ---
 
 # Thinking × Go

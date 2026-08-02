@@ -1,20 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "BDD fixtures"
-tags:
-  - playwright-bdd
-  - writing-steps
-  - fixtures
-  - bdd-fixtures
-created: 2026-06-21
-rag_score: 0.5
-source: "https://vitalets.github.io/playwright-bdd/#/writing-steps/bdd-fixtures"
+resumo: "Guia sobre como usar fixtures no BDD com Playwright, incluindo $test, $testInfo e $step."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## Playwright-BDD fixtures
 

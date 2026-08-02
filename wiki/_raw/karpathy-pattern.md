@@ -1,15 +1,7 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Karpathy Pattern"
-tags: ["documentation", "wiki"]
-created: 2026-06-20
-rag_score: 0.4844
+resumo: "Explora o padrão de wiki proposto por Karpathy que utiliza um LLM para manter uma base de conhecimento persistente e compósida, em vez de rederiver as informações a cada consulta."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
+
 # Karpathy's LLM Wiki Pattern — Original Reference
 
 Source: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f

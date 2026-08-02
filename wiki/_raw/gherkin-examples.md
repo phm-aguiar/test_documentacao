@@ -1,22 +1,5 @@
 ---
-base_confidence: 0.5
-title: "Gherkin Examples"
-category: references
-tags:
-  - gherkin
-  - bdd
-  - cucumber
-  - exemplos
-  - referência
-summary: "Exemplos reais de feature files Gherkin: busca de produtos, carrinho de compras, login, saque bancário, validação de senha, controle de acesso. Inclui comparações lado a lado: declarativo vs imperativo, behavior-focused vs UI-specific, focused vs multiple behaviors, meaningful vs generic data."
-created: "2026-06-13"
-rag_score: 0.4817
-updated: "2026-06-15"
-lifecycle: reviewed
-lifecycle_changed: "2026-06-15"
-lifecycle_reason: "auto-promoted by wiki-lint: well-established reference page"
-sources:
-  - "wiki/_raw/qa/gherkin-examples/Examples real-world examples gherkin.md"
+resumo: "Arquivo com exemplos reais de feature files Gherkin para diversas funcionalidades, incluindo busca de produtos, carrinho de compras e login."
 ---
 
 # Exemplos de Gherkin — Referência Completa

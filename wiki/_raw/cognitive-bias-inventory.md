@@ -1,24 +1,6 @@
 ---
-title: "Cognitive Bias Inventory"
-category: references
-tags: ["bias", "methodology", "thinking"]
-sources:
-  - "wiki/_raw/cognitive-bias-inventory.md"
-summary: "Inventário estruturado de vieses cognitivos para detecção durante reasoning e challenge passes."
-provenance:
-  extracted: 0.20
-  inferred: 0.75
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.4822
-updated: "2026-06-16T00:00:00Z"
+resumo: "Este arquivo descreve um inventário estruturado de vieses cognitivos para ser utilizado durante o processo de resolução de problemas, destacando como detectar e mitigar esses vieses em decisões."
 ---
-
-Structured bias detection for use during every challenge pass. Integrates findings from Fasolo, Heard & Scopelliti (2025) and the DeBiasMe metacognitive framework.
 
 ## Core Principle
 

@@ -1,21 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-title: "Cucumber API Reference"
-category: references
-tags:
-  - cucumber
-  - bdd
-source: "wiki/_raw/Cucumber reference.md"
-created: "2026-06-21"
-rag_score: 0.5
-updated: "2026-06-21"
-lifecycle: draft
-lifecycle_reason: "ingested from _raw/ Cucumber/BDD clippings"
+resumo: "Este arquivo fornece uma referência sobre como usar a API do Cucumber para implementar testes automatizados com base em cenários descritos em arquivos Gherkin."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-Cucumber can be used to implement automated tests based on scenarios described in your Gherkin feature files.
 
 ## Step arguments
 

@@ -1,21 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-title: "Myths About BDD"
-category: references
-tags:
-  - cucumber
-  - bdd
-source: "wiki/_raw/Myths about BDD.md"
-created: "2026-06-21"
-rag_score: 0.5
-updated: "2026-06-21"
-lifecycle: draft
-lifecycle_reason: "ingested from _raw/ Cucumber/BDD clippings"
+resumo: "Este documento explora e desmentge os mitos mais comuns sobre o desenvolvimento orientado por comportamento (Behavior-Driven Development, BDD). O foco está na importância de conversas eficazes antes da automação e no processo contínuo de descoberta."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-Let's bust some of the most common myths and misunderstandings about BDD.
 
 ## Myth: You can pick and choose the practices in any order
 

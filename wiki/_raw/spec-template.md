@@ -1,15 +1,7 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Spec Template"
-tags: ["documentation", "methodology"]
-created: 2026-06-20
-rag_score: 0.4833
+resumo: "Este arquivo é um modelo de especificação para novas funcionalidades, incluindo metadados, propósito, escopo, comportamento esperado, casos atípicos e critérios de sucesso."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
+
 # Spec: {{FEATURE_NAME}}
 
 ## Metadados

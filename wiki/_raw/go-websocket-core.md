@@ -1,21 +1,5 @@
 ---
-title: "Go WebSocket Core"
-category: references
-tags: ["backend", "go", "patterns"]
-sources:
-  - "wiki/_raw/go-websocket-core/SKILL.md"
-summary: "Go WebSocket Core: padrões e boas práticas para WebSocket em Go com gorilla/websocket. Fontes: gorilla/websocket official docs, websocket.org Go guide, gorilla/websocket GitHub."
-provenance:
-  extracted: 0.40
-  inferred: 0.55
-  ambiguous: 0.05
-base_confidence: 0.62
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: core
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.4813
-updated: "2026-06-16T00:00:00Z"
+resumo: "Guia sobre padrões e boas práticas para implementação de WebSocket em Go usando a biblioteca gorilla/websocket."
 ---
 
 # Go WebSocket Core (gorilla/websocket)

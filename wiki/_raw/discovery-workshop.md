@@ -1,20 +1,7 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-title: "Discovery Workshop"
-category: references
-tags:
-  - cucumber
-  - bdd
-source: "wiki/_raw/Discovery workshop.md"
-created: "2026-06-21"
-rag_score: 0.5
-updated: "2026-06-21"
-lifecycle: draft
-lifecycle_reason: "ingested from _raw/ Cucumber/BDD clippings"
+resumo: "A documentação explica conceitos e modelos de workshop de descoberta, focando na colaboração entre equipes técnicas e de negócios para explorar e definir comportamentos desejados em histórias de usuário."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
+
 ## What is a discovery workshop?
 
 A discovery workshop is a conversation where technical and business people collaborate to explore, discover and agree as much as they can about the desired behaviour for a [User Story](https://cucumber.io/docs/terms/user-story/).

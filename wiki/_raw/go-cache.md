@@ -1,21 +1,5 @@
 ---
-title: "Go Cache"
-category: references
-tags: ["go", "implementation", "patterns"]
-sources:
-  - "wiki/_raw/go-cache/SKILL.md"
-summary: "Go Cache: padrão de implementação Go para cache."
-provenance:
-  extracted: 0.30
-  inferred: 0.65
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.4814
-updated: "2026-06-16T00:00:00Z"
+resumo: "Guia para implementar caches em Go, incluindo padrões de design e variações."
 ---
 
 # Go Cache

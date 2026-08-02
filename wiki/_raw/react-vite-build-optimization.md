@@ -1,21 +1,7 @@
 ---
-title: React + Vite Build Optimization
-category: references
-tags: ["build", "bundling", "frontend", "optimization", "tools"]
-sources: ["_raw/build-manual-chunks.md", "_raw/build-minification.md", "_raw/build-target-modern.md", "_raw/build-sourcemaps.md", "_raw/build-tree-shaking.md", "_raw/build-compression.md", "_raw/build-asset-hashing.md"]
-summary: "7 regras CRITICAL de build do React+Vite: manual chunks, minification (OXC/Terser), modern target, sourcemaps, tree shaking, compression (gzip+Brotli) e asset hashing."
-provenance:
-  extracted: 0.85
-  inferred: 0.10
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: 2026-06-16
-rag_score: 0.4836
-updated: 2026-06-16
+resumo: "Este documento aborda 7 regras CRITICAL de otimização de build para React + Vite, incluindo manual chunks, minificação, modern target, sourcemaps, tree shaking, compression e asset hashing."
 ---
+
 # React + Vite Build Optimization
 
 7 regras de otimização de build para React + Vite. Todas com impacto **CRITICAL**.

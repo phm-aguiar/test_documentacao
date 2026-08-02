@@ -1,21 +1,5 @@
 ---
-title: "Go Validator"
-category: references
-tags: ["go", "implementation", "patterns"]
-sources:
-  - "wiki/_raw/go-validator/SKILL.md"
-summary: "Go Validator: padrão de implementação Go para validator."
-provenance:
-  extracted: 0.30
-  inferred: 0.65
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.4812
-updated: "2026-06-16T00:00:00Z"
+resumo: "Guia sobre como implementar validadores em Go usando uma arquitetura modular."
 ---
 
 # Go Validator

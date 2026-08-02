@@ -1,16 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "ADR-004: Verify Deterministic"
-tags: ["hardening", "latte", "methodology"]
-status: accepted
-created: "2026-06-20"
-rag_score: 0.5
+resumo: "Documentação sobre a decisão de usar uma abordagem determinística primeiro seguida por um fallback ao LLM para verificação de outputs de agentes."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 # ADR-004: Verify Deterministic — Validação determinística de outputs de agentes
 

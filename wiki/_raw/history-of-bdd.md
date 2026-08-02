@@ -1,21 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-title: "History of BDD"
-category: references
-tags:
-  - cucumber
-  - bdd
-source: "wiki/_raw/History of BDD.md"
-created: "2026-06-21"
-rag_score: 0.5
-updated: "2026-06-21"
-lifecycle: draft
-lifecycle_reason: "ingested from _raw/ Cucumber/BDD clippings"
+resumo: "Este arquivo contém uma visão geral da história e dos princípios de Behavior-driven development (BDD), iniciado por Daniel Terhorst-North em 2006. O BDD tem evoluído para se tornar um método tanto para análise quanto para testes automatizados em nível de aceitação."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-Behavior-driven development was pioneered by [Daniel Terhorst-North](https://dannorth.net/) back in the early 00s, as he explained in a 2006 article called [Introducing BDD](http://dannorth.net/introducing-bdd/). It grew from a response to test-driven development (TDD), as a way to help programmers on new agile teams "get straight to the good stuff" of knowing how to approach testing and coding, and minimize misunderstandings. BDD has evolved into both analysis and automated testing at the acceptance level. [Liz Keogh](https://lizkeogh.com/), another BDD pioneer, started writing and speaking about it extensively beginning in 2004.
 
 ## Early tools supporting BDD
 

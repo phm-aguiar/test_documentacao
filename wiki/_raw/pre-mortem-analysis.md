@@ -1,24 +1,6 @@
 ---
-title: "Pre-Mortem Analysis"
-category: references
-tags: ["planning", "risk", "thinking"]
-sources:
-  - "wiki/_raw/pre-mortem-analysis.md"
-summary: "Metodologia pre-mortem (Gary Klein) com second-order thinking para antecipar falhas."
-provenance:
-  extracted: 0.20
-  inferred: 0.75
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.482
-updated: "2026-06-16T00:00:00Z"
+resumo: "Metodologia pre-mortem para identificar falhas em planos usando pensamento de segunda ordem, invetindo a pergunta da probabilidade do sucesso para uma perspectiva baseada na possibilidade de falha."
 ---
-
-Pre-mortem methodology (Gary Klein) with second-order thinking for identifying how plans fail before they fail.
 
 ## Core Principle
 

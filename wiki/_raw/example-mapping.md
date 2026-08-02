@@ -1,23 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-title: "Example Mapping"
-category: references
-tags:
-  - cucumber
-  - bdd
-source: "wiki/_raw/Example Mapping.md"
-created: "2026-06-21"
-rag_score: 0.5
-updated: "2026-06-21"
-lifecycle: draft
-lifecycle_reason: "ingested from _raw/ Cucumber/BDD clippings"
+resumo: "Guia sobre o método Example Mapping, uma técnica para melhorar as conversas de requisitos e definir criteiros de aceitação de forma mais eficaz."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-Before you pull a user story into development, it’s crucial to have a conversation to clarify and confirm the acceptance criteria.
-
-Example Mapping is a method designed to make this conversation short and very productive.
 
 ## How it works
 

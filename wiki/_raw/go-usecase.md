@@ -1,21 +1,5 @@
 ---
-title: "Go Usecase"
-category: references
-tags: ["go", "implementation", "patterns"]
-sources:
-  - "wiki/_raw/go-usecase/SKILL.md"
-summary: "Go Usecase: padrão de implementação Go para usecase."
-provenance:
-  extracted: 0.30
-  inferred: 0.65
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.4813
-updated: "2026-06-16T00:00:00Z"
+resumo: "Guia para implementação de use cases em Go, seguindo um padrão modular e orientado a portas."
 ---
 
 # Go UseCase

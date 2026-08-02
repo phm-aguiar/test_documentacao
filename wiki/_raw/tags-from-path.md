@@ -1,17 +1,7 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Tags from path"
-tags:
-  - playwright-bdd
-  - writing-features
-  - tags
-  - organization
-created: 2026-06-21
-rag_score: 0.5
-source: "https://vitalets.github.io/playwright-bdd/#/writing-features/tags-from-path"
+resumo: "Guia sobre como usar diretórios e arquivos para automaticamente atribuir tags em recursos de BDD com Playwright."
 ---
+
 summary: "Knowledge page - summary pending"
 base_confidence: 0.5
 lifecycle: draft

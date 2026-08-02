@@ -1,15 +1,7 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Ingest Prompts"
-tags: ["documentation", "wiki"]
-created: 2026-06-20
-rag_score: 0.4857
+resumo: "Guia para criar templates de prompts de ingestão, incluindo estruturas de conhecimento e extração de informações."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
+
 # Ingest Prompt Templates
 
 These are the mental frameworks to use when distilling a source into wiki pages.

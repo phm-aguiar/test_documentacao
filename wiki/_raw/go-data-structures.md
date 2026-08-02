@@ -1,21 +1,5 @@
 ---
-title: "Go Data Structures"
-category: references
-tags: ["go", "standards"]
-sources:
-  - "wiki/_raw/go-data-structures/SKILL.md"
-summary: "Go Data Structures: boas práticas e regras de estilo Go destiladas de Effective Go, Google Style Guide, Uber Style Guide, Go Wiki CodeReviewComments."
-provenance:
-  extracted: 0.35
-  inferred: 0.60
-  ambiguous: 0.05
-base_confidence: 0.59
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: "2026-06-16T00:00:00Z"
-rag_score: 0.4822
-updated: "2026-06-16T00:00:00Z"
+resumo: "Guia sobre estruturas de dados em Go, incluindo práticas recomendadas e exemplos."
 ---
 
 # Go Data Structures

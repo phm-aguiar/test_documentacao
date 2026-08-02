@@ -1,17 +1,5 @@
 ---
-base_confidence: 0.5
-title: Troubleshooting MDX
-category: references
-tags:
-  - mdx
-  - troubleshooting
-  - errors
-  - esm
-summary: "Documentação oficial de troubleshooting MDX — problemas comuns de integração, uso e escrita: ESM, erros de parsing JSX, expressões, interleaving e migração v1→v2."
-status: approved
-lifecycle: reviewed
-created: 2026-06-21
-rag_score: 0.5
+resumo: "Guia oficial para resolver problemas de integração, uso e escrita em MDX, incluindo ESM, erros de parsing JSX e migração de versões."
 ---
 
 # Troubleshooting MDX

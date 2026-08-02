@@ -1,40 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Passing data between scenarios"
-tags:
-  - playwright-bdd
-  - writing-steps
-  - serial-mode
-created: 2026-06-21
-rag_score: 0.5
-source: "https://vitalets.github.io/playwright-bdd/#/writing-steps/passing-data-between-scenarios"
+resumo: "Guia sobre como passar dados entre cenários em scripts BDD usando Playwright."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-
-Please note that serial mode **is not recommended** by the Playwright team
-
-When using Playwright's [serial mode](https://playwright.dev/docs/test-parallel#serial-mode) you may need to pass data between scenarios within feature file.
-
-The approach is similar to [passing data between steps](#/writing-steps/passing-data-between-steps). You create a context variable, write to it in one scenario and read in another. The only difference is that context variable exists in the global scope and holds a mapping of context to feature file.
-
-Let's take an example - share the same `page` instance between scenarios in a file. You can login user in the first scenario and then run all checks in the subsequent scenarios:
-
-```gherkin
-@mode:serial
-Feature: My feature
-
-  Scenario: Authenticate
-    Given I am logged in as "user1"
-
-  Scenario: Check profile
-    # still in the same page with the same context!
-    When I open profile page
-    Then I see name "user1"
-```
 
 #### Implementation
 

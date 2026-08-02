@@ -1,19 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Playwright Reporters"
-tags:
-  - playwright-bdd
-  - reporters
-  - playwright
-created: 2026-06-21
-rag_score: 0.5
-source: "https://vitalets.github.io/playwright-bdd/#/reporters/playwright"
+resumo: "Guia sobre como usar e configurar diferentes relatórios do Playwright, com foco em seus reportes padrão e suporte a BDD."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## Playwright Reporters
 

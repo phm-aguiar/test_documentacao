@@ -1,16 +1,6 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "ADR-002: Timeout Enforcement"
-tags: ["hardening", "latte", "methodology"]
-status: accepted
-created: "2026-06-20"
-rag_score: 0.5
+resumo: "Documentação sobre a implementação de mecanismos de timeout e fallback em um sistema de agentes (LATTE), com foco em garantir o progresso do pipeline mesmo em casos de falha."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 # ADR-002: Timeout Enforcement — Timeouts por agente, fallback, graceful degradation
 

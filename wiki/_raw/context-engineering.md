@@ -1,16 +1,5 @@
 ---
-title: "Context Engineering (Engenharia de Contexto)"
-category: concepts
-tags: ["agentes", "context-engineering", "llm", "otimizacao", "tokens"]
-created: "2026-07-02"
-summary: "Disciplina de gerir cirurgicamente o que entra na janela de contexto de um agente LLM: imposto fixo de arquivos de ciclo de vida, poda ativa, retrieval indexado vs força bruta."
-lifecycle: reviewed
-sources:
-  - wiki-claude/_archives/analise-estrategias.md
-provenance: ingested
-base_confidence: 0.4
-aliases: ["context engineering", "engenharia de contexto", "context bloat", "token economy", "economia de tokens", "context pruning"]
-rag_score: 0.5
+resumo: "A engenharia de contexto é um tópico que aborda como gerir o conteúdo do contexto em agentes LLM (Máquinas de Linguagem Large) para otimizar desempenho, economizar tokens e evitar a sobrecarga de informações irrelevantes."
 ---
 
 # Context Engineering (Engenharia de Contexto)

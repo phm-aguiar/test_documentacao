@@ -1,22 +1,7 @@
 ---
-title: Vite Rolldown Migration
-category: references
-tags: ["bundler", "migration", "oxc", "rolldown", "tools"]
-aliases: [Vite 8 Rolldown]
-sources: ["_raw/rolldown-migration.md"]
-summary: "Guia de migração Vite 7 → 8: Rolldown substitui esbuild+Rollup, Oxc substitui esbuild transformer, `rollupOptions` → `rolldownOptions`, `esbuild` → `oxc`."
-provenance:
-  extracted: 0.85
-  inferred: 0.10
-  ambiguous: 0.05
-base_confidence: 0.65
-lifecycle: draft
-lifecycle_changed: "2026-06-16"
-tier: supporting
-created: 2026-06-16
-rag_score: 0.482
-updated: 2026-06-16
+resumo: "Guia de migração do Vite 7 para o Vite 8, destacando as principais alterações no processo de bundling e configuração."
 ---
+
 # Rolldown Migration (Vite 8)
 
 Vite 8 substitui esbuild+Rollup pelo Rolldown, um bundler unificado Rust-based.

@@ -1,15 +1,7 @@
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-title: "Tier System"
-tags: ["documentation", "github"]
-created: 2026-06-20
-rag_score: 0.4643
+resumo: "Guia sobre o sistema de camadas para commits, categorizando-os em críticos, padrões e menores."
 ---
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
+
 # Tier System para Commits
 
 Referência para o `git-conventional-commit`. Absorvido de `dev-git-commit-message` (AI-Agents-public).
