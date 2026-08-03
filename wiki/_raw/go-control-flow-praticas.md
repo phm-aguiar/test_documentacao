@@ -1,7 +1,3 @@
----
-resumo: "Este texto explica as regras de controle de fluxo em Go, incluindo a declaração e reatribuição de variáveis, o conceito de sombração de variáveis e a utilização de `break` rotulado em loops."
----
-
 # Go Control Flow
 
 > *Consulte SWITCH-PATTERNS para detalhes.*

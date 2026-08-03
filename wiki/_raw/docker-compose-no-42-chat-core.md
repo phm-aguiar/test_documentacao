@@ -1,13 +1,8 @@
----
-resumo: "O texto descreve a configuração de infraestrutura utilizando Docker e Docker Compose para o projeto 42 Chat Core, incluindo um serviço PostgreSQL e um volume persistente. O docker-compose.yml define dois serviços (postgres e server), uma rede isolada e um volume para armazenamento do banco de dados."
----
-
 # Docker & Compose no 42 Chat Core
 
 Referência da infraestrutura Docker do projeto — do `Dockerfile` multistage ao `docker-compose.yml` com PostgreSQL integrado.
 
-base_confidence: 0.5
-lifecycle: draft
+
 
 ## docker-compose.yml — Estrutura
 
@@ -94,8 +89,7 @@ server:
 | `sslmode=disable`                 | Conexão interna na bridge network — sem TLS       |
 | `${VAR:-default}`                 | Todas as env vars têm fallback seguro             |
 
-base_confidence: 0.5
-lifecycle: draft
+
 
 ## Health Checks
 
@@ -117,8 +111,7 @@ healthcheck:
 
 O server **não tem healthcheck explícito no compose**, mas o `NewPostgres()` faz `db.Ping()` no startup — se o banco não responder, o container crasha e o `restart: unless-stopped` tenta de novo.
 
-base_confidence: 0.5
-lifecycle: draft
+
 
 ## Rede e Volumes
 
@@ -154,9 +147,7 @@ volumes:
 - **`:ro`** — read-only (container não modifica migrations).
 - **`:z`** — SELinux label compartilhado (necessário em Fedora/RHEL/CentOS com SELinux enforcing).
 
----
-base_confidence: 0.5
-lifecycle: draft
+
 
 ## Comandos do dia a dia
 

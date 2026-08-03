@@ -1,7 +1,3 @@
----
-resumo: "O Allure Reporter é usado para gerar relatórios de teste detalhados com o Playwright, incluindo resultados de cenários BDD e screenshots."
----
-
 ## Allure Reporter
 
 You can output test results with the **allure-playwright** reporter (not `allure-cucumberjs`). Follow the instructions below:

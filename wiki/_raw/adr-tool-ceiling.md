@@ -1,7 +1,3 @@
----
-resumo: "O ADR-007 estabelece um limite ideal de 5-8 ferramentas por agente em sistemas multi-agente, reduzindo a carga cognitiva dos trabalhadores e minimizando o erro na escolha das ferramentas. Isso é implementado através do uso de toolsets personalizados para cada tipo de tarefa."
----
-
 # ADR-007: Tool Ceiling — Limite de ferramentas por agente (5-8 ideal)
 
 ## Status

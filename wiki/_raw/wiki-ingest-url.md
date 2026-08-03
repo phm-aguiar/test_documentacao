@@ -1,7 +1,3 @@
----
-resumo: "O conceito principal é o processo de ingestão de conteúdo a partir de URLs para um aplicativo Wiki, onde a localização do conteúdo depende da detecção de um projeto atual ou se ele será salvo em uma pasta padrão. A detecção de projeto ocorre em ordem prioritária e inclui verificações de repositórios Git, metadados de pacote e nome do diretório."
----
-
 # Ingesting URL Sources
 
 Reference for the `wiki-ingest` skill when the source is a **web URL** rather than a local file.

@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve as categorias principais de requisitos não funcionais (NFR) comuns em sistemas, incluindo escalabilidade, desempenho, disponibilidade, segurança e confiabilidade. Cada categoria apresenta questões específicas e metas típicas para avaliar a qualidade dos sistemas."
----
-
 ## NFR Categories
 
 ### Scalability

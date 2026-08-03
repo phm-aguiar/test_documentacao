@@ -1,7 +1,3 @@
----
-resumo: "O Hub pattern é o padrão de produção para servidores WebSocket multi-clientes. Utiliza uma única goroutine para serializar todas as operações dos clientes (registrar, desregistrar, broadcast), evitando panics por escrita concorrente."
----
-
 # Go WebSocket Hub Pattern
 
 The Hub pattern is **the** production pattern for multi-client WebSocket servers.

@@ -1,7 +1,3 @@
----
-resumo: "O texto explica a metodologia Behavior-Driven Development (BDD) usando a ferramenta Cucumber para automatizar exemplos escritos em linguagem natural. O BDD incentiva colaboração entre desenvolvedores, QA e stakeholders de negócios através de especificações executáveis que servem como documentação viva, fomentando uma linguagem de domínio compartilhada."
----
-
 # Cucumber & BDD — Referência Completa
 
 ## Core Concepts
@@ -18,7 +14,6 @@ BDD é uma metodologia ágil que incentiva colaboração entre desenvolvedores, 
 - **Exemplos sobre Regras**: Exemplos concretos esclarecem requisitos
 - **Automação**: Cenários são testes automatizados
 
-base_confidence: 0.5
 
 ### Scenario Outlines
 
@@ -38,7 +33,6 @@ Scenario Outline: Login com diferentes tipos de usuário
     | guest     | Public    | read_only      |
 ```
 
-base_confidence: 0.5
 
 ## Step Definitions
 
@@ -108,7 +102,6 @@ Then('eu devo estar logado') do
 end
 ```
 
-base_confidence: 0.5
 
 ### Expressões Regulares
 
@@ -127,7 +120,6 @@ Then(/^eu devo ver (?:uma|um) mensagem de (sucesso|erro)$/, async function (type
 });
 ```
 
-base_confidence: 0.5
 
 ### Doc Strings
 
@@ -155,7 +147,6 @@ When('eu envio uma mensagem:', async function (messageText) {
 });
 ```
 
-base_confidence: 0.5
 
 ## Hooks
 
@@ -191,7 +182,6 @@ AfterAll(async function () {
 });
 ```
 
-base_confidence: 0.5
 
 ## Helpers
 
@@ -217,7 +207,6 @@ Then('eu devo ver o dashboard', async function () {
 });
 ```
 
-base_confidence: 0.5
 
 ## Organização de Diretórios
 
@@ -249,7 +238,6 @@ support/
 └── hooks.js          # Before/After hooks
 ```
 
-base_confidence: 0.5
 
 ## Anti-Patterns
 
@@ -349,7 +337,6 @@ Scenario: Ver pedido
   Then devo ver as informações do pedido
 ```
 
-base_confidence: 0.5
 
 ## Testing Pyramid
 
@@ -374,8 +361,7 @@ Use Cucumber adequadamente dentro da sua estratégia de testes:
 
 > **Importante:** Não tente testar tudo com Cucumber. Use-o para testes de aceitação de alto valor que documentam comportamento de negócio.
 
----
-base_confidence: 0.5
+
 
 ## Resumo Rápido de Boas Práticas
 

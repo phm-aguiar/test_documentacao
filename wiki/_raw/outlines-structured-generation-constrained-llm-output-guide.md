@@ -1,7 +1,3 @@
----
-resumo: "Outlines é uma técnica que elimina a incerteza na geração de dados estruturados por limitar a produção em si, garantindo uma saída sempre conforme o esquema especificado e sem a necessidade de validação ou retries. Ele usa processos como Máquina de Estado Finita (FSM) e Máscara de Logits para controlar a geração em nível de token."
----
-
 ## Why Outlines
 
 Traditional structured output methods ask the LLM to produce structured data and then validate the result. When validation fails, you retry. Outlines eliminates this uncertainty by constraining generation itself.

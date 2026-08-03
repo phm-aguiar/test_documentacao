@@ -1,7 +1,3 @@
----
-resumo: "O goimports é um comando que atualiza as linhas de importação em arquivos Go, adicionando as necessárias e removendo as não utilizadas. É uma extensão do `gofmt`, formatando o código da mesma forma."
----
-
 # goimports
 
 > [!tldr] Command goimports updates your Go import lines, adding missing ones and removing unreferenced ones. Superset of `gofmt`.

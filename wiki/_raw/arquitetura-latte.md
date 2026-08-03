@@ -1,7 +1,3 @@
----
-resumo: "A arquitetura LATTE é uma solução para escalabilidade da IA em limitados recursos, combinando AI FinOps, sistemas híbridos Geração Aumentada por Recuperação alimentados por SQLite, agentes direcionados por DAG e roteamento semântico com offloading."
----
-
 # **Arquitetura LATTE: Engenharia de Sistemas Multi-Agente Sob Restrições de RAM e Orçamento**
 
 A conceção e orquestração de Inteligência Artificial generativa em ambientes de produção exige uma transição rigorosa da exploração probabilística para a engenharia de sistemas determinística. Quando uma máquina de trabalho local enfrenta gargalos severos de memória RAM e a alocação de orçamento para inferência na nuvem possui um teto financeiro inflexível, a escalabilidade da IA não depende do aumento bruto do poder de computação, mas sim da eficiência da arquitetura subjacente. Este documento detalha a infraestrutura do ecossistema LATTE, um laboratório arquitetural estruturado em quatro níveis fundamentais. A análise explora a mitigação absoluta de vazamentos de *tokens* através de operações financeiras de IA (AI FinOps), a implementação de sistemas de Geração Aumentada por Recuperação (RAG) híbridos alimentados por SQLite, a coreografia matemática de agentes através de Grafos Acíclicos Direcionados (DAG) para um Desenvolvimento Orientado a Testes (TDD) autónomo, e, por fim, o roteamento semântico acoplado ao descarregamento de tarefas (*offloading*) na fronteira local.

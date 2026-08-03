@@ -1,13 +1,7 @@
----
-resumo: "O PostgreSQL é utilizado no projeto 42 Chat Core para gerenciar banco de dados, incluindo migrations e schemas. As migrations são executadas automaticamente ao iniciar o contêiner Docker."
----
-
 # PostgreSQL no 42 Chat Core
 
 Referência prática de como o PostgreSQL é usado no projeto **42 Chat Core** — do pool de conexões ao schema, passando por migrations e patterns de queries.
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## Migrations
 
@@ -73,8 +67,6 @@ CREATE TABLE IF NOT EXISTS messages (
 
 O `idx_messages_active` é um **índice parcial** — cobre apenas mensagens não-deletadas. Isso reduz o tamanho do índice e acelera a query principal de listagem (`SelectRecentMessages`), que sempre filtra por `WHERE m.deleted_at IS NULL`.
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## Schema Design — Decisões
 
@@ -89,8 +81,6 @@ lifecycle: draft
 | `SERIAL` para `users.id`     | Fallback de auto-increment; valor real sobrescrito pelo upsert |
 | `TIMESTAMPTZ` (com timezone) | Consistência entre servidores em fusos diferentes       |
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## Pitfalls
 

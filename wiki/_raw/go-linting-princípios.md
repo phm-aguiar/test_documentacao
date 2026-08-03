@@ -1,7 +1,3 @@
----
-resumo: "Go Linting é uma abordagem para garantir a consistência e qualidade do código em projetos Go, utilizando um conjunto de linters recomendados que abrangem erros, formatação, estilos e análises estáticas."
----
-
 # Go Linting
 
 ## Core Principle

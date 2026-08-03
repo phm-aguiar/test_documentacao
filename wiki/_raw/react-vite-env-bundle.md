@@ -1,7 +1,3 @@
----
-resumo: "Este texto descreve as regras de configuração de ambiente e análise de bundle para projetos React com Vite, enfatizando a importância do uso correto das variáveis de ambiente e arquivos específicos de modo."
----
-
 # React + Vite Environment & Bundle Analysis
 
 3 regras de environment config + 1 de bundle analysis. Todas com impacto **MEDIUM**.

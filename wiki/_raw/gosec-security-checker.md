@@ -1,7 +1,3 @@
----
-resumo: "O gosec é um ferramenta de análise de código-fonte para identificar problemas de segurança em projetos Go, examinando a representação AST e SSA do código. É essencial para serviços que lidam com entrada do usuário."
----
-
 # gosec — Go Security Checker
 
 > [!tldr] Inspects source code for security problems by scanning the Go AST and SSA code representation. Essential for services handling user input.

@@ -1,7 +1,3 @@
----
-resumo: "O Go Style Core Principles enfatiza princípios como clareza, simplicidade, concisão e manutenibilidade ao escrever código legível. Sugere evitar aninhamento profundo e usar padrões de codificação consistentes."
----
-
 # Go Style Core Principles
 
 ## Style Principles (Priority Order)

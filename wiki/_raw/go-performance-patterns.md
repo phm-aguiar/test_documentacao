@@ -1,7 +1,3 @@
----
-resumo: "Este texto aborda padrões de desempenho em Go, incluindo a evitação de conversões repetidas de string para byte, passagem de valores em vez de ponteiros em funções, e benchmarking e profiling. É recomendado medir antes e depois de otimizações usando o framework de benchmark e ferramentas de perfilamento do Go."
----
-
 # Go Performance Patterns
 
 

@@ -1,12 +1,6 @@
----
-resumo: "O Gherkin é uma linguagem de especificação por exemplo que ajuda os desenvolvedores e stakeholders a entenderem facilmente requisitos de negócio. A Regra de Ouro do Gherkin sugere escrever cenários em português claro, evitando termos técnicos desnecessários e focando na compreensão do negócio."
----
-
 # Gherkin — Boas Práticas
 
 > *Escreva cenários que qualquer pessoa do negócio consiga ler. Gherkin é especificação por exemplo — a clareza vem primeiro.*
-
-base_confidence: 0.5
 
 ## 1. Uma Regra de Ouro
 
@@ -32,7 +26,6 @@ Then o produto deve aparecer como "Fora de estoque" na página do catálogo
 
 > A Regra de Ouro do Gherkin é simples: **trate os outros leitores como você gostaria de ser tratado.** Crie arquivos de feature que todos consigam compreender facilmente.
 
-base_confidence: 0.5
 
 ### 3 a 5 Passos por Cenário
 
@@ -46,7 +39,6 @@ A média ideal: **1-2 `Given`, 1 `When`, 1-2 `Then`.** Se um cenário precisa de
 | Múltiplas ações num cenário | Dividir em cenários separados |
 | Asserções de outro cenário | Mover para o cenário correto |
 
-base_confidence: 0.5
 
 ### Background para Configuração Compartilhada
 
@@ -69,7 +61,6 @@ Scenario: Membro renova um empréstimo que vence amanhã
 
 > Mantenha o `Background` curto — idealmente **abaixo de 4 passos**. Se precisar de um background longo, talvez o arquivo de feature esteja cobrindo áreas demais.
 
-base_confidence: 0.5
 
 ### Rules para Agrupar Cenários Relacionados
 
@@ -95,8 +86,6 @@ Feature: Devolução de itens
       ...
 ```
 
-base_confidence: 0.5
-
 ### Then Observa Resultados, Não Internos
 
 Passos `Then` devem descrever **o que um usuário ou sistema pode observar** — não o que aconteceu no banco, qual função foi chamada ou qual é o estado interno.
@@ -118,8 +107,6 @@ Then o carrinho do cliente deve estar vazio
 ```
 
 > Se você precisa verificar estado interno, considere se essa verificação pertence a um **teste unitário** em vez de um cenário Gherkin.
-
-base_confidence: 0.5
 
 ### Cenários Dependentes
 
@@ -148,7 +135,6 @@ Scenario: Vendedor edita o preço de um anúncio existente
 
 > Cada cenário deve configurar **suas próprias pré-condições** nos passos `Given`.
 
-base_confidence: 0.5
 
 ### Passos Vagos
 
@@ -170,7 +156,6 @@ Then ele deve ver "Sua conta precisa estar em situação regular para publicar a
 
 > Nomeie passos para descrever um **estado ou ação específica e observável**. Evite "a coisa", "ele", "o estado", "funciona corretamente".
 
-base_confidence: 0.5
 
 ### Misturar Setup e Ação no Given/When
 
@@ -194,8 +179,6 @@ Scenario: Cliente vê histórico de reservas após fazer uma reserva
 
 > `Given` **configura o estado**. `When` **descreve a única ação** sendo testada.
 
-base_confidence: 0.5
-
 ### Given com Asserções (Assertion-Heavy Given)
 
 **Problema:** Passos `Given` que incluem asserções (verificar se algo é verdade antes do teste executar) em vez de apenas configurar estado. Asserções pertencem ao `Then`.
@@ -217,8 +200,6 @@ Then o ingresso deve ser emitido
 
 > Mantenha o `Given` focado: descreva o **estado do mundo no início do cenário**, não asserções sobre ele.
 
-base_confidence: 0.5
-
 ### Dados Genéricos ou sem Significado
 
 **Problema:** Usar dados de teste sem significado (produto1, item2) torna os cenários mais difíceis de entender. BDD é especificação por exemplo — os dados devem apoiar a natureza descritiva dos cenários.
@@ -238,8 +219,6 @@ Given um produto "Mouse Sem Fio" com preço de R$ 129,99
 When o usuário adiciona ambos os produtos ao carrinho
 Then o total do carrinho é R$ 159,98
 ```
-
-base_confidence: 0.5
 
 ### Acoplamento com UI
 
@@ -263,8 +242,6 @@ Scenario: Usuário filtra produtos por preço
   When o usuário aplica um filtro de preço de R$ 250 a R$ 500
   Then apenas produtos entre R$ 250 e R$ 500 são exibidos
 ```
-
-base_confidence: 0.5
 
 ## 5. Dicas de Revisão
 
@@ -307,8 +284,6 @@ Ao revisar cenários Gherkin — seus ou de outras pessoas — use estas pergunt
 
 - [ ] Os passos estão no estilo declarativo (comportamento) ou imperativo (cliques, digitação)?
 - [ ] Um iniciante no projeto entenderia o valor de negócio do cenário?
-
-base_confidence: 0.5
 
 > **Lembre-se:** BDD é uma prática de **colaboração** primeiro. Escreva cenários **com** as partes interessadas do negócio, não **para** elas. Trate seus arquivos `.feature` como **documentação viva** — mantenha-os atualizados conforme o sistema evolui.
 

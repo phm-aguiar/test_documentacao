@@ -1,7 +1,3 @@
----
-resumo: "O texto apresenta estruturas para a criação de histórias e arquitetura de marca, incluindo sua fundação, conflitos, sucesso, efeitos na indústria e o chamado 'brand story arc'. Destaca que a marca deve ser uma guia, não um herói, e aborda questões sobre sua posição e motivo de existência."
----
-
 ## Raw
 
 <!-- Verbatim quotes and stories. -->

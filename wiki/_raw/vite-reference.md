@@ -1,7 +1,3 @@
----
-resumo: "Vite é um build tool frontend com desenvolvimento rápido e builds de produção otimizados, suportando TypeScript, ESM e HMR. Oferece configuração flexible através de funções condicionais e assíncronas."
----
-
 # Vite Reference
 
 > Vite 8 beta (Rolldown-powered, Oxc transformer). Vite é um build tool frontend com dev server rápido (ESM nativo + HMR) e builds de produção otimizadas.

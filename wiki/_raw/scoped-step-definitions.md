@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como lidar com conflitos de definição de passos em cenários Gherkin ao usar uma ferramenta de automação de testes. Para resolver o problema de múltiplas definições de passo correspondendo ao mesmo passo, é sugerido escopar as definições de passo usando rótulos (tags) associados aos recursos específicos."
----
-
 #### Example
 
 Imagine there are two features *game* and *video-player*, both having a step `I click the PLAY button`:

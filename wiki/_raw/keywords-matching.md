@@ -1,7 +1,3 @@
----
-resumo: "A opção 'matchKeywords' em Playwright-BDD v8 permite que os passos de cenário sejam correspondidos com as definições de etapas apenas se o keyword estiver presente, além da expressão regular da etapa."
----
-
 ## Keywords matching
 
 By default, a keyword of the step definition (e.g. `Given` vs `When` vs `Then`) [is not considered](https://cucumber.io/docs/gherkin/reference/#steps) when matching with scenario steps.

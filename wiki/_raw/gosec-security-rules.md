@@ -1,7 +1,3 @@
----
-resumo: "gosec é uma ferramenta que inspeciona o código-fonte em busca de problemas de segurança, oferecendo a opção de selecionar um subconjunto específico de regras para execução."
----
-
 # gosec
 
 

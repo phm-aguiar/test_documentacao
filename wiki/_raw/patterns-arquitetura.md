@@ -1,7 +1,3 @@
----
-resumo: "O texto apresenta um Decision Tree para escolher o padrão arquitetural adequado, considerando fatores como tamanho do time, estrutura organizacional, independência de deploy, consistência e disponibilidade."
----
-
 # Padrões de Arquitetura para ADR
 
 Referência para o `sdd-generate-plan`. Absorvido de `software-architecture-design` (AI-Agents-public).

@@ -1,7 +1,3 @@
----
-resumo: "O claude Agent tem um sistema de acompanhamento embutido de custo de tokens em USD, calculado por milhão de tokens e atualizado em tempo real para monitorar gastos."
----
-
 # Análise de Custo de Tokens — claude + 42_Framework
 
 ## Descoberta 1: claude Já Tem Cost Tracking Embutido
@@ -53,7 +49,6 @@ A cada chamada LLM:
 `claude config set display.show_cost true` → status bar mostra `~$0.05` por sessão.
 Slash command `/usage` → breakdown detalhado.
 
-base_confidence: 0.5
 
 ## Descoberta 3: AgentOps Complementa com Self-Host Dashboard
 
@@ -73,7 +68,6 @@ AgentOps (https://github.com/AgentOps-AI/agentops) oferece:
 AgentOps usa a biblioteca **tokencost** (`model_prices.json`) como fonte de pricing,
 o claude usa seu próprio sistema com múltiplas fontes (API cost, docs, override).
 
-base_confidence: 0.5
 
 ## Conclusão
 

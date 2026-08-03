@@ -1,7 +1,3 @@
----
-resumo: "O Go Validator é uma ferramenta para geração de arquivos de validador conforme a arquitetura modular do GO, incluindo portas de interface e implementações de validadores específicos. Seguem-se padrões de dois arquivos e uma estrutura definida para as interfaces e implementações."
----
-
 # Go Validator
 
 Generate validator files for GO modular architecture conventions.

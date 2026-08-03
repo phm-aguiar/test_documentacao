@@ -1,7 +1,3 @@
----
-resumo: "O texto discute a implementação de uma estratégia de sumarização em sessões longas no LATTE, onde o contexto é compresso a cada 4 rounds para evitar a saturação. Isso melhora a visão do Lead sobre o progresso das tarefas e reduz o uso desnecessário de LLM calls."
----
-
 # ADR-005: Summarization Strategy — Compressão de contexto em sessões longas
 
 ## Status

@@ -1,7 +1,3 @@
----
-resumo: "O artigo documenta soluções em produção para 6 sistemas de IA agentic, identificando e corrigindo 23 falhas com 4 padrões principais: tool calls malformados, loops infinitos, cascatas de erro e estouro de contexto. As principais contribuições incluem schemas JSON rigorosos, limites de step em código, taxonomia de erros tipada e tracing completo."
----
-
 # Agentic AI in Production: Tool-Calling, Planning, Recovery
 
 > 6 sistemas agentic em produção, 23 falhas depuradas, 4 padrões de falha. O que quebrou e como consertaram — schemas tight, loops com hard limits, recovery tipado, e tracing.
@@ -69,10 +65,3 @@ Sem trace, debugar agente é arqueologia. Com trace: puxa sessão específica, e
 4. **Session tracing**: Estrutura `SessionTrace` com tool calls, tokens, custo e latência por step. Essencial para debugging de produção.
 5. **Idempotency keys**: Adicionar `idempotency_key` automático em toda operação de write. Prevenir duplicatas em retry pós-timeout.
 
-## Relacionado
-
-- references/papers/[[LangGraph-vs-LangChain|LangGraph vs LangChain]] — decision matrix para frameworks
-- [[references/papers/LangGraph-in-Production|LangGraph in Production]] — state pruning, checkpointing, iteration limits
-- references/papers/[[Multi-Agent-Systems-in-Production|Multi-Agent Systems in Production]] — failure propagation, cost explosion, timeout decorator
-- [[references/papers/Building-AI-Agents-Architecture|Building AI Agents Architecture]] — framework choice, model selection, eval infra
-- Feature 005: LATTE Hardening — alvo dos gaps de tool schema e error recovery

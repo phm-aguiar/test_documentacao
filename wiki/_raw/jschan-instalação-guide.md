@@ -1,7 +1,3 @@
----
-resumo: "O guia de instalação descreve passo a passo como configurar e rodar uma instância do jschan em um sistema Debian/Ubuntu, incluindo setup básico, instalação de dependências, configuração de serviços e autenticação no MongoDB."
----
-
 # jschan — Guia de Instalação
 
 > Passo a passo para instalar uma instância jschan do zero em Debian/Ubuntu.
@@ -150,7 +146,3 @@ docker-compose up -d nginx
 | 502 Bad Gateway | jschan backend não está rodando: `pm2 list`, verificar logs |
 | Esqueci senha admin | `npx gulp password` — reseta e imprime nova senha |
 
-## Relacionado
-
-- [[overview|Visão Geral do jschan]]
-- [[operations|Guia de Operações]]

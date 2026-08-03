@@ -1,7 +1,3 @@
----
-resumo: "Multi-Agent AI Systems são necessários quando um único agente não é suficiente para resolver problemas complexos devido a limitações como contexto overflow, bottlenecks sequenciais e conflitos de papéis. Existem três padrões de orquestração: Pipeline (sequencial), Supervisor (coordenador e especialistas) e Parallel Fan-Out (paralelo e mescla). A LATTE aprendeu lições práticas sobre a propagação de falhas, explosão de custos e saturação do contexto do coordenador."
----
-
 # Multi-Agent AI Systems: When One Agent Isn't Enough
 
 > 8 projetos em produção. Quando single agents falham e multi-agent resolve — mas com custos que ninguém documenta.
@@ -80,10 +76,3 @@ Teste antes de splitar: "Can a single agent with all tools and a good system pro
 
 - **Shared memory across long-running sessions**: "We've tried embedding-based retrieval of relevant past context, but choosing what's 'relevant' without knowing the current task is hard." → Nossa wiki experiential memory ataca isso.
 
-## Relacionado
-
-- [[references/papers/LangGraph-vs-LangChain|LangGraph vs LangChain]] — decision matrix
-- [[references/papers/LangGraph-in-Production|LangGraph in Production]] — state pruning, checkpointing
-- [[references/papers/LATTE|LATTE]] — coordination graph (referência principal)
-- [[projects/42_Framework/features/001-latte-coordination|Feature 001]] — alvo dos gaps
-- Feature 005 — implementação dos gaps 1-7

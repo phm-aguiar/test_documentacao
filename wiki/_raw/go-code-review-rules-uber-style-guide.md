@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve as regras do estilo do Uber Go Code Guide, incluindo pontos sobre ponteiros para interfaces e receptores de métodos em Go. As regras promovem a eficiência e consistência no código Go, sugerindo práticas recomendadas que contribuem para um código limpo e manter."
----
-
 # Go Code Review Rules — 59 Regras do Uber Go Style Guide
 
 > [!tldr] Consolidação completa das 59 regras do [Uber Go Style Guide](https://github.com/uber-go/guide) (tradução PT-BR), com exemplos de código Ruim vs Bom. Originalmente criado por [Prashant Varanasi](https://github.com/prashantv) e [Simon Newton](https://github.com/nomis52).

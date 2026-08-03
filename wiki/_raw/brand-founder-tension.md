@@ -1,7 +1,3 @@
----
-resumo: "O texto aborda a importância de avaliar como o fundador de uma empresa é conhecido no mercado, se os clientes compram o fundador ou a organização, e como a marca se comporta quando o fundador não está disponível. Ele discute como o fundador deseja seu próprio brand em 3-5 anos e o que a marca da organização precisa ser capaz de fazer independentemente."
----
-
 ## Raw
 
 <!-- Verbatim quotes. -->

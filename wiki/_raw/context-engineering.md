@@ -1,7 +1,3 @@
----
-resumo: "A Engenharia de Contexto é um método para otimizar a entrada do modelo, focando na compressão da memória, alocação de tokens e uso de cache. Isso resolve problemas como o 'context bloat', custos elevados em ciclos de vida de longa duração e eficiência baixa em consultas, oferecendo técnicas como truncamento ativo e retrieval indexado."
----
-
 # Context Engineering (Engenharia de Contexto)
 
 Distinta da engenharia de prompts (que otimiza *instruções*), a engenharia de contexto

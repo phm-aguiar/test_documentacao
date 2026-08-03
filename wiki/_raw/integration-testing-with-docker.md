@@ -1,13 +1,8 @@
----
-resumo: "O texto descreve o processo de integração do projeto 42_chat usando Docker, abrangendo testes in-memory e end-to-end com PostgreSQL, WebSocket clients e shutdown graciosos. O docker-compose.yml define serviços PostgreSQL e servidor, com dependência condicional para iniciar o servidor apenas quando o banco de dados estiver pronto."
----
-
 # Integration Testing with Docker
 
 How the 42_chat project tests end-to-end flows — from in-memory smoke tests to full server integration with PostgreSQL, WebSocket clients, and graceful shutdown.
 
-base_confidence: 0.5
-lifecycle: draft
+
 
 ## Docker Test Lifecycle
 
@@ -104,8 +99,6 @@ defer func() {
 
 This approach avoids Docker entirely — just needs a running PostgreSQL (local or container). The test binary is built and cleaned up within the test function.
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## WebSocket Testing
 
@@ -306,8 +299,6 @@ func TestWSHandlerMissingToken(t *testing.T) {
 }
 ```
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## Hub Unit Testing (In-Memory)
 
@@ -414,9 +405,6 @@ func TestHubBroadcastConcurrent(t *testing.T) {
 }
 ```
 
-base_confidence: 0.5
-lifecycle: draft
-
 ## Test File Inventory
 
 | File | Type | Dependencies |
@@ -434,9 +422,7 @@ lifecycle: draft
 | `internal/model/model_test.go` | Unit | None |
 | `internal/config/config_test.go` | Unit | None |
 
----
-base_confidence: 0.5
-lifecycle: draft
+
 
 ## Key Principles
 

@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve uma metodologia chamada Token-Sparing Playbook, aplicada a um repositório específico, que utiliza o protocolo LATTE e outras técnicas para otimizar processos de chat e coordenação. A abordagem visa economizar tokens reduzindo contextos desnecessários, usando índices locais para busca de informações na wiki e configurando permissões específicas."
----
-
 # Token-Sparing Playbook — 42 Chat
 
 Destilado de [[context-engineering]] para a pipeline deste repo (SDD + LATTE + wiki).

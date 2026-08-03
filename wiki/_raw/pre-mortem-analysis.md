@@ -1,7 +1,3 @@
----
-resumo: "O pre-mortem é uma técnica que invierte a pergunta, focando em 'o que pode errar' em vez de 'será que funcionará?'. Isso ajuda a superar o viés otimista e aumenta significativamente a identificação correta de falhas."
----
-
 ## Core Principle
 
 A pre-mortem inverts the question. Instead of "Will this work?" ask: **"It's 6 months from now and this has failed. Why?"** This psychological shift bypasses optimism bias by making failure the starting point, not the thing to be argued against.

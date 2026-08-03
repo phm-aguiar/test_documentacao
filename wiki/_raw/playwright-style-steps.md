@@ -1,7 +1,3 @@
----
-resumo: "Playwright-style é uma abordagem para definir passos em testes Playwright que utiliza uma sintaxe semelhante ao Gherkin, suportando padrões Cucumber expressions e permitindo a definição de passos como funções de seta assíncronas."
----
-
 ## Playwright-style steps
 
 Playwright-style allows you to write step definitions like regular Playwright tests.

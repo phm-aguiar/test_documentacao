@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como definir variáveis de ambiente para executar o Cucumber em diferentes ambientes, incluindo terminais e editores/IDEs."
----
-
 ## Terminal
 
 If you are using a terminal to run Cucumber, you should define environment variables in the same terminal.

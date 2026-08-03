@@ -1,7 +1,3 @@
----
-resumo: "O Vite 8 introduziu o Rolldown, um bundler unificado baseado em Rust que substitui esbuild e Rollup. Isso oferece melhorias de performance e um comportamento uniforme entre desenvolvimento e produção."
----
-
 # Rolldown Migration (Vite 8)
 
 Vite 8 substitui esbuild+Rollup pelo Rolldown, um bundler unificado Rust-based.

@@ -1,7 +1,3 @@
----
-resumo: "Cucumber Expressions é uma alternativa intuitiva às Regular Expressions para definir Step Definitions em Cucumber. Permite criar expressões genéricas com parâmetros de saída, como 'I have {int} cucumbers in my belly', que extraem valores e os passam como argumentos para as definições de etapas."
----
-
 ## Cucumber Expressions
 
 Cucumber Expressions is an alternative to [Regular Expressions](https://en.wikipedia.org/wiki/Regular_expression) with a more intuitive syntax.

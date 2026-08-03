@@ -1,7 +1,3 @@
----
-resumo: "O SDD e Go compartilham o valor de priorizar a disciplina sobre a implementação. O SDD usa especificações para eliminar ambiguidade entre stakeholders, enquanto Go usa ferramentas como `gofmt` e `go vet` para eliminar ambiguidade entre desenvolvedores."
----
-
 # SDD × Go
 
 ## The Connection

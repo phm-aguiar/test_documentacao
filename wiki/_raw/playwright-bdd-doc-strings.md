@@ -1,7 +1,3 @@
----
-resumo: "O Playwright-BDD suporta 'doc strings', blocos de texto multi-linha após passos que podem conter conteúdo longo e anotar com um tipo de mídia. O conteúdo da doc string é adicionado como uma string simples aos argumentos de definição do passo."
----
-
 ## Using Doc Strings
 
 Playwright-BDD supports [Gherkin "doc strings"](https://cucumber.io/docs/gherkin/reference/#doc-strings); multi-line blocks that follow a step and contain long text content, which may be annotated with a media type.

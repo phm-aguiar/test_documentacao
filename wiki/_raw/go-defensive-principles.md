@@ -1,7 +1,3 @@
----
-resumo: "O texto aborda princípios defensivos em programação, destacando a importância de revisar códigos em API boundaries na ordem correta e garantir que interfaces sejam implementadas corretamente. Além disso, sugere copiar slices e maps nas fronteiras da API para evitar modificações indesejadas e usar `defer` para limpeza de recursos."
----
-
 # Go Defensive Programming Patterns
 
 ## Defensive Checklist Priority

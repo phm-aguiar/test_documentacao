@@ -1,7 +1,3 @@
----
-resumo: "O TDD Anti-Patterns aborda problemas como testes sem asserções reais e configuração excessiva, sugerindo práticas melhores para garantir que os testes sejam confiáveis e eficientes."
----
-
 # TDD Anti-Patterns — Catálogo de Referência
 
 ### 1. The Liar (O Mentiroso) — Testes sem Asserções Reais

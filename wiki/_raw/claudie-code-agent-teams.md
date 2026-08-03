@@ -1,7 +1,3 @@
----
-resumo: "Claude Code — Agent Teams é um recurso experimental que permite a criação de equipes de agentes para trabalhos complexos que requerem discussão e colaboração. Ele oferece uma abordagem mais coletiva em comparação com os subagentes."
----
-
 # Claude Code — Agent Teams
 
 > Documentação canônica Claude Code v2.1.178+ sobre equipes de agentes. Cobre ativação, modos de exibição, controle de tarefas, hooks e arquitetura. Fonte: https://code.claude.com/docs/llms.txt (página "Orquestre equipes de sessões Claude Code").

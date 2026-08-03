@@ -1,7 +1,3 @@
----
-resumo: "Este texto discute 4 regras de gerenciamento de ativos (asset handling) para React + Vite, com foco em otimização de imagens. As estratégias incluem otimização de peso, lazy loading, uso de formatos modernos e componentes reutilizáveis."
----
-
 # React + Vite Asset Handling
 
 4 regras de asset handling para React + Vite. Todas com impacto **HIGH**.

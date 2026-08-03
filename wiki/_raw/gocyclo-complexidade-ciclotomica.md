@@ -1,7 +1,3 @@
----
-resumo: "gocyclo é uma ferramenta em Go que calcula a complexidade ciclomática de funções em código-fonte Go. A complexidade ciclomática indica o número de caminhos possíveis através do código, e uma alta complexidade sugere a necessidade de mais casos de teste e potencialmente dificuldade na compreensão."
----
-
 # gocyclo
 
 > [!tldr] Calculates [cyclomatic complexities](https://en.wikipedia.org/wiki/Cyclomatic_complexity) of functions in Go source code. Higher complexity = more test cases needed, potentially harder to understand.

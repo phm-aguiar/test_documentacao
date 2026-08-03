@@ -1,7 +1,3 @@
----
-resumo: "Playwright-BDD suporta dois métodos de autenticação: estático e dinâmico. O método estático usa uma conta compartilhada que é autenticada uma vez antes do início dos testes através de um projeto de configuração separado, enquanto o método dinâmico realiza a autenticação dentro das etapas BDD."
----
-
 ## Authentication
 
 Playwright-BDD supports two approaches to authentication that match the two main patterns in [Playwright's auth documentation](https://playwright.dev/docs/auth):
@@ -93,10 +89,7 @@ export const { Given, When, Then } = createBdd(test);
 
 > See the full working example: [examples/auth](https://github.com/vitalets/playwright-bdd/tree/main/examples/auth)
 
----
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
+
 
 ## Dynamic authentication in steps
 

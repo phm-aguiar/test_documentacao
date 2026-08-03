@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve dois linters (testpackage e thelper) para Go, que auxiliam na criação de testes de forma mais consistente e correta. O testpackage garante a separação dos pacotes de teste em um arquivo '_test.go' separado, enquanto o thelper verifica se os helpers de teste utilizam adequadamente o método t.Helper()."
----
-
 # varnamelen
 
 ## testpackage

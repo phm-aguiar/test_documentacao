@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve uma estrutura para analisar e sintetizar a voz e o tom de um brand, incluindo exemplos de copy que os fundadores admiram ou desadmiram, termos a serem usados e evitados pelo brand, como ele deve se expressar em diferentes tipos de conteúdo e quais são declarações frequentes do brand."
----
-
 ## Raw
 
 <!-- Verbatim quotes and examples from the interview.

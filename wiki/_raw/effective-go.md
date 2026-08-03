@@ -1,7 +1,3 @@
----
-resumo: "O documento 'Effective Go' é uma guia oficial sobre como escrever código em Go de forma eficaz, usando formatação automática e regras claras para nomes de pacotes e funções. O foco está em praticidades que facilitam a leitura e manutenção do código."
----
-
 # Effective Go
 
 > [!tldr] Documento canônico da linguagem Go. Escrito originalmente para Go 1.0 (2009), não cobre generics, módulos ou bibliotecas recentes. Para mudanças, veja [release notes](https://go.dev/doc/devel/release).

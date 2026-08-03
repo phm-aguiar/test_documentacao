@@ -1,7 +1,3 @@
----
-resumo: "O texto apresenta exemplos completos de uso do JSON Canvas, um formato para representar diagramas e organogramas. Os exemplos incluem diagramas simples com texto e conexões, bem como painéis de projeto organizados em grupos."
----
-
 # JSON Canvas Complete Examples
 
 ## Simple Canvas with Text and Connections

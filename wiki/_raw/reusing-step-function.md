@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como criar passos em cucumber-style usando a função `.call()` para acessar o contexto global (`World`) e invocar funções de maneira assíncrona."
----
-
 #### Passing World
 
 For **cucumber-style steps**, you should invoke the step function via `.call()` to pass the actual World:

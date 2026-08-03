@@ -1,7 +1,3 @@
----
-resumo: "O Cucumber suporta múltiplos idiomas para features, que podem ser definidos globalmente na configuração ou localmente em cada arquivo de feature usando a diretiva `# language`."
----
-
 ## Localization
 
 You can write features in any of the [Cucumber supported languages](https://cucumber.io/docs/gherkin/languages/). The language can be set globally in the configuration:

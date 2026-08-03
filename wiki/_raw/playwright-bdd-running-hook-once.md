@@ -1,10 +1,3 @@
----
-resumo: "O texto explica como usar o `global-cache/playwright` para executar código em hooks apenas uma vez por conjunto de trabalhadores, ao invés de cada trabalho individualmente. Isso pode ser útil para evitar a execução desnecessária de operações caras como preenchimento de banco de dados em tests paralelos."
----
-
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 `BeforeAll` / `AfterAll` run **once per worker**, not once for the entire test run. This may not be what you want. For example, if you populate a database with test data, there's no need to repopulate it in every worker:
 

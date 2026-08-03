@@ -1,7 +1,3 @@
----
-resumo: "O Go Logging enfatiza que os logs devem ser úteis para operadores em produção, não desenvolvedores. Sugere o uso de loggin estruturado com pares chave-valor e nomes de chaves em snake_case para diagnóstico eficiente."
----
-
 # Go Logging
 
 ## Core Principle

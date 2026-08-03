@@ -1,7 +1,3 @@
----
-resumo: "O texto explica os três estilos de escrita de passos (Given, When, Then) em Playwright-BDD: Playwright-style, Cucumber-style e Decorators. Cada estilo tem suas características e recomendações para uso."
----
-
 ## Writing steps
 
 **Step definitions** are registered with `Given()`, `When()`, `Then()` functions and contain actual implementation of steps.

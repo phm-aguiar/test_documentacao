@@ -1,7 +1,3 @@
----
-resumo: "Este guia explica como usar o framework SDD para transformar uma ideia de projeto em código. Começa com a inicialização do repositório e continua com um brainstorm inicial para a primeira feature."
----
-
 # Onboarding — Começando com o Framework SDD
 
 > Você tem uma ideia de projeto e quer usar o framework SDD pra transformá-la em código.
@@ -159,14 +155,3 @@ sdd-validate
 4. **Vault é memória:** Tudo que você decide fica registrado no `wiki/`. Não precisa lembrar
 5. **Constitution é lei:** Leia `constitution.md` antes de qualquer decisão arquitetural
 
-## Relacionado
-
-- sdd toolkit — Pipeline SDD (brainstorm → plan → tasks)
-- [[concepts/sdd|SDD]] — Metodologia Spec-Driven Development
-- brain toolkit — Wiki como memória de longo prazo
-- [[concepts/sdd-workflow|SDD Workflow]] — Exemplo real de pipeline
-
-- [[concepts/sdd-workflow|SDD Workflow]] — Pipeline completo explicado em detalhes
-- [[concepts/sdd|SDD]] — Regras que governam o framework
-- [[concepts/sdd|SDD]] — Tecnologias homologadas
-- [[projects/42_chat/features/feature-006-agent-dev|Feature 006]] — Exemplo real de feature implementada

@@ -1,7 +1,3 @@
----
-resumo: "O guia de revisão de código Go fornece uma lista de verificações estruturadas para garantir que o código esteja de acordo com as boas práticas e padrões da linguagem, incluindo formatação, comentários e convenções de nomenclatura."
----
-
 # Go Code Review Checklist
 
 ## Review Procedure

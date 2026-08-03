@@ -1,7 +1,3 @@
----
-resumo: "O 'sloglint' é um linter para o pacote 'go-simpler/slog', que verifica se os logs estão sendo usados corretamente, incluindo a verificação de erros de banco de dados e regras sobre como usar chaves/valores versus atributos nos logs."
----
-
 # sloglint
 
 ## rowserrcheck

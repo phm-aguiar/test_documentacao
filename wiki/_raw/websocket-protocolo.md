@@ -1,7 +1,3 @@
----
-resumo: "WebSocket é um protocolo de comunicação full-duplex sobre TCP que permite troca de mensagens em tempo real entre cliente e servidor, sendo usado no projeto 42 Chat para uma conexão estabelecida via upgrade HTTP e mantida com ping/pong keepalive."
----
-
 # WebSocket (Protocolo)
 
 ## Definição
@@ -64,13 +60,3 @@ Todas as mensagens são **JSON** codificadas como [`WSMessage`](message.md). O t
 | `internal/ws/handler.go` | Upgrade, upgrader, keepalive constants |
 | `internal/ws/hub.go` | Broadcast e gerenciamento de conexões |
 
-## Relacionado
-
-- [[hub]] — Gerencia as conexões WebSocket
-- [[client]] — Representação de uma conexão WebSocket ativa
-- [[message]] — Payload JSON trafegado no protocolo
-- [[jwt]] — Autenticação antes do upgrade
-- [[chi]] — Roteador HTTP que expõe o endpoint `/ws`
-- [[oauth2]] — Auth pré-upgrade
-- [[user]] — Identidade do Client
-- synthesis/[[websocket×chi|WebSocket × Chi]] — Síntese de como o roteador e o hub se integram

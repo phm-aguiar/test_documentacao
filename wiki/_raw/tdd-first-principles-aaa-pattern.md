@@ -1,7 +1,3 @@
----
-resumo: "O TDD FIRST é um conjunto de princípios (F - Rápido, I - Independente, S - Repetível, T - Independente dos Ambientes) que guiam a escrita de testes unitários eficazes em desenvolvimento ágil. O AAA Pattern (Arrange - Configurar, Act - Executar, Assert - Verificar) é uma estrutura recomendada para organizar os testes, garantindo que eles sejam claros e fáceis de entender e manter."
----
-
 # TDD FIRST Principles & AAA Pattern
 
 ## Princípios FIRST

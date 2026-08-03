@@ -1,7 +1,3 @@
----
-resumo: "MDX é uma linguagem que combina markdown com JSX, permitindo a criação de conteúdo dinâmico e interativo em formatos de texto simples."
----
-
 # What is MDX?
 
 > MDX allows you to use JSX in your markdown content. You can import components,
@@ -70,9 +66,3 @@ Markdown inline funciona dentro de JSX se texto e tags estão na mesma linha.
 Markdown blocks **não** funcionam se o par de tags abre/fecha em linhas
 diferentes de blocos distintos.
 
-## Relacionado
-
-- Getting Started com MDX
-- [[references/mdx/using-mdx|Usando MDX]]
-- [[references/mdx/extending-mdx|Estendendo MDX]]
-- [[references/mdx/troubleshooting-mdx|Troubleshooting MDX]]

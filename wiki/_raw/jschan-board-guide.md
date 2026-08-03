@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve como gerenciar boards no sistema jschan, incluindo operações como criar, listar, editar e deletar. Também explica o schema de dados do board e as URIs reservadas que não podem ser usadas como nome de board."
----
-
 # jschan — Guia de Operações
 
 > Como gerenciar boards jschan: criar, listar, editar, deletar.
@@ -216,7 +212,3 @@ A skill também aceita env vars: `MONGO_URL` e `MONGO_DB`.
 | Pink | `pink.css` | Rosa |
 | Vapor | `vapor.css` | Vaporwave |
 
-## Relacionado
-
-- [[overview|Visão Geral do jschan]]
-- [[installation|Guia de Instalação]]

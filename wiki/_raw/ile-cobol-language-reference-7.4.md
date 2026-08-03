@@ -1,7 +1,3 @@
----
-resumo: "O conceito principal descreve o uso de cláusulas no COBOL para indicar bytes implícitos de preenchimento (FILLER) ou definição de tipos de dados, como BINARY, DISPLAY e ALPHANUMERIC."
----
-
 #
 
 ```cobol

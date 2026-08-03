@@ -1,7 +1,3 @@
----
-resumo: "JUnit 5 permite executar cenarios do Cucumber em paralelo através da plataforma JUnit. JUnit 4 permite a execução em paralelo, mas limita as rodadas de cenários dentro de um arquivo .feature."
----
-
 ## JUnit 5
 
 Cucumber Scenarios can be executed in parallel using the **JUnit Platform**.

@@ -1,7 +1,3 @@
----
-resumo: "O Microsoft Graph Chat & Channel API Reference Hub fornece referências consolidadas para operações de chat e canais do Teams, incluindo criação, leitura, atualização e exclusão de chats e canais. O foco está nos recursos chatMessage, conversationMember e Apps/Tabs."
----
-
 # Microsoft Graph — Chat & Channel API Reference Hub
 
 ## Purpose

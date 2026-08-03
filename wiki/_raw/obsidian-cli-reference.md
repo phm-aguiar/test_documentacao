@@ -1,7 +1,3 @@
----
-resumo: "O Obsidian CLI é uma interface de linha de comando que permite controlar o Obsidian a partir do terminal para scripting, automação e integração com ferramentas externas. Ele requer um instalador do Obsidian 1.12+ com a CLI ativada nas configurações."
----
-
 # Obsidian CLI
 
 Command-line interface to control Obsidian from your terminal for scripting, automation, and integration with external tools. Requires Obsidian 1.12+ installer with CLI enabled in Settings → General.

@@ -1,7 +1,3 @@
----
-resumo: "`gocuke` é uma biblioteca de testes BDD baseada em Gherkin para Go, oferecendo integração estreita com `*testing.T`, suporte a contextos entre passos usando suites para maior segurança de tipo, detecção automática de definições de passo, teste baseado em propriedades via `rapid`, wrapper amigável para tabelas de dados, suporte a inteiros e decimais grandes e execução de testes em paralelo por padrão."
----
-
 ## gocuke 🥒
 
 `gocuke` is a Gherkin-based BDD testing library for golang.

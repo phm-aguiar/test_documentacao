@@ -1,7 +1,3 @@
----
-resumo: "O fluxo Obsidian é um subsistema integrado ao ciclo de vida do framework SDD, orquestrado pelo agente principal para capturar e processar informações na wiki, desde a brainstorming até a atualização da página no repositório."
----
-
 # Fluxo Obsidian — Integração com o Framework
 
 > O vault Obsidian não é um sistema à parte — é um **subsistema integrado** ao ciclo
@@ -234,15 +230,3 @@ o vault wiki como memória experiencial do framework:
 > Consulte a [Feature 002](../projects/42_chat/features/feature-002-sdd-templates.md)
 > para os requisitos completos e critérios de aceitação.
 
-## Relacionado
-
-- brain toolkit — Implementa este fluxo
-- sdd toolkit — Pipeline que aciona a wiki
-- [[concepts/wiki-model|Wiki Model]] — O modelo de 3 camadas
-- [[concepts/vault-taxonomy|Vault Taxonomy]] — Estrutura do vault
-
-- [[concepts/wiki-model|Wiki Model]] — Por que adotamos esse modelo
-- [[concepts/sdd|SDD]] — Regra do vault fiel (portão #4)
-- [[concepts/sdd-workflow|SDD Workflow]] — Onde o wiki se encaixa
-- [[concepts/onboarding|Onboarding]] — Setup inicial do vault
-- [[journal/2026-06-14-readfile-truncation-pitfall|Pitfall: read_file truncation]] — Bug conhecido com read_file paginado

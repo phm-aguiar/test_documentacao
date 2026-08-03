@@ -1,7 +1,3 @@
----
-resumo: "A instalação do `golangci-lint` é recomendada para ambientes de CI, com ênfase na reproducibilidade. Existem opções específicas como o GitHub Action e a integração com GitLab CI."
----
-
 ## Table of Contents
 
 ## CI installation

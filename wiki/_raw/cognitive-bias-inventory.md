@@ -1,7 +1,3 @@
----
-resumo: "O texto explica que os vieses cognitivos não são acusações, mas padrões de raciocínio humanos que distorcem sistemáticamente as decisões. O papel do 'Fool' é alertar sobre a possibilidade de um viesse influenciando uma decisão, sem responsabilizá-lo. Os vieses devem ser apresentados como tendências comuns em certos tipos de decisões e sugestões para mitigá-los."
----
-
 ## Core Principle
 
 Cognitive biases are not accusations — they are patterns in human reasoning that systematically distort judgment. The Fool's job is to flag when a bias may be influencing a decision, not to shame the user. Frame bias findings as: "This pattern is common in this type of decision, and here's how it might be affecting your reasoning."

@@ -1,7 +1,3 @@
----
-resumo: "O Spec-Driven Development é uma abordagem de engenharia de software focada em especificações executáveis que permitem orquestrar LLMs com contexto rígido e validação, promovendo um desenvolvimento mais eficiente e seguro."
----
-
 # Spec-Driven Development — Série DSA Academy
 
 > Série de 5 artigos da Equipe DSA (Data Science Academy) explorando o
@@ -15,8 +11,6 @@ resumo: "O Spec-Driven Development é uma abordagem de engenharia de software fo
 - **Parte 3** — O Ecossistema de Ferramentas: Spec Kit, Tessl, Claude Code e skills.md
 - **Parte 4** — A Arquitetura Agêntica: Orquestrando LLMs com Contexto Rígido e Validação
 - **Parte 5** — O Futuro do Desenvolvimento: A Redefinição do Papel do Engenheiro de Software
-
-base_confidence: 0.5
 
 ## Parte 2 — Anatomia de Uma Especificação Executável
 
@@ -74,13 +68,5 @@ Pedido vago: "Crie uma app de lista de tarefas"
 3. **Validação e congelamento**: SPEC.md revisado e aprovado serve como input
    imutável para a fase de planejamento
 
----
-base_confidence: 0.5
 
-## Relacionado
 
-- [[concepts/sdd|Spec-Driven Development (conceito)]]
-- [[concepts/sdd-workflow|Fluxo de Trabalho SDD]]
-- [[sdd-brainstorm]]|SDD Brainstorm]]
-- sdd-generate-plan|SDD Generate Plan]]
-- sdd-generate-tasks|SDD Generate Tasks]]

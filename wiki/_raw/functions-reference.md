@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve uma referência de funções, incluindo funções globais para manipulação de data e tempo, condicionais e conversões de tipos, além de funções específicas para lidar com qualquer tipo de dado, elementos HTML e objetos de arquivo."
----
-
 # Functions Reference
 
 ## Global Functions

@@ -1,7 +1,3 @@
----
-resumo: "Playwright-BDD é uma camada de integração entre Cucumber e o Playwright da Microsoft, permitindo a execução de testes BDD em navegadores. Juntos, eles abrangem o ciclo completo do BDD, com Cucumber focando no 'porquê' das especificações e Playwright-BDD no 'como' de sua execução."
----
-
 # Playwright-BDD × Cucumber
 
 ## The Connection

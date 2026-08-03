@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve configurações de linting para a análise de grupos de expressões e detecção de uso incorreto de interfaces em código. As regras incluem exigências para declarações de constantes, importações e variáveis serem agrupadas ou únicas."
----
-
 # revive
 
 ## grouper

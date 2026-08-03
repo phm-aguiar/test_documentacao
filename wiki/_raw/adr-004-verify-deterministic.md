@@ -1,7 +1,3 @@
----
-resumo: "A decisão implementa uma abordagem híbrida para a validação de outputs dos agentes, iniciando com verificações determinísticas estruturais e, em caso de falhas, recorrendo ao LLM como fallback. Este método visa minimizar falsos positivos e negativos enquanto mantém a eficiência das verificações rápidas."
----
-
 # ADR-004: Verify Deterministic — Validação determinística de outputs de agentes
 
 ## Status

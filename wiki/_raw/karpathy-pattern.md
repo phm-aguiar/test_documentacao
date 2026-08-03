@@ -1,7 +1,3 @@
----
-resumo: "O Karpathy's LLM Wiki Pattern utiliza um sistema de wiki persistente e composto para armazenar conhecimento, enquanto os usuários curam fontes e formulam perguntas. Diferentemente do RAG, que redescobre informações em cada consulta, este método mantém o conhecimento compilado uma vez, resultando em consultas mais rápidas e precisas."
----
-
 # Karpathy's LLM Wiki Pattern — Original Reference
 
 Source: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f

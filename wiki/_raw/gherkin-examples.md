@@ -1,12 +1,6 @@
----
-resumo: "O texto apresenta exemplos de arquivos `.feature` em Gherkin para um cenário de busca de produtos, incluindo funcionalidades como busca por nome do produto, categoria, tratamento de resultados sem correspondência e refinamento dos resultados."
----
-
 # Exemplos de Gherkin — Referência Completa
 
 > Exemplos reais e bem escritos de arquivos `.feature` em Gherkin, prontos para usar como templates ou consulta rápida.
-
-base_confidence: 0.5
 
 ## Product Search
 
@@ -57,8 +51,6 @@ Feature: Product Search
 - Organização com `Rule` para agrupar cenários por comportamento
 - Cobertura de fluxo feliz, borda (sem resultados) e refinamento
 
-base_confidence: 0.5
-
 ## User Login
 
 ```gherkin
@@ -93,7 +85,6 @@ Feature: User Login
 - Cobertura de sucesso, falha de senha e bloqueio por tentativas
 - Descrição textual do propósito da *feature*
 
-base_confidence: 0.5
 
 ## Password Validation
 
@@ -119,7 +110,6 @@ Feature: Password Validation
 - Dados significativos que ilustram diferentes níveis de força de senha
 - Cenário único que testa todas as variações de validação
 
-base_confidence: 0.5
 
 ## Comparações Lado a Lado
 
@@ -142,7 +132,6 @@ base_confidence: 0.5
 - Cenário mais legível para stakeholders não-técnicos
 - Cenário mais resiliente a mudanças de interface
 
-base_confidence: 0.5
 
 ### Focused vs Multiple Behaviors
 
@@ -166,8 +155,6 @@ base_confidence: 0.5
 - Cenários são independentes e reutilizáveis
 - Legibilidade e manutenção significativamente melhores
 
-base_confidence: 0.5
-
 ## Boas Práticas Resumidas
 
 | Prática | Recomendação |
@@ -181,8 +168,6 @@ base_confidence: 0.5
 | **Dados comuns** | Use `Background` para configurar estado invariável |
 | **Cenários parametrizados** | Use `Scenario Outline` com `Examples` para variações |
 
----
-base_confidence: 0.5
 
 *Fonte: `wiki/_raw/qa/gherkin-examples/Examples real-world examples gherkin.md` (fonte bruta já ingerida)*
 

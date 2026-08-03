@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve funções para configurar e simplificar o BDD em projetos Playwright, incluindo definição de configurações BDD personalizadas e a criação de relatórios em formatos Cucumber."
----
-
 ## API
 
 ### defineBddConfig

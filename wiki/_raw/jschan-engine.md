@@ -1,7 +1,3 @@
----
-resumo: "jschan é uma engine de imageboard anônima open-source que usa Node.js, MongoDB, Redis e Nginx. Oferece funcionalidades como criação de boards, upload múltiplos arquivos, captchas, autenticação 2FA e suporte a várias redes anônimas."
----
-
 # jschan — Anonymous Imageboard Engine
 
 > Engine de imageboard anônimo open-source. Stack Node.js + MongoDB + Redis + Nginx.
@@ -86,7 +82,3 @@ A coleção `Boards` é a principal para criação de fóruns:
 - [jschan-api-go](https://gitgud.io/fatchan/jschan-api-go) — Client Golang para API
 - [jschan-antispam](https://gitgud.io/jschan-antispam/) — Projetos antispam
 
-## Relacionado
-
-- [[installation|Guia de Instalação]]
-- [[operations|Guia de Operações]]

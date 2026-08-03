@@ -1,7 +1,3 @@
----
-resumo: "Este texto apresenta um guia estruturado para identificar o perfil do cliente ideal, incluindo detalhes como função, organizações de diferentes tamanhos, situação que levanta a necessidade de ajuda, dor primária e resultado desejado. Também aborda questões de psicografia e definição de nicho para ajudar na posicionamento e marketing efetivo."
----
-
 ## Raw
 
 <!-- Verbatim quotes and examples. -->

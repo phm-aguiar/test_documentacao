@@ -1,7 +1,3 @@
----
-resumo: "Goroutines em Go devem ter um mecanismo de parada claro e a capacidade de sincronização deve estar limitada ao escopo da função. Evite goroutines no bloco init() e use métodos de ciclo de vida para gerenciar suas vidas."
----
-
 # Go Concurrency
 
 ## Goroutine Lifetimes

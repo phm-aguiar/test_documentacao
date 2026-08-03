@@ -1,7 +1,3 @@
----
-resumo: "Este texto aborda práticas de declaração e inicialização em Go, incluindo agrupamento de declarações relacionadas, limitação do escopo das variáveis, formatação de literais compostos, uso de literais de string bruta e evitar sombreamento de nomes de identificadores internos."
----
-
 # Go Declarations and Initialization
 
 ## Group Similar Declarations

@@ -1,7 +1,3 @@
----
-resumo: "O texto fornece um guia de integração do MDX (Markdown com JSX) em diferentes bundlers e JSX runtimes, incluindo esbuild, Rollup, webpack, Node.js e editores suportados. Também aborda tipagem e integrações específicas para Vite."
----
-
 # Getting Started com MDX
 
 > Guia de integração do MDX no seu projeto com bundler e JSX runtime.
@@ -73,9 +69,3 @@ const nextConfig = withMdx({pageExtensions: ['md', 'mdx', 'tsx', 'ts', 'jsx', 'j
 MDX é uma linguagem de programação. Não deixe pessoas aleatórias da internet
 escreverem MDX. Use `<iframe>` com `sandbox`, Docker ou `vm2` para Node.js.
 
-## Relacionado
-
-- [[references/mdx/what-is-mdx|O que é MDX?]]
-- [[references/mdx/using-mdx|Usando MDX]]
-- [[references/mdx/extending-mdx|Estendendo MDX]]
-- references/mdx/[[troubleshooting-mdx|Troubleshooting MDX]]

@@ -1,7 +1,3 @@
----
-resumo: "Este texto discute estratégias de tratamento de erros em Go, incluindo como escolher o método de envolvimento de erro com base na localização do código e no contexto necessário para o chamador. Também aborda como lidar com erros, decidir entre ignorá-los, retorná-los ou registrar fatalmente/paniciar."
----
-
 # Go Error Handling
 
 

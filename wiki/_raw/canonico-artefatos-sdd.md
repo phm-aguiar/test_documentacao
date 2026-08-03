@@ -1,7 +1,3 @@
----
-resumo: "Este documento descreve a estrutura canônica dos artefatos SDD (Software Development Documentation), incluindo o formato alvo para especificações funcionais e planos arquitetURAis. A Estrutura é baseada em Padrões de Linguagem Natural (BDD) e define um contrato de comportamento, focando no 'O que' e no 'Por quê', além de limites não-funcionais."
----
-
 # Estrutura Canônica dos Artefatos SDD
 
 > Extraído de `specs/features/002-sdd-templates/spec.md`. Atualizado com regras de atomicidade.

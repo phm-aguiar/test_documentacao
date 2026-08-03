@@ -1,7 +1,3 @@
----
-resumo: "O Go Enum é um padrão para criar enumerações tipadas em Go seguindo a arquitetura modular do GO, incluindo constantes de domínio com validação e tipos de enumeração validados."
----
-
 # Go Enum
 
 Generate type-safe Go enums following GO modular architecture conventions.

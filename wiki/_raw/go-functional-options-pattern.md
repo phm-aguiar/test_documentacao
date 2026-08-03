@@ -1,7 +1,3 @@
----
-resumo: "O padrão Functional Options permite configurar objetos de forma flexível, aceitando uma variável de opções que são aplicadas no construtor. Isso é útil para APIs com muitos argumentos opcionais e quando se deseja manter uma interface limpa do chamador."
----
-
 # Functional Options Pattern
 
 Functional options is a pattern where you declare an opaque `Option` type that records information in an internal struct. The constructor accepts a variadic number of these options and applies them to configure the result.

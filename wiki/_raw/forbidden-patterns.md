@@ -1,7 +1,3 @@
----
-resumo: "Este documento descreve regras para mensagens de commit em projetos git, incluindo tipos de commits, nomes genéricos, atribuição a ferramentas e formatos específicos. O objetivo é manter uma nomenclatura consistente e informativa."
----
-
 # Padrões Proibidos em Commits
 
 Referência para o `git-conventional-commit`. Absorvido de `dev-git-commit-message` (AI-Agents-public).

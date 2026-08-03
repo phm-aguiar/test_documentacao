@@ -1,7 +1,3 @@
----
-resumo: "O texto compara LangChain (LCEL) e LangGraph em termos de suas vantagens e desvantagens para diferentes cenários de produção. Ele apresenta uma matriz de decisão que ajuda a determinar qual framework é mais adequado com base na situação específica. O LATTE, um exemplo de um loop personalizado, é destacado como o melhor choice para situações que exigem fine-grained observabilidade e tratamento explícito de erros."
----
-
 # LangGraph vs LangChain in Production
 
 > 12 projetos. 4 rewrites. O que quebrou, o que LangGraph resolve, e quando custom loop é melhor que ambos.
@@ -52,10 +48,3 @@ Mas o paper é claro: *"Only migrate if the current system is actively causing p
 - "Design the TypedDict before writing any node code — saves a day of rework."
 - "Testing the full graph is tedious. Write node-level unit tests + 2-3 integration tests."
 
-## Relacionado
-
-- [[references/papers/Multi-Agent-Systems-in-Production|Multi-Agent in Production]] — orquestração
-- [[references/papers/LangGraph-in-Production|LangGraph in Production]] — checkpointing, state pruning
-- [[references/papers/LATTE|LATTE]] — coordination graph (nossa implementação)
-- [[projects/42_Framework/features/001-latte-coordination|Feature 001]] — LATTE custom loop
-- Feature 005 — hardening do LATTE

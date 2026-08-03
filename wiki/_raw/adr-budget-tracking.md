@@ -1,7 +1,3 @@
----
-resumo: "A implementação de budget tracking no estado do Coordenamento Graph permite controlar efetivamente os custos por sessão em sistemas multi-agente, previnindo loops de execução indesejados e melhorando a visibilidade dos gastos."
----
-
 # ADR-001: Budget Tracking — Limites de custo por sessão multi-agente
 
 ## Status

@@ -1,7 +1,3 @@
----
-resumo: "Go Interfaces and Composition: Interfaces define a set of methods that a type must implement to be considered compatible. Composition is used to build complex behavior from simpler components, promoting code reusability and decoupling."
----
-
 # Go Interfaces and Composition
 
 

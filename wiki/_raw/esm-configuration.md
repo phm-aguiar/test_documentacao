@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como configurar e executar projetos em modo ECMAScript Modules (ESM) usando Playwright-BDD e Playwright, destacando a necessidade de configurações específicas em `package.json` e `tsconfig.json`, além de fornecer exemplos práticos."
----
-
 ## ESM
 
 Your project runs in [ESM](https://nodejs.org/api/esm.html) if:

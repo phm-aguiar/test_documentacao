@@ -1,7 +1,3 @@
----
-resumo: "Este texto descreve o formato de dados usado pelo Claude para armazenar e processar memórias e sessões, incluindo detalhes sobre como as memórias são estruturadas em arquivos Markdown ou JSON, e como as sessões são registradas em arquivos JSONL."
----
-
 # claude Agent — Data Format Reference
 
 Field-level notes for parsing `~/.claude/` artifacts during wiki ingest.
@@ -18,13 +14,6 @@ Each file is one discrete memory the agent persisted.
 
 Optional YAML frontmatter, then prose body:
 
-```markdown
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-When using `asyncio.gather` with return_exceptions=True, failed tasks return the exception
-object rather than raising — check `isinstance(result, Exception)` on each item.
-```
 
 Fields of interest:
 - `tags` — maps directly to wiki tags; normalize to kebab-case

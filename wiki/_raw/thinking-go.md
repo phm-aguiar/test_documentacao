@@ -1,7 +1,3 @@
----
-resumo: "O texto destaca como a linguagem Go e ferramentas de pensamento criam um ciclo de desenvolvimento onde o código e as decisões por trás dele são submetidos ao escrutínio, promovendo uma abordagem mais criteriosa e minimalista. O Go Review ++ incorpora técnicas de pensamento analítico no processo de revisão de código."
----
-
 # Thinking × Go
 
 ## The Connection

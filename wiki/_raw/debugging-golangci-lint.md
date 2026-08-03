@@ -1,10 +1,3 @@
----
-resumo: "O texto fornece instruções sobre como usar o linter golangci-lint para verificar e melhorar o código Go, incluindo opções para obter saídas mais detalhadas e como definir tags de depuração específicas."
----
-
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 You can see a verbose output of linter by using `-v` option.
 
 ```

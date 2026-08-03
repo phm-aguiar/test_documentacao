@@ -1,7 +1,3 @@
----
-resumo: "O artigo descreve os padrões de produção para agentes stateful usando LangGraph, incluindo StateGraph, checkpointing, human-in-the-loop e state pruning, baseado em 6 agentes em uso. O texto destaca lições práticas aprendidas na implementação."
----
-
 # LangGraph in Production
 
 > Padrões de produção para agentes stateful: StateGraph, checkpointing, human-in-the-loop e state pruning. 6 agentes em produção, lições reais.
@@ -44,12 +40,3 @@ Artigo de engenharia do Kalvium Labs documentando 6 agentes LangGraph em produç
 
 Adiado — consolidar features 001+002 primeiro com feature real (003 de domínio), depois avaliar checkpointing/force-finalize como patches na 001.
 
-## Relacionado
-
-- [[references/papers/LATTE|LATTE]] — coordination graph dinâmico (referência principal)
-- [[references/papers/A-MapReduce|A-MapReduce]] — memória experiencial e feedback loop
-- [[projects/42_Framework/features/001-latte-coordination|Feature 001]] — LATTE implementado
-- [[projects/42_Framework/features/002-experiential-memory|Feature 002]] — Wiki Experiential Memory
-- [[concepts/sdd-workflow|SDD Workflow]] — pipeline com agentes stateful
-- [[concepts/sdd|SDD]] — metodologia base
-- agent-run — runtime alvo para checkpointing

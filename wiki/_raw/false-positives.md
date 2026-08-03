@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como lidar com falsos positivos em ferramentas de linting, destacando a importância da configuração correta dos linters e oferecendo métodos para excluir ou ignorar problemas específicos."
----
-
 ## Table of Contents
 
 False positives are inevitable, but we did our best to reduce their count. For example, we have a default enabled set of [exclude patterns](https://golangci.github.io/legacy-v1-doc/usage/configuration#command-line-options).

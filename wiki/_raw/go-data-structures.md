@@ -1,7 +1,3 @@
----
-resumo: "O texto discute estruturas de dados em Go, com foco nos slices. Explora como usar a função append para adicionar elementos e como criar e gerenciar slices bidimensionais. Também aborda a declaração de slices vazios e a importância do uso de nil slices ao lidar com interfaces."
----
-
 # Go Data Structures
 
 ## Slices

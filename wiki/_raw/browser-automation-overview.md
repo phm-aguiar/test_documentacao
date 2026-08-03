@@ -1,7 +1,3 @@
----
-resumo: "Selenium WebDriver é uma ferramenta de automação de testes web que oferece uma interface de programação mais simples e concisa, especialmente para páginas web dinâmicas. Ele suporta vários idiomas de programação e pode ser usado em testes UI através de frameworks como Cucumber."
----
-
 ## Selenium WebDriver
 
 WebDriver is designed to provide a simpler, more concise programming interface than some other tools. Selenium WebDriver better supports dynamic web pages where elements of a page may change without the page itself being reloaded. WebDriver's goal is to supply a well-designed object-oriented API that provides improved support for modern advanced web-app testing problems.

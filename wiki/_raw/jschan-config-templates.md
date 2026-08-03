@@ -1,7 +1,3 @@
----
-resumo: "Os templates de configuração `secrets.js` e `template.js` definem as credenciais, conexões e configurações globais necessárias para executar uma instância do jschan, um servidor web em JavaScript."
----
-
 # jschan Configuration Templates
 
 > Referência extraída do repositório jschan antes da remoção.
@@ -160,8 +156,3 @@ module.exports = {
 };
 ```
 
-## Relacionado
-
-- [[tools/jschan/overview|Visão Geral do jschan]]
-- tools/jschan/[[installation|Guia de Instalação]]
-- [[tools/jschan/operations|Guia de Operações]]

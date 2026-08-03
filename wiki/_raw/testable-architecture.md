@@ -1,7 +1,3 @@
----
-resumo: "O texto destaca a importância da velocidade nos testes de desenvolvimento para fornecer feedback rápido, independentemente do nível de complexidade, e aborda os princípios de testabilidade, como decupling do código de negócios da infraestrutura, e o uso de portas e adaptadores para facilitar o teste."
----
-
 ## Fast feedback
 
 Fast tests enable the developers to run them frequently to obtain fast feedback on what they are building, without losing focus or flow.

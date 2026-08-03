@@ -1,10 +1,4 @@
----
-resumo: "GolangCI-Lint é uma ferramenta para análise estática de código Go que pode ser executada em diretórios ou arquivos específicos, sem necessidade de configuração. Ele usa uma lista de linters por padrão para verificar problemas como erros não verificados, código redundante e uso desnecessário de variáveis."
----
 
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 To run golangci-lint execute:
 
 ```

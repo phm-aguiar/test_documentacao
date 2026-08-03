@@ -1,7 +1,3 @@
----
-resumo: "OAuth2 é um protocolo de autorização que permite o acesso seguro a recursos protegidos em API 42, utilizando o fluxo authorization code para gerar tokens de acesso e autenticar usuários."
----
-
 # OAuth2 (Autenticação 42)
 
 ## Definição
@@ -64,12 +60,3 @@ Quando `DEV_MODE=true`, o endpoint `/api/auth/dev/login` contorna o fluxo OAuth2
 | `internal/auth/dev_login.go` | Bypass de OAuth2 para dev local |
 | `cmd/server/main.go` | Callback `/api/auth/42/callback` |
 
-## Relacionado
-
-- [[user]] — Modelo populado pelo ExchangeCode
-- [[jwt]] — Token gerado após autenticação OAuth2 bem-sucedida
-- [[chi]] — Roteador que expõe o endpoint de callback
-- [[client]] — Resultado do fluxo
-- [[hub]] — Destino após auth
-- [[websocket]] — Upgrade após token
-- synthesis/[[oauth2×jwt|OAuth2 × JWT]] — Síntese do fluxo completo auth→token interno

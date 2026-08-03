@@ -1,7 +1,3 @@
----
-resumo: "LATTE é um framework de orquestração multi-agente para times de LLMs que usa um grafo de coordenação dinâmico para gerenciar tarefas, dependências e atribuições de agentes. Oferece 7 operadores com formalização para adaptação dinâmica e mécanismos como monitoramento de batimento cardíaco e escopos de contexto para melhor eficiência e precisão."
----
-
 # LATTE — Language Agent Teams for Task Evolution
 
 > Coordination graph dinâmico para times de LLM. Implementado como Feature 001.
@@ -47,14 +43,3 @@ Implementado como **[[projects/42_Framework/features/001-latte-coordination|Feat
 
 `Verify(v)` não propagava dependência para nós downstream. Correção: identificar todos os dependentes de `v` e adicionar `v-verify` às suas `deps`.
 
-## Relacionado
-
-- [[projects/42_Framework/features/001-latte-coordination|Feature 001]] — implementação no 42_Framework
-- projects/42_Framework/features/[[002-experiential-memory|Feature 002]] — usa métricas LATTE como utility signal
-- [[references/papers/A-MapReduce|A-MapReduce]] — memória experiencial cross-task
-- [[references/papers/LangGraph-in-Production|LangGraph in Production]] — checkpointing e state pruning
-- [[concepts/sdd|SDD]] — metodologia base
-- [[concepts/sdd-workflow|SDD Workflow]] — pipeline com modo LATTE
-- agent-run — orquestrador com heartbeat e operadores
-- sdd-generate-tasks — gerador do G₀ com graph-operators
-- sdd-validate — métricas de coordenação LATTE

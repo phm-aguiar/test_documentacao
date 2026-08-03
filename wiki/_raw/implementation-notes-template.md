@@ -1,7 +1,3 @@
----
-resumo: "O texto é estruturado para documentar tarefas, incluindo detalhes sobre a implementação, razões de decisão, mudanças realizadas e questões abertas. Cada seção ajuda na avaliação e acompanhamento da progressão das atividades."
----
-
 ## Task
 - ID:
 - Title:

@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como usar reportadores do Playwright, com foco no HTML reporter, e apresenta um exemplo de configuração em JavaScript. Também menciona que existem opções para relatórios mais adotados na BDD."
----
-
 ## Playwright Reporters
 
 All [Playwright reporters](https://playwright.dev/docs/test-reporters) are supported out-of-box. They are less BDD-adopted but contain all the latest features of Playwright reporting.

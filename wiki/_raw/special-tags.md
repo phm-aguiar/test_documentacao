@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como usar várias tags especiais em cenários de teste para controlar o fluxo e as propriedades dos testes, como executar apenas um caso específico (@only), pular casos (@skip/@fixme), marcar como falhado (@fail), definir como lento (@slow) e definir timeout personalizado (@timeout:N)."
----
-
 ## Special tags
 
 There are some special tags to improve your testing experience.

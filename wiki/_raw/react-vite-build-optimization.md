@@ -1,7 +1,3 @@
----
-resumo: "Este texto discute regras cruciais de otimização para a construção de aplicações React usando Vite, focando em separação de módulos vendor e minificação eficiente."
----
-
 # React + Vite Build Optimization
 
 7 regras de otimização de build para React + Vite. Todas com impacto **CRITICAL**.

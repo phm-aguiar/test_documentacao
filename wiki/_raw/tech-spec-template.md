@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve uma abordagem técnica para um sistema, incluindo sua arquitetura, design de implementação, interfaces chave, modelos de dados, endpoints API, pontos de integração e abordagens de teste. O foco é em detalhes técnicos como componentes, fluxos de dados, interfaces de serviço e estruturas de dados."
----
-
 ## Executive Summary
 
 [Provide a brief technical overview of the solution approach. Summarize the key architectural decisions and implementation strategy in 1–2 paragraphs.]

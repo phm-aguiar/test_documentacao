@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como criar um projeto Cucumber usando o Maven e a verificar sua instalação."
----
-
 ## Create an empty Cucumber project
 
 We'll start by creating a new project directory with the `cucumber-archetype` Maven plugin. Open a terminal, go to the directory where you want to create your project, and run the following command:

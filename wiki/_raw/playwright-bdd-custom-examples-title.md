@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como usar nomes de cenário e exemplos como modelos para criar títulos únicos em arquivos de teste gerados, garantindo que cada exemplo tenha um título distinto."
----
-
 #### 1. Use scenario name as a template
 
 You can add column names like `<column>` to the scenario name. In that case, the scenario name will be used as a title template for generated examples.

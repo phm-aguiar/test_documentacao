@@ -1,7 +1,3 @@
----
-resumo: "A arquitetura modular do Go é usada para organizar o código em camadas específicas, como repositórios, serviços e casos de uso, usando Fx DI, ports/usecase/repository boundaries, Chi HTTP adapters, etc. Cada skill tem responsabilidades específicas na implementação de cada camada."
----
-
 # Go Modular Architecture
 
 ## Description

@@ -1,7 +1,3 @@
----
-resumo: "MDX é uma extensão do Markdown que permite a incorporação de JSX, permitindo a criação de componentes React diretamente no conteúdo do arquivo. Ele suporta props para passar dados e components personalizados, além de definições de layout."
----
-
 # Usando MDX
 
 > Como usar arquivos MDX no seu projeto: passar props, importar/definir/passar
@@ -91,9 +87,3 @@ Para evitar passar `components` manualmente em MDX aninhados, use contexto:
 
 Providers aninhados fazem merge. Para merge customizado, passe função.
 
-## Relacionado
-
-- [[references/mdx/what-is-mdx|O que é MDX?]]
-- Getting Started com MDX
-- references/mdx/[[extending-mdx|Estendendo MDX]]
-- [[references/mdx/troubleshooting-mdx|Troubleshooting MDX]]

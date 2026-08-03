@@ -1,7 +1,3 @@
----
-resumo: "O SDD Workflow é um pipeline de 5 etapas que transforma ideias em código funcional, envolvendo brainstorming, geração de planos e tarefas, aprovação humana e coordenação por agentes. O modo LATTE adiciona uma coordenação dinâmica para resiliência e descentralização."
----
-
 # SDD Workflow — Pipeline Completo
 
 > O framework SDD autônomo transforma ideias em código funcional através de um pipeline
@@ -243,17 +239,3 @@ Feature 006 implementada — 6/6 tasks concluídas
 - **Nunca inferir:** Ambiguidade na spec = BLOCKED. O agente pergunta, não adivinha
 - **Vault Obsidian:** Toda mudança estrutural é documentada no vault (`wiki/`)
 
-## Relacionado
-
-- sdd toolkit — Pipeline SDD consolidado
-- [[concepts/sdd|SDD]] — Metodologia Spec-Driven Development
-- [[concepts/obsidian-flow|Fluxo Obsidian]] — Integração wiki ↔ pipeline
-- [[concepts/onboarding|Onboarding]] — Como começar
-
-- [[concepts/onboarding|Onboarding]] — Como começar um projeto do zero
-- [[concepts/sdd|SDD]] — Regras arquiteturais
-- [[concepts/sdd|SDD]] — Stack homologada
-- Coordination Graph — G_final gerado pelo modo LATTE
-- Template Coordination Graph — Schema do coordination-graph.md (T023)
-- Feature 001 — LATTE Coordination — Feature que implementa o modo LATTE
-- [[projects/42_chat/features/feature-006-agent-dev|Feature 006]] — Exemplo real usado neste documento

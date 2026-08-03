@@ -1,7 +1,3 @@
----
-resumo: "O artigo documenta a evolução da arquitetura em sistemas de agentes AI para clientes em compliance, analytics, content generation e suporte ao cliente, destacando decisões cruciais como o abandono do LangChain favorável ao Claude 3.5 Sonnet por melhor desempenho em instruções e chamadas de ferramentas. Também destaca a importância da infraestrutura de avaliação prévia no desenvolvimento dos agentes."
----
-
 # Building AI Agents: Architecture, Trade-offs, and What We've Learned
 
 > LangChain abandonado após o 3º projeto. Claude 3.5 Sonnet como default. Tool design > model selection. Eval infra antes do agente. O que realmente funciona em produção.
@@ -100,10 +96,3 @@ Artigo do Kalvium Labs documentando a jornada de arquitetura em sistemas de AI a
 4. **Cost tracking**: Adicionar `total_cost_usd` no state do agente, calcular após cada LLM call, enforce budget limits ($0.50 soft, $2.00 hard).
 5. **System prompt compression**: Auditar prompts atuais, reduzir para ~500 palavras com estrutura Role → Guidelines → Example → Constraints.
 
-## Relacionado
-
-- [[references/papers/LangGraph-vs-LangChain|LangGraph vs LangChain]] — aprofundamento na decisão framework vs custom
-- [[references/papers/Agentic-AI-in-Production|Agentic AI in Production]] — tool-calling design, error recovery, observability
-- [[references/papers/Multi-Agent-Systems-in-Production|Multi-Agent Systems in Production]] — quando single agent não basta, cost explosion
-- [[references/papers/LangGraph-in-Production|LangGraph in Production]] — state management, checkpointing, human-in-the-loop
-- Feature 005: LATTE Hardening — tool schema hardening, error taxonomy

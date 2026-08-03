@@ -1,7 +1,3 @@
----
-resumo: "O Cucumber permite passar argumentos dinâmicos para os métodos de definição de etapas, utilizando capture groups em expressões regulares. Também suporta tabelas de dados que podem ser convertidas em coleções como List e Map, facilitando a transmissão de múltiplos valores."
----
-
 ## Step arguments
 
 In the example given in [step definitions](https://cucumber.io/docs/cucumber/step-definitions), Cucumber extracts the text `48` from the step, converts it to an `int` and passes it as an argument to the method.

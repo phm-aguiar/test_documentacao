@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve a implementação de dois fixturas (`ctx` e `ctxMap`) em um ambiente de teste usando Playwright-BDD, onde `ctx` mantém o contexto para cada arquivo de testes e `ctxMap` armazena todos os contextos e arquivos em um trabalhador. O uso desses fixturas permite que o contexto persista entre cenários."
----
-
 #### Implementation
 
 The implementation uses two fixtures:

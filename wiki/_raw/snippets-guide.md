@@ -1,7 +1,3 @@
----
-resumo: "Snippets são trechos de código predefinidos que permitem criar rapidamente definições para etapas faltantes em testes automatizados, facilitando a implementação de cenários BDD."
----
-
 ## Snippets
 
 Snippets allow you to quickly create definitions for missing steps.

@@ -1,7 +1,3 @@
----
-resumo: "O Go Wiki: Code Review Comments é uma guia oficial com checklist de comentários úteis para revisões de código em Go. Os principais pontos incluem usar frases completas em comentários, cuidado ao copiar structs com campos ponteiros/slices, preferir declarações de slices nulos, evitar o uso excessivo do panic e incluir exemplos em novos pacotes."
----
-
 # Go Wiki: Code Review Comments
 
 > [!tldr] Checklist oficial da comunidade Go com comentários comuns feitos durante revisões de código. Suplemento ao [Effective Go](https://go.dev/doc/effective_go).

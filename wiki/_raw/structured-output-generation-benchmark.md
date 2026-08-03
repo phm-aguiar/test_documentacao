@@ -1,7 +1,3 @@
----
-resumo: "Este estudo analisa as capacidades de geração estruturada de modelos linguísticos grandes (LLMs) para produzir saídas JSON válidas em relação a um esquema dado, explorando aspectos como compreensão de estrutura, escape e descrição natural. O SchemaBench foi proposto com 40K schemas JSON diferentes para avaliar as habilidades dos modelos em gerar respostas JSON válidas, encontrando que os LLMs mais recentes ainda enfrentam desafios nessa tarefa."
----
-
 ###### Abstract
 
 This study investigates the structured generation capabilities of large language models (LLMs), focusing on producing valid JSON outputs against a given schema. Despite the widespread use of JSON in integrating language models with programs, there is a lack of comprehensive analysis and benchmarking of these capabilities. We explore various aspects of JSON generation, such as structure understanding, escaping, and natural language description, to determine how to assess and enable LLMs to generate valid responses. Building upon this, we propose SchemaBench features around 40K different JSON schemas to obtain and assess models’ abilities in generating valid JSON. We find that the latest LLMs are still struggling to generate a valid JSON string. Moreover, we demonstrate that incorporating reinforcement learning with a Fine-grained Schema Validator can further enhance models’ understanding of JSON schema, leading to improved performance. Our models demonstrate significant improvement in both generating JSON outputs and downstream tasks. <sup>1</sup>

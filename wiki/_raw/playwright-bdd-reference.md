@@ -1,12 +1,6 @@
----
-resumo: "Playwright BDD é uma ferramenta que permite a execução de testes Behavior-Driven Development (BDD) usando a sintaxe Gherkin com Playwright Test. Ele transforma arquivos `.feature` em testes Playwright através do comando `bddgen`, e oferece opções para configurar arquivos de recursos, definições de passos, importação de instâncias de teste personalizadas e suporte a múltiplos idiomas Gherkin."
----
-
 # Playwright BDD — Referência Completa
 
 Playwright BDD permite executar testes BDD em sintaxe Gherkin com Playwright Test. As *feature files* `.feature` são transformadas em arquivos de teste Playwright via `bddgen`.
-
-base_confidence: 0.5
 
 ## Instalação
 
@@ -17,8 +11,6 @@ npm install -D playwright-bdd
 # Ou com versão específica do Playwright
 npm install -D playwright-bdd @playwright/test
 ```
-
-base_confidence: 0.5
 
 ## Opções de Configuração
 
@@ -94,8 +86,6 @@ quotes: 'single',  // 'single' | 'double' | 'backtick'
 verbose: true,
 ```
 
-base_confidence: 0.5
-
 ## Integração com Playwright Config Completa
 
 ```typescript
@@ -146,8 +136,6 @@ export default defineConfig({
 });
 ```
 
-base_confidence: 0.5
-
 ## Parâmetros
 
 ### `{string}` — Texto entre aspas
@@ -181,8 +169,6 @@ Given('I am on the {word} page', async ({ page }, pageName: string) => {
   await page.goto(`/${pageName}`);
 });
 ```
-
-base_confidence: 0.5
 
 ## Custom Parameter Types
 
@@ -229,8 +215,6 @@ Then('dark mode is {boolean}', async ({ page }, enabled: boolean) => {
   }
 });
 ```
-
-base_confidence: 0.5
 
 ## Page Object Model (POM)
 
@@ -316,8 +300,6 @@ Then('I should see the todo {string}', async ({ todoPage }, text: string) => {
 });
 ```
 
-base_confidence: 0.5
-
 ## Data Tables
 
 Tabelas no Gherkin são recebidas como `DataTable` (do `@cucumber/cucumber`).
@@ -390,8 +372,6 @@ When('I fill the form:', async ({ page }, table: DataTable) => {
 | `rows()`        | Array de arrays, sem cabeçalho                      |
 | `rowsHash()`    | Objeto chave-valor (2 colunas, 1ª é chave, 2ª valor) |
 
-base_confidence: 0.5
-
 ## Compartilhamento de Estado entre Steps
 
 Use **fixtures customizadas** como um "mundo" (world/context) para compartilhar dados entre steps do mesmo cenário.
@@ -434,8 +414,6 @@ Then('I should see my items', async ({ page, world }) => {
 });
 ```
 
-base_confidence: 0.5
-
 ## Execução
 
 ### Gerar Arquivos de Teste
@@ -472,8 +450,6 @@ Terminal 2 — executa testes continuamente:
 npx playwright test --watch
 ```
 
-base_confidence: 0.5
-
 ## Troubleshooting
 
 ### Steps Não Encontrados
@@ -495,8 +471,6 @@ base_confidence: 0.5
 2. Verifique se existem step definitions para todos os steps usados.
 3. Ative `verbose: true` na configuração para detalhes.
 4. Confira todos os imports nos arquivos de step.
-
-base_confidence: 0.5
 
 ## Boas Práticas
 
@@ -525,8 +499,6 @@ Given('I am on a supported browser', async ({ browserName }) => {
   }
 });
 ```
-
-base_confidence: 0.5
 
 > **Fonte:** Documentação oficial do [playwright-bdd](https://github.com/vitalets/playwright-bdd).
 

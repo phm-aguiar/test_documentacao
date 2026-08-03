@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como criar testes unitários em Go usando a biblioteca testify e o método Arrange-Act-Assert. Descreve quando e como escrever testes para structs com dependências, funções standalone e objetos de valor, além de fornecer diretrizes sobre organização, mocks e assertions."
----
-
 # Go Unit Tests
 
 Generate comprehensive Go unit tests following testify patterns and the Arrange-Act-Assert methodology.

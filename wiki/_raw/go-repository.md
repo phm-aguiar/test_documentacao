@@ -1,7 +1,3 @@
----
-resumo: "O Go Repository é um padrão de design para a criação de interfaces e implementações de repositórios em arquiteturas modulares Go. Ele define operações de persistência CRUD e permite consultas personalizadas, paginação e transações."
----
-
 # Go Repository
 
 Generate repository port interfaces and implementations for Go modular architecture conventions.

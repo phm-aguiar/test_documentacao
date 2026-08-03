@@ -1,7 +1,3 @@
----
-resumo: "Playwright-BDD é uma ferramenta que integra BDD (Behavior-Driven Development) com Playwright, um poderoso framework de automação de navegador. Ele permite escrever testes em formato Gherkin e os converte em testes nativos do Playwright, aproveitando todas as funcionalidades do runner, como auto-configuração do navegador, captura de screenshots e vídeos, execução paralela, relatórios e muito mais."
----
-
 ## Playwright-BDD
 
 Run [BDD](https://cucumber.io/docs/bdd/) tests with [Playwright](https://playwright.dev/) runner

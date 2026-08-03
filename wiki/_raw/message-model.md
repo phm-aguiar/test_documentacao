@@ -1,7 +1,3 @@
----
-resumo: "O 'Message' é um modelo de dados para representar mensagens em um chat, incluindo uma struct 'Message' persistente e uma struct 'WSMessage' para comunicação via WebSocket. O fluxo de mensagem envolve a ingestão, validação, armazenamento e broadcast das mensagens."
----
-
 # Message (Modelo de Mensagem)
 
 ## Definição
@@ -39,9 +35,3 @@ resumo: "O 'Message' é um modelo de dados para representar mensagens em um chat
 |---------|-----------|
 | `internal/model/message.go` | Definição das structs Message e WSMessage (29 linhas) |
 
-## Relacionado
-
-- [[hub]] — Responsável pelo broadcast de WSMessage
-- [[client]] — readPump persiste e enriquece mensagens
-- [[user]] — Autor da mensagem (UserID, Login, ImageURL)
-- [[websocket]] — Protocolo de transporte do WSMessage

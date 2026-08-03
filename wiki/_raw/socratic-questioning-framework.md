@@ -1,7 +1,3 @@
----
-resumo: "Socratic questioning é uma técnica que ajuda a identificar falhas na lógica de alguém ao provocar pensamento crítico e expondo premissas ocultas. Os tipos de perguntas incluem clareamento, questionamento sobre suposições e outras categorias para estimular reflexão profunda."
----
-
 ## Core Principle
 
 Socratic questioning does not argue. It asks. The goal is to help the user discover gaps in their own reasoning by surfacing what they have not examined. Every question should create a moment of "I hadn't thought about that."

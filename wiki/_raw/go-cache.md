@@ -1,7 +1,3 @@
----
-resumo: "Go Cache é uma abordagem para implementar camadas de cache em aplicações Go, utilizando interfaces port e implementações baseadas em Redis. Define-se dois tipos principais de cache: boolean flag (para verificação de existência) e JSON data (para armazenamento de dados estruturados). A arquitetura segue um padrão de dois arquivos para cada cache, incluindo uma interface port e uma implementação específica."
----
-
 # Go Cache
 
 Generate two files for every cache: a **port interface** and a **Redis-backed implementation**.

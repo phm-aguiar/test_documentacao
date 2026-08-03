@@ -1,7 +1,3 @@
----
-resumo: "O texto aborda a organização e best practices de pacotes em Go, destacando a importância de nomes específicos para os pacotes, evitar o uso de nomes genéricos como 'util' ou 'helper', e a necessidade de manter pacotes organizados em torno de responsabilidades específicas. Também aborda a evitação do uso de funções init() e as regras associadas."
----
-
 # Go Packages and Imports
 
 > **When this skill does NOT apply**: For naming individual identifiers within a package, see [[go-naming]]. For organizing functions within a single file, see [[go-functions]]. For configuring linters that enforce import rules, see [[go-linting]].

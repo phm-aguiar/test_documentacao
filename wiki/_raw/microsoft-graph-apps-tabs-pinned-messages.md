@@ -1,7 +1,3 @@
----
-resumo: "O Microsoft Graph permite gerenciar apps, abas e mensagens pinadas em chats e canais de equipe. As operações suportadas incluem listar, adicionar, obter, atualizar e remover esses recursos, tanto para canais quanto para chats."
----
-
 # Microsoft Graph — Apps, Tabs & Pinned Messages in Chat/Channel
 
 ## Overview

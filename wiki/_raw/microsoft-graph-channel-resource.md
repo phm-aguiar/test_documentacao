@@ -1,7 +1,3 @@
----
-resumo: "O Microsoft Graph Channel Resource permite a criação, gerenciamento e configuração de canais em equipes do Microsoft Teams, suportando diferentes tipos de membros e funcionalidades avançadas como migração e provisionamento de email."
----
-
 # Microsoft Graph — Channel Resource
 
 ## Overview

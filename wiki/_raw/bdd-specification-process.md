@@ -1,7 +1,3 @@
----
-resumo: "O Behavior-Driven Development (BDD) é uma metodologia que usa linguagem compartilhada para capturar requisitos e expressar o comportamento de features através de exemplos concretos. O Gherkin é a linguagem usada para escrever esses cenários BDD, sendo simples, legível por humanos e executável como testes automatizados."
----
-
 # Processo de Especificação BDD com Gherkin
 ## O que é BDD?
 
@@ -44,7 +40,7 @@ Feature: Login do Usuário
 
 Use minúsculas com underscores: `user_authentication.feature`, `shopping_cart_checkout.feature` — exceto quando o ecossistema do projeto ditar outra regra.
 
-base_confidence: 0.5
+
 
 ## Fluxo do Gherkin Expert
 
@@ -86,7 +82,6 @@ O fluxo completo de trabalho do agente Gherkin Expert segue estas etapas:
 - Registre suposições e limitações
 - Atualize a documentação de referência
 
-base_confidence: 0.5
 
 ## Estruturação de Acceptance Criteria
 
@@ -132,7 +127,6 @@ Feature: Transferência Bancária
 
 > **Regra de ouro:** Se você só tem cenários de caminho feliz, você não terminou. Cada `When` deve ter pelo menos um cenário onde ele **falha**.
 
-base_confidence: 0.5
 
 ## Evidência Empírica
 
@@ -155,7 +149,6 @@ Experimento controlado (N=3 consenso de agentes, tarefa de executor de passos de
 
 **Fonte:** `experiments/hive_mind/gherkin_v2_recipe_executor/` (Issue #3939 do roadmap de integração de especificações formais)
 
-base_confidence: 0.5
 
 ## Anti-Padrões Comuns
 
@@ -200,7 +193,6 @@ Scenario: Login após cadastro
   Given que sou um usuário registrado
 ```
 
-base_confidence: 0.5
 
 ## Tri-Path Judgment System (PromptWriter)
 
@@ -283,8 +275,7 @@ O prompt-writer segue uma sequência mandatória antes de gerar qualquer prompt:
 - Experimentos: `experiments/hive_mind/gherkin_v2_recipe_executor/`
 - Issue #3939: Roadmap de integração de especificações formais
 
----
-base_confidence: 0.5
+
 
 ## Resumo em Uma Linha
 

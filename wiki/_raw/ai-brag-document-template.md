@@ -1,7 +1,3 @@
----
-resumo: "O Brag Document é uma ferramenta que transforma o trabalho de engenharia em declarações com base em evidências para relatórios de desempenho, revisões pessoais, pacotes de promoção e atualizações semanais. Ele usa a especificação do produto como fonte principal de contexto."
----
-
 # Brag Document — Work Impact Writer
 
 Turn engineering work into evidence-backed impact statements for performance reviews, self-reviews, promotion packets, and weekly updates. This skill is part of the spec-driven workflow: when you point it at a feature, it pulls that feature's PRD, tech spec, tasks, and implementation notes from Obsidian so the entries are grounded in what was actually built and why it mattered. Otherwise it interviews you and mines git history and PRs.

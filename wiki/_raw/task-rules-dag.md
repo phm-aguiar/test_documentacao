@@ -1,7 +1,3 @@
----
-resumo: "As regras de geração de tarefas com DAG especificam uma estrutura para tarefas atomicas, paralelas e formatadas como um grafo direcionado acíclico (DAG), garantindo dependências claras, numeração global sequencial e formato padronizado."
----
-
 # Regras de Geração de Tarefas com DAG (tasks.md)
 
 Referência para `sdd-generate-tasks` v2.0.0. Contém regras de atomicidade, formato DAG,

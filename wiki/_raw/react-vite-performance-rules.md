@@ -1,7 +1,3 @@
----
-resumo: "Este guia abrange 23 regras em 6 categorias para otimizar o desempenho de aplicações React com Vite, cobrindo desde configuração de build até análise de bundle."
----
-
 # React + Vite Performance Rules
 
 Guia completo de otimização de performance para aplicações React com Vite. 23 regras em 6 categorias, da configuração de build até análise de bundle.

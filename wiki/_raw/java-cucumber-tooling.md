@@ -1,7 +1,3 @@
----
-resumo: "O texto apresenta informações sobre como configurar e usar o Cucumber, um framework de testes behavior-driven development (BDD), em diferentes ambientes de desenvolvimento e ferramentas de construção Java. Ele destaca a integração do Cucumber com IDEs populares como IntelliJ IDEA e Eclipse, bem como as ferramentas de construção Maven e Gradle."
----
-
 ## IDEs
 
 ### IntelliJ IDEA

@@ -1,7 +1,3 @@
----
-resumo: "O texto discute métricas de qualidade de conteúdo, incluindo Freshness Scoring com categorias de idade e comportamento do conteúdo, bem como Métricas de Cobertura com thresholds green/yellow/red para diferentes tipos de documentos. É fornecido um script para verificar a frescor dos arquivos markdown."
----
-
 # Métricas de Qualidade de Conteúdo
 
 Referência para o `sdd-validate`. Absorvido de `documentation-metrics.md` + `qa-docs-coverage` (AI-Agents-public).

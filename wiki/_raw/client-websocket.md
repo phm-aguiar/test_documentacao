@@ -1,7 +1,3 @@
----
-resumo: "O Client é uma struct em Go que representa uma conexão WebSocket ativa no 42 Chat, gerenciada por duas goroutines: readPump para leitura e processamento de mensagens recebidas, e writePump para envio de mensagens e manutenção da conexão. Cada client carrega o UserID, Login do usuário autenticado, um canal Send para comunicação outbound e uma referência ao Hub."
----
-
 # Client (WebSocket Client)
 
 ## Definição
@@ -53,9 +49,3 @@ A goroutine `writePump` é responsável por:
 | `internal/ws/handler.go` | Handler com readPump, writePump e upgrade HTTP→WS (186 linhas) |
 | `internal/ws/handler_test.go` | Testes de integração do handler |
 
-## Relacionado
-
-- [[hub]] — Hub que gerencia e faz broadcast entre clients
-- [[message]] — Modelo de mensagem lido e persistido pelo readPump
-- [[websocket]] — Protocolo de comunicação subjacente
-- [[jwt]] — Token validado antes da criação do client

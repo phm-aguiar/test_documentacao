@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve como ativar a funcionalidade de correção com IA no Playwright-BDD, incluindo as versões mínimas necessárias, adicionar configurações específicas e explicações sobre como visualizar e copiar prompts nos relatórios HTML do Playwright e Cucumber."
----
-
 ## How to enable
 
 1. Ensure you're on **Playwright v1.49** or newer. The Fix with AI feature requires [ARIA-snapshots](https://playwright.dev/docs/release-notes#aria-snapshots) to be available.

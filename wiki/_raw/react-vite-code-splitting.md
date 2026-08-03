@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como implementar o code splitting em React com Vite para melhorar o desempenho e a experiência do usuário, destacando duas regras principais: route-based lazy loading e strategic suspense boundaries."
----
-
 # React + Vite Code Splitting
 
 5 regras de code splitting para React + Vite. Todas com impacto **CRITICAL**.

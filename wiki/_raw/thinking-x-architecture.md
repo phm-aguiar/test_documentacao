@@ -1,7 +1,3 @@
----
-resumo: "Este texto explora como as ferramentas de 'pensamento' como socratica, adversarial, pre-mortem, red team e bias inventory auxiliam na tomada de decisões de arquitetura, transformando-as em processos de validação científica. Isso aumenta a qualidade e robustez das soluções propostas."
----
-
 # Thinking × Architecture
 
 ## The Connection

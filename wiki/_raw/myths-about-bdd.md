@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve vários mitos sobre BDD (Behavior-Driven Development), incluindo a ideia de que as práticas podem ser aplicadas em qualquer ordem, que a automação pode começar após o código ser implementado, que a descoberta não requer conversas e que usar Cucumber garante BDD. O texto enfatiza a importância de uma abordagem colaborativa na descoberta de exemplos e cenários."
----
-
 ## Myth: You can pick and choose the practices in any order
 
 Here's [Liz Keogh's take](https://lizkeogh.com/2014/01/22/using-bdd-with-legacy-systems/) on this:

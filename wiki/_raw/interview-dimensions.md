@@ -1,7 +1,3 @@
----
-resumo: "Este documento descreve as dimensões necessárias para uma entrevista interativa sobre a skill `sdd-brainstorm`, incluindo regras de ordem, uso exclusivo de uma pergunta por chamada e transformação em múltipla escolha quando possível. As dimensões abordadas são o escopo da feature e cenários alternativos/edge cases."
----
-
 # Dimensões da Entrevista Interativa
 
 Este documento define as dimensões que a skill `sdd-brainstorm` deve cobrir durante
@@ -16,10 +12,6 @@ e critérios de "pronto" para saber quando avançar.
 - **Múltipla escolha sempre que possível:** transforme perguntas abertas em
   opções quando fizer sentido.
 - **Critério de pronto:** cada dimensão lista o que constitui "insumo suficiente".
-
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## 2. Escopo (Scope)
 
@@ -36,9 +28,6 @@ lifecycle: draft
 **Pronto quando:** Tem lista de "dentro" com 2-5 itens e lista de "fora" com pelo
 menos 1 item explícito.
 
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## 4. Cenários Alternativos e Edge Cases
 
@@ -56,9 +45,6 @@ lifecycle: draft
 **Pronto quando:** Pelo menos 2 edge cases identificados com comportamento esperado
 definido para cada um.
 
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## 6. Critérios de Sucesso (Success Criteria)
 
@@ -76,9 +62,6 @@ lifecycle: draft
 Se o usuário não souber, sugira critérios padrão: "testes passam",
 "cenário principal funciona fim a fim".
 
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## Atalhos e Flexibilidade
 

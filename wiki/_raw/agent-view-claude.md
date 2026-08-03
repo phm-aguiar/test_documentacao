@@ -1,7 +1,3 @@
----
-resumo: "`claude agents` é uma funcionalidade da versão 2.1.139+ do Claude Code que permite gerenciar múltiplas sessões em segundo plano em uma única tela, oferecendo controle e visualização das conversas ativas sem a necessidade de rolar transcripts."
----
-
 # Claude Code — Agent View
 
 > Documentação canônica Claude Code v2.1.139+ sobre agent view. TUI fullscreen (`claude agents`) para despachar e gerenciar múltiplas sessões em background de uma tela única. Fonte: https://code.claude.com/docs/llms.txt.

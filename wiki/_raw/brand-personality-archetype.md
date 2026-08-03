@@ -1,7 +1,3 @@
----
-resumo: "O texto é um guia para a criação de uma personalidade de marca, incluindo escolher o arquétipo principal, as características desejadas, evitando determinados modelos e definindo como os clientes devem se sentir. Também aborda a síntese do arquétipo e das dimensões da personalidade."
----
-
 ## Raw
 
 <!-- Verbatim quotes and projective-technique responses. -->

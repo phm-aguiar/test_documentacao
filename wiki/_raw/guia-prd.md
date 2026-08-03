@@ -1,7 +1,3 @@
----
-resumo: "Um Product Requirements Document (PRD) é um documento que define a visão do produto e orienta os times de engenharia, design e testes. Deve ser detalhado, focando no 'quê' a ser feito, não o 'como'. Os critérios para release devem abordar funcionalidade, usabilidade, confiabilidade, desempenho e portabilidade. O PRD é fundamental na integração com metodologias ágeis."
----
-
 # Documento de Requisitos de Produto (PRD) — O que é e Como Fazer
 
 > **Fonte:** Artigo de Tiago Rodrigo no UX Collective Brasil (Medium), 2021.^[extracted]

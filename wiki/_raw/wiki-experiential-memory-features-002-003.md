@@ -1,13 +1,7 @@
----
-resumo: "O Wiki Experiential Memory transforma a wiki Obsidian em uma memória experiencial viva, oferecendo indexação semântica de chunks e recuperação contextual. Ele utiliza algoritmos como cosine similarity e BM25 para melhorar a precisão da busca."
----
-
 # Wiki Experiential Memory — Features 002 & 003
 
 > Transforma a wiki Obsidian de documentação estática em **memória experiencial viva**: indexação semântica de chunks, retrieval contextual (cosine-only + híbrido BM25+cosine), hint scoring automático com feedback loop, normalização de frontmatter, e distillation periódica. Inspirado no Experiential Memory do A-MapReduce (Chen et al., 2026).
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## 2. API de Índice
 
@@ -38,8 +32,6 @@ for md_path in wiki_dir.rglob("*.md"):
 ```
 Carregando modelo 'all-MiniLM-L6-v2' ... OK
 Indexando 84 arquivo(s) .md em /home/user/Projetos/42_Framework/wiki
-base_confidence: 0.5
-lifecycle: draft
 
 ## 3. Modelo de Embedding: `all-MiniLM-L6-v2`
 
@@ -102,8 +94,6 @@ norm_b = math.sqrt(sum(y * y for y in b))
 similarity = dot / (norm_a * norm_b)
 ```
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## 5. Métricas e Thresholds
 
@@ -174,8 +164,6 @@ Feature 009: Chunk NÃO usado → decay: 0.57 - 0.01 = 0.56
 ... continua até floor 0.1
 ```
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## 7. Constraints e Edge Cases
 
@@ -203,8 +191,6 @@ lifecycle: draft
 | 8 | **Chunk muito curto (< 50 chars)** | Ignorado na indexação (títulos soltos, linhas em branco). |
 | 9 | **Encoding quebrado** | Documento com caracteres inválidos → chunk ignorado, warning logado, indexação continua. |
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## 9. Dependências
 
@@ -225,8 +211,6 @@ A Feature 003 **depende** da Feature 002 para o índice semântico (SQLite + emb
 **Dependências externas adicionais da Feature 003:**
 - `rank-bm25` (pip) — implementação BM25Okapi para scoring lexical
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## 11. Tasks (Resumo do DAG)
 
@@ -249,9 +233,6 @@ DAG completo em: `specs/features/002-experiential-memory/tasks.md`
 - **Fase 3 — Documentação:** T011–T014 (atualização de docs wiki, incluindo esta página)
 - **Dependência:** Feature 002 (índice + chunker)
 
----
-base_confidence: 0.5
-lifecycle: draft
 
 ## 12. Relacionado
 

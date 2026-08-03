@@ -1,7 +1,3 @@
----
-resumo: "OAuth2 é o protocolo de delegação de identidade externa, enquanto JWT é o mecanismo de sessão interna. A transição entre eles ocorre no callback /api/auth/42/callback."
----
-
 # OAuth2 × JWT
 
 ## The Connection

@@ -1,7 +1,3 @@
----
-resumo: "O resumo principal do texto é que os exemplos concretos são uma ferramenta útil para explorar e entender o domínio de problema, servindo como base para nossas testes de aceitação. O texto descreve como organizar essas informações em cartões coloridos (amarelo, azul, verde e vermelho) para criar um mapa que ajude a definir claramente o escopo da história do usuário."
----
-
 ## How it works
 
 Concrete examples are a great way to help us explore and understand the problem domain. They are a great basis for our acceptance tests.

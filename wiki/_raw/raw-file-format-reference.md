@@ -1,7 +1,3 @@
----
-resumo: "O formato de arquivo `_raw/` é especificado para arquivos escritos pelo `wiki-capture` em modo rápido e é promovido por `/wiki-ingest`. Ele inclui frontmatter, um bloco de encontro para bugs e correções, gotchas e quirks da API, e como lidar com várias descobertas relacionadas em um único arquivo."
----
-
 # Raw File Format Reference
 
 Full specification for `_raw/` files written by `wiki-capture` (quick mode).

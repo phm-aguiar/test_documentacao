@@ -1,7 +1,3 @@
----
-resumo: "O texto apresenta duas abordagens para lidar com contextos em testes de automação: uma para usuários do TypeScript definindo um tipo mais restritivo para o contexto e outra no estilo Cucumber usando 'this' para compartilhar dados entre passos."
----
-
 #### For TypeScript users
 
 You can define the type of `ctx` as `Record<string, any>` or make it more strict:

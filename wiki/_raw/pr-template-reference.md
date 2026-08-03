@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve um padrão de título para commits em repositórios versionados, utilizando uma estrutura específica que inclui o tipo do commit (feat, fix, etc.) e uma breve descrição da alteração."
----
-
 ## Title
 
 `[type][(optional-scope)]: [imperative, single-line summary — under 80 chars]`

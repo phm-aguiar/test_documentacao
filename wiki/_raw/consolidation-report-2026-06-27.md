@@ -1,7 +1,3 @@
----
-resumo: "O relatório de consolidação destaca correções em links quebrados, referências cruzadas adicionadas e normalizações de tags, destacando melhorias em estados de ciclo de vida e confiança."
----
-
 # Consolidation Report — 2026-06-27
 
 ## Summary

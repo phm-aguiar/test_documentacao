@@ -1,7 +1,3 @@
----
-resumo: "A Environment API do Vite 6+ permite configurar múltiplos ambientes de runtime além da divisão tradicional client/SSR, oferecendo maior flexibilidade para projetos complexos."
----
-
 # Vite Environment API (Vite 6+)
 
 A Environment API formaliza múltiplos ambientes de runtime além da divisão tradicional client/SSR.

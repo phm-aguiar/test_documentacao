@@ -1,10 +1,4 @@
----
-resumo: "O Gherkin é uma linguagem usada para escrever especificações de comportamento em testes automatizados. A estrutura básica inclui 'Feature', 'Rule', 'Scenario' e os passos Given, When, Then para descrever o contexto, ação e resultado esperado."
----
-
 # Sintaxe Gherkin — Referência Completa
-
-base_confidence: 0.5
 
 ## Estrutura Básica de um Feature File
 
@@ -31,8 +25,6 @@ Feature: Título Curto da Feature
       When uma ação diferente acontece
       Then um resultado diferente
 ```
-
-base_confidence: 0.5
 
 ## A Estrutura Given-When-Then
 
@@ -85,8 +77,6 @@ Then o usuário vê o dashboard
   But o painel de administração não está visível
 ```
 
-base_confidence: 0.5
-
 ## Background — Setup Compartilhado
 
 O `Background` permite definir critérios de setup que serão usados por todos os cenários da feature. Estes critérios são definidos uma vez e executados antes de cada cenário.
@@ -115,8 +105,6 @@ Feature: Saques em Conta Bancária
 - Reduz repetição entre cenários
 - Torna os cenários mais focados no comportamento único
 
-base_confidence: 0.5
-
 ## Rule — Agrupamento por Regra de Negócio (Gherkin 6+)
 
 O propósito da keyword `Rule` é representar uma regra de negócio que deve ser implementada. Uma `Rule` agrupa vários cenários que pertencem a esta regra de negócio.
@@ -141,8 +129,6 @@ Feature: Controle de Acesso à Conta
       When o usuário acessa qualquer artigo
       Then o artigo é exibido
 ```
-
-base_confidence: 0.5
 
 ## Internacionalização (i18n)
 
@@ -175,8 +161,6 @@ Funcionalidade: Reserva de Mesa
 | `ru`   | Russo       | `Функционал:`             |
 
 > Para a lista completa de idiomas suportados e traduções de keywords, consulte a [referência i18n do Cucumber](https://cucumber.io/docs/gherkin/languages/).
-
-base_confidence: 0.5
 
 ## Organização de Diretórios
 
@@ -250,12 +234,9 @@ Funciona bem quando a aplicação tem contextos delimitados ou módulos de domí
 - O novo comportamento é conceitualmente distinto de qualquer arquivo existente
 - O arquivo mais próximo já é grande o suficiente para que adicionar mais prejudicaria a legibilidade
 
-base_confidence: 0.5
-
 > **Regra de Ouro:** Trate os outros leitores como você gostaria de ser tratado. Escreva cenários que qualquer pessoa do time — stakeholders de negócio, desenvolvedores, testadores — possa entender sem conhecimento técnico.
 
----
-base_confidence: 0.5
+
 
 ## Referências
 

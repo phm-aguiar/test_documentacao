@@ -1,7 +1,3 @@
----
-resumo: "Evite compartilhar estado entre cenários e etapas de testes para garantir independência e reutilização. Utilize variáveis locais em etapas e anotações específicas como `ScenarioScope` ou `ScenarioScoped` quando necessário."
----
-
 ## Sharing state between scenarios
 
 Don't do it.

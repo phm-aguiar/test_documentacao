@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve estruturas para um projeto de criação de identidade corporativa, incluindo partes como crenças centrais, comportamentos específicos e declarações dos fundadores. O objetivo é sintetizar essas informações em formulados claros, questionamentos abertos e considerações sobre possíveis conflitos entre os participantes."
----
-
 ## Raw
 
 <!-- Verbatim quotes, stories, and examples captured during the interview.

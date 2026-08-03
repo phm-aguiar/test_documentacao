@@ -1,7 +1,3 @@
----
-resumo: "Playwright-BDD oferece fixtures internas para facilitar o desenvolvimento, incluindo `$test` e `$testInfo` para acessar informações sobre os testes e `$step` para obter detalhes da etapa atual."
----
-
 ## Playwright-BDD fixtures
 
 Playwright-BDD provides built-in fixtures for convenient development.

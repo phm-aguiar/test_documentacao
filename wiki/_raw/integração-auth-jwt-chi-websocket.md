@@ -1,13 +1,6 @@
----
-resumo: "A integração do 42 Chat utiliza OAuth2 para autenticação inicial, que gera um JWT interno. Esse token é usado em conjunto com WebSocket para estabelecer uma conexão persistente de comunicação segura."
----
-
 # Integração de Auth — JWT + Chi + WebSocket
 
 Referência da arquitetura de autenticação do 42 Chat — como as três camadas (OAuth2 42, JWT interno, WebSocket) se conectam e como o token trafega do login até a conexão persistente.
-
-base_confidence: 0.5
-lifecycle: draft
 
 ## Camada 1: OAuth2 → JWT (Orquestração)
 
@@ -31,8 +24,6 @@ wsHandler  := ws.NewHandler(hub, jwtManager, queries) // Camada 3
 
 As três camadas são injetadas via constructor — sem globais, sem singletons.
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## JWT Claims & Context
 
@@ -69,8 +60,6 @@ func GetClaims(ctx context.Context) *Claims {
 
 Qualquer handler downstream pode chamar `auth.GetClaims(r.Context())` para obter `UserID` e `Login` do usuário autenticado — sem re-parse do token.
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## WebSocket Upgrade com Token
 
@@ -165,8 +154,6 @@ Upgrade → Connect(Hub) → readPump (loop) + writePump (loop)
                          broadcast "leave"
 ```
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## Rotas e Auth — Tabela Resumo
 
@@ -180,8 +167,6 @@ lifecycle: draft
 | `/api/users/{id}/stats` | `JWTMiddleware` → `Authorization: Bearer <jwt>` | GET |
 | `/ws` | Validação interna: `?token=<jwt>` ou `Sec-WebSocket-Protocol` | GET (Upgrade) |
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## Dependências
 

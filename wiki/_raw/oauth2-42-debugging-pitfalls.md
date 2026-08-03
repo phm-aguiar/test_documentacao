@@ -1,7 +1,3 @@
----
-resumo: "Este texto explora três problemas comuns em debugging do OAuth2 na 42 Intra, incluindo divergências no `redirect_uri`, sobrescrita de variáveis de ambiente pelo shell em Docker Compose e a duplicação da invocação de token em React StrictMode."
----
-
 # OAuth2 42 Debugging Pitfalls
 
 3 problemas não-óbvios que quebram o fluxo OAuth2 da 42 Intra.
@@ -57,8 +53,3 @@ useEffect(() => {
 }, [])
 ```
 
-## Relacionado
-
-- 42 API Specification
-- React + Vite Environment Config
-- [[journal/2026-06-18-sessao-feat100-oauth|Sessão 18/jun — Feature 100 + OAuth2]]

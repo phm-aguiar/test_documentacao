@@ -1,7 +1,3 @@
----
-resumo: "O recurso `chat` do Microsoft Graph representa conversas entre um ou mais participantes, categorizadas em tipos como 1:1, grupo e reunião. Este recurso é central para o modelo de mensagens Teams e está ligado a mensagens de chat, membros e aplicativos/tabs."
----
-
 ## Overview
 
 The `chat` resource in Microsoft Graph represents a conversation (chat) between one or more participants — users or applications. Chats are categorized into three types: **oneOnOne** (1:1 between two users), **group** (multi-user with a topic), and **meeting** (tied to an online meeting instance). This resource is central to the Teams messaging model and connects with chat messages, references/[[ms-graph-member-resource|members]], and references/[[ms-graph-apps-tabs-resource|apps/tabs]].

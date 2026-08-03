@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve lições aprendidas na implementação do modo 'coordinate' (protocolo LATTE) em uma feature de escala real, destacando a importância do namespace de pacote, a honra das dependências e a verificação empírica dos planos."
----
-
 # LATTE — Lições de Coordenação do Lead
 
 ## Context

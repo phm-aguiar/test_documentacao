@@ -1,7 +1,3 @@
----
-resumo: "O A-MapReduce é um framework multi-agente inspirado em MapReduce para tarefas de busca larga, utilizando uma memória experiencial que acumula e reutiliza insights passados para melhorar os resultados das buscas. O sistema utiliza agentes manager para decompor as tarefas, agentes de busca para executá-las em paralelo e um mecanismo de distilação para refinar os dados."
----
-
 # A-MapReduce — Executing Wide Search via Agentic MapReduce
 
 > Framework MapReduce com memória experiencial. Base para Feature 002.
@@ -52,14 +48,3 @@ Implementado como **[[projects/42_Framework/features/002-experiential-memory|Fea
 - **Cobertura: 100%**
 - **Scores: 0.10 ~ 0.81**
 
-## Relacionado
-
-- [[projects/42_Framework/features/002-experiential-memory|Feature 002]] — implementação no 42_Framework
-- [[projects/42_Framework/features/001-latte-coordination|Feature 001]] — fornece métricas de coordenação como utility signal
-- [[references/papers/LATTE|LATTE]] — coordination graph dinâmico (dependência para feedback loop)
-- [[references/papers/LangGraph-in-Production|LangGraph in Production]] — checkpointing e state pruning
-- [[concepts/obsidian-flow|Fluxo Obsidian]] — integração wiki ↔ pipeline
-- wiki-query — retrieval semântico (modo --semantic)
-- sdd-generate-tasks — consome hints no prompt do G₀
-- sdd-validate — métricas que alimentam o feedback loop
-- brain toolkit — wiki-query, wiki-ingest, wiki-distill

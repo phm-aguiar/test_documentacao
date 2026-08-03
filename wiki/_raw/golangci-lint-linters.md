@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve configurações de linting para várias ferramentas, incluindo asasalint para verificar uso perigoso de tipos genéricos em funções variádicas, bidichk para identificar sequências Unicode potencialmente arriscadas e copyloopvar para detectar cópias de variáveis de loop."
----
-
 # depguard
 
 ## asasalint

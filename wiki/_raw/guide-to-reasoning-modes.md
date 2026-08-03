@@ -1,7 +1,3 @@
----
-resumo: "O Signal-to-Mode Mapping é um sistema para identificar a melhor abordagem com base na linguagem e contexto do usuário. O Decision Type Mapping explica quais modos devem ser usados primariamente e secundariamente em diferentes tipos de decisões."
----
-
 ## Signal-to-Mode Mapping
 
 Analyze the user's language and context to identify which mode fits best.

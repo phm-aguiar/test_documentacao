@@ -1,7 +1,3 @@
----
-resumo: "O texto discute diferentes frameworks de mock para linguagens como Java, JavaScript e Ruby. Cada framework serve propósitos específicos: Mockito para Java em TDD/BDD, MockServer e WireMock para simular APIs HTTP, e test doubles em RSpec para Ruby."
----
-
 ## Java
 
 Different mocking frameworks may serve different purposes:

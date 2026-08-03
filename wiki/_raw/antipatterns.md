@@ -1,7 +1,3 @@
----
-resumo: "Gherkin Anti-Patterns é um guia para escrever cenários de teste em Gherkin de forma clara e eficaz, evitando padrões ruins como cenários longos, passos imperativos ou dados irrelevantes. O foco é garantir que os testes avaliem o comportamento esperado do sistema em vez da implementação."
----
-
 # Gherkin Anti-Patterns
 
 ## 1. Cenario com multiplos When/Then

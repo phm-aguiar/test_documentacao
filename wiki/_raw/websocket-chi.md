@@ -1,7 +1,3 @@
----
-resumo: "Chi é um roteador HTTP stateless, enquanto WebSocket é stateful e full-duplex. O 42 Chat usa Chi para autenticação e roteamento antes do upgrade HTTP para WebSocket, onde depois do upgrade, o WebSocket assume total controle."
----
-
 # WebSocket × Chi
 
 ## The Connection

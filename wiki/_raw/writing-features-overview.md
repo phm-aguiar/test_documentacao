@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como escrever recursos em arquivos `*.feature` usando a sintaxe Gherkin, suportando todos os keywords. Também aborda o uso de tags para executar subconjuntos de testes e como acessar as tags dentro das definições de passos."
----
-
 ## Writing features
 
 Write features in `*.feature` files using [Gherkin syntax](https://cucumber.io/docs/gherkin/reference/#keywords). All keywords are supported.

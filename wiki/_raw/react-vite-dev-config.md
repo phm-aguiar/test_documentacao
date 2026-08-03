@@ -1,7 +1,3 @@
----
-resumo: "O texto explica duas regras de configuração de desenvolvimento para React + Vite com alto impacto: dependência pre-bundling e padrões de atualização rápida. A first-bundling ajuda a acelerar o cold start, enquanto os padrões de atualização rápida garantem que as atualizações sejam instantâneas sem perda de estado."
----
-
 # React + Vite Development
 
 3 regras de configuração de desenvolvimento para React + Vite. Todas com impacto **HIGH**.

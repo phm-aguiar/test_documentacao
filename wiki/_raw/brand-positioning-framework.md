@@ -1,7 +1,3 @@
----
-resumo: "Este documento estruturado visa entender e definir a posição de um brand em relação ao mercado, identificando seu público-alvo, a categoria competitiva, diferencial do mercado e os pontos de valor que distingue da concorrência. O objetivo é criar uma declaração de posicionamento clara e persuasiva."
----
-
 ## Raw
 
 <!-- Verbatim quotes and examples. Record exact language. -->

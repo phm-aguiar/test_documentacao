@@ -1,7 +1,3 @@
----
-resumo: "O site foi criado usando o Gatsby, um framework de geração de sites estáticos baseado em React e JavaScript/TypeScript. Ele usa MDX para permitir o uso de componentes React nos arquivos Markdown."
----
-
 ## Table of Contents
 
 ## Technology

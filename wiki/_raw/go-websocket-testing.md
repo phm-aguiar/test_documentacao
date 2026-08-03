@@ -1,7 +1,3 @@
----
-resumo: "Este texto descreve estratégias e implementações para testar servidores WebSocket em Go, incluindo testes unitários, de integração e E2E. As ferramentas utilizadas são o pacote padrão `testing`, `httptest.Server` com cliente gorilla e testes baseados em goroutines."
----
-
 # Go WebSocket Testing
 
 ## Testing Strategy

@@ -1,7 +1,3 @@
----
-resumo: "O Three Amigos é uma técnica de reunião que envolve o produto owner, tester e desenvolvedor trabalhando juntos para transformar histórias do usuário em cenários Gherkin claros. Esta abordagem promove a colaboração e a geração de exemplos a partir das perspectivas de diferentes papéis."
----
-
 ## The Three Amigos
 
 *The Three Amigos* is a meeting that takes user stories and turns them into clean, thorough Gherkin scenarios. It involves three voices (at least):

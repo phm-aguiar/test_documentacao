@@ -1,7 +1,3 @@
----
-resumo: "O 'exhaustive' é uma ferramenta que verifica a exhaustividade de declarações switch em código Go, garantindo que todos os valores iota sejam cobertos. Também pode ser usado para verificar chaves em literais de mapa."
----
-
 # exhaustive
 
 > [!tldr] Checks exhaustiveness of enum switch statements in Go source code. Ensures all `iota` constants are covered in switch cases.

@@ -1,7 +1,3 @@
----
-resumo: "Os princípios básicos da documentação incluem clareza, consistência, precisão e acessibilidade, enquanto a voz e o tom devem ser profissionais e amigáveis, diretos, na segunda pessoa e usando o presente. A linguagem deve ser simples, concisa e evitar jargões técnicos excessivos."
----
-
 ## I. Core principles
 
 1. **Clarity:** Write for easy understanding. Prioritize clear, direct, and simple language.

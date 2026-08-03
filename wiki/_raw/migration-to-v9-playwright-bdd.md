@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve atualizações e mudanças de comportamento no Playwright, incluindo a necessidade de atualizar o Node.js para a versão 20+, remoção da opção `enrichReporterData` do configurador e alterações nos nomes padrão dos casos de teste em relatórios JUnit."
----
-
 ## Required actions
 
 ### Upgrade Node.js to 20+
@@ -120,10 +116,6 @@ This is transparent for most users. If you consume `@cucumber/messages` types di
 
 The `$step` BDD fixture now exposes the doc string media type as `docStringType`. This lets step definitions branch on the declared media type of a doc string. No action required — see [Doc strings: Using Media Types](#/writing-steps/doc-strings?id=using-media-types) for usage examples.
 
----
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## Thank you
 

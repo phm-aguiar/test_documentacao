@@ -1,7 +1,3 @@
----
-resumo: "Cucumber encontra automaticamente as definições de passos em qualquer arquivo .java dentro do diretório 'features/' durante a execução dos testes, buscando um arquivo Feature correspondente. É recomendado organizar as definições de passos em arquivos separados por conceitos de domínio para manter o código limpo e gerenciável."
----
-
 ## How Cucumber finds your features and step definitions
 
 Be aware that, regardless of the directory structure employed, Cucumber effectively flattens the `features/` directory tree when running tests. This means that anything ending in.java inside the directory in which Cucumber is run is treated as a step definition. In the same directory, Cucumber will search for a `Feature` corresponding to that step definition. This is either the default case or the location specified with the relevant option.

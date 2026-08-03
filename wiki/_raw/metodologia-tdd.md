@@ -1,7 +1,3 @@
----
-resumo: "O Test-Driven Development (TDD) é uma metodologia de desenvolvimento onde os testes são escritos antes do código, garantindo que ele funcione corretamente desde o início. O ciclo de desenvolvimento TDD segue o padrão 'Red-Green-Refactor' e inclui princípios como FIRST (Fail Fast, Isolation, Repeat), AAA (Arrange-Act-Assert) e naming conventions específicas para testes."
----
-
 # Metodologia TDD — Test-Driven Development
 
 
@@ -16,8 +12,6 @@ resumo: "O Test-Driven Development (TDD) é uma metodologia de desenvolvimento o
 5. [Organização de Testes](#organização-de-testes)
 6. [Quando Testar o Quê](#quando-testar-o-quê)
 7. [8 Anti-Patterns de TDD](#8-anti-patterns-de-tdd)
-
-base_confidence: 0.5
 
 ### 2. GREEN — Faça o Teste Passar
 
@@ -82,8 +76,6 @@ def get_greeting(name=None):
 - O teste realmente passa agora?
 - Estou pronto para refatorar?
 
-base_confidence: 0.5
-
 ### 4. COMMIT — Salve Seu Progresso
 
 **Objetivo:** Criar commits granulares e significativos.
@@ -136,9 +128,6 @@ Ambas são válidas. Escolha a que funciona para seu time.
 - Este é um checkpoint lógico?
 - Minha mensagem de commit explica claramente o que mudou?
 - O commit é pequeno o suficiente para ser revisado facilmente?
-
-base_confidence: 0.5
-
 
 ## Organização de Testes
 
@@ -230,9 +219,6 @@ def test_register_user(user_repository):
 | `class` | Uma vez por classe de teste | Setup compartilhado na classe |
 | `module` | Uma vez por módulo `.py` | Conexões de banco (read-only) |
 | `session` | Uma vez por sessão de teste | Configuração de ambiente |
-
-base_confidence: 0.5
-
 
 ## Resumo
 

@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como lidar com falsos positivos em analisadores de código, incluindo verificação de configurações de linters, exclusão por texto e opções de linha de comando para ignorar determinados tipos de problemas."
----
-
 ## Table of Contents
 
 False positives are inevitable, but we did our best to reduce their count. For example, we have a default enabled set of [exclude patterns](https://golangci.github.io/legacy-v1-doc/usage/configuration#command-line-options).

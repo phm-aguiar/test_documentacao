@@ -1,7 +1,3 @@
----
-resumo: "O bddgen é uma ferramenta que gera arquivos de teste em Playwright a partir de documentos Gherkin, permitindo a execução desses testes usando o comando npx playwright test. Também fornece opções para filtrar os testes por tags e definir caminhos personalizados para configurações."
----
-
 ## CLI
 
 ## bddgen test (or just bddgen)

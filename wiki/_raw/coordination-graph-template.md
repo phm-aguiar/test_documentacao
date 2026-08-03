@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve um gráfico de coordenação (Coordination Graph) que é uma ferramenta utilizada para gerenciar e monitorar tarefas em sistemas distribuídos. Ele inclui informações sobre o status das tarefas, a taxa de conclusão e métricas importantes como a quantidade de operações realizadas."
----
-
 # Coordination Graph — Feature `{{FEATURE_ID}}`
 
 > **Gerado em:** {{DATE}}
@@ -11,9 +7,6 @@ resumo: "O texto descreve um gráfico de coordenação (Coordination Graph) que 
 > **Total de nós:** {{TOTAL_NODES}} | **Total de arestas:** {{TOTAL_EDGES}}
 > **Rounds executados:** {{TOTAL_ROUNDS}} / {{MAX_ROUNDS}} | **Taxa de conclusão:** {{COMPLETION_RATE}}%
 
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## 📋 Tabela de Tasks
 
@@ -24,9 +17,7 @@ lifecycle: draft
 {{/each}}
 | *(fim da tabela)* | — | — | — | — |
 
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
+
 
 ## 📊 Métricas
 
@@ -63,9 +54,7 @@ lifecycle: draft
 | Total de ações | {{TOTAL_ACTIONS}} | Soma de todas as operações registradas no histórico |
 | Taxa de conclusão | {{COMPLETION_RATE}}% | (done + verified) / total_nodes × 100 |
 
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
+
 
 ## 📖 Legenda de Status (Referência Rápida)
 
@@ -76,10 +65,7 @@ lifecycle: draft
 - ❌ **released** — Task devolvida ao pool (straggler, timeout ou desistência)
 - 🔍 **verified** — Task passou por verificação adicional de qualidade
 
----
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
+
 
 *Template para `coordination-graph.md` — gerado pelo módulo `graph_persistence.py` do LATTE Coordination Engine.*
 *Referência: `wiki/references/toolkits/sdd/coordination-graph-template.md`*

@@ -1,7 +1,3 @@
----
-resumo: "Para testes complexos em Playwright BDD, é recomendado usar fixtures personalizadas criadas com `test.extend()`, que devem ser passadas para a função `createBdd()` para acessar essas fixtures nas definições de etapas. Isso permite definir e reutilizar variáveis de contexto específicas em cada teste."
----
-
 ## Add fixtures
 
 As your tests grow, you will most likely need some Playwright [fixtures](https://playwright.dev/docs/test-fixtures). This means you will use a custom `test` instance, created with `test.extend()`. For such cases, you should pass the custom test instance into the `createBdd()` function to have access to all your fixtures inside step definitions.

@@ -1,7 +1,3 @@
----
-resumo: "O 'gosmopolitan' é um linter para Go que verifica e relata antipadrões de internacionalização/localização em seu código-fonte. Já o 'govet' examina o código Go fonte e relata construturas suspeitas, similar ao comando 'go vet', usando seus passos."
----
-
 # govet
 
 ## gosmopolitan

@@ -1,7 +1,3 @@
----
-resumo: "O contexto em Go deve ser o primeiro parâmetro de funções e é usado para propagar cancelamentos, prazos de expiração e valores entre as chamadas. É importante não criar tipos personalizados de contexto e seguir padrões como derivar contextos e verificar cancelamento."
----
-
 # Go Context Usage
 
 ## Context as First Parameter

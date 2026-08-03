@@ -1,7 +1,3 @@
----
-resumo: "Parameter types in Cucumber permitem converter parâmetros de expressões Cucumber em objetos, suportando data tables, doc strings e tipos personalizados."
----
-
 ## Parameter types
 
 Parameter types let you convert parameters from [Cucumber expressions](https://cucumber.io/docs/cucumber/cucumber-expressions) to objects.

@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como integrar Cucumber com diferentes sistemas de integração contínua, incluindo Rake, JUnit e Jenkins. Sugere o uso do formato JUnit para gerar relatórios que podem ser facilmente interpretados por esses sistemas."
----
-
 ## Rake
 
 If your CI server is using [Rake](https://cucumber.io/docs/tools/ruby#rake), make sure that Rake executes your Cucumber task.

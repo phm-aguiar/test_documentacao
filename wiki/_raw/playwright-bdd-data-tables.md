@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como usar `DataTables` no Playwright-BDD para preencher formulários com múltiplos conjuntos de dados em formatos tabulares."
----
-
 ## Using DataTables
 
 Playwright-BDD provides full support of [`DataTables`](https://cucumber.io/docs/gherkin/reference/#data-tables). For example:

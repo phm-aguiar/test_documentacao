@@ -1,7 +1,3 @@
----
-resumo: "Este texto explora a extensão de conteúdo MDX através de plugins que operam em três estágios da compilação: remark (MD AST), rehype (HAST) e recma (ESTree). Além dos plugins específicos para MDX, aborda como os componentes podem ser passados, definidos ou importados em tempo de execução."
----
-
 # Estendendo MDX
 
 > Como transformar conteúdo MDX com plugins nos três estágios de compilação:
@@ -67,9 +63,3 @@ Criar plugins para MDX é similar a criar plugins remark/rehype/recma.
 Ver [unifiedjs.com/learn/](https://unifiedjs.com/learn/). Para partes MDX-specific,
 ler a [Arquitetura do `@mdx-js/mdx`](https://mdxjs.com/packages/mdx/#architecture).
 
-## Relacionado
-
-- [[references/mdx/what-is-mdx|O que é MDX?]]
-- Getting Started com MDX
-- [[references/mdx/using-mdx|Usando MDX]]
-- [[references/mdx/troubleshooting-mdx|Troubleshooting MDX]]

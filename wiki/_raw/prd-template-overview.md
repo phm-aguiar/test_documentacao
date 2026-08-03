@@ -1,7 +1,3 @@
----
-resumo: "O texto é uma estrutura para a documentação de um produto ou recurso, incluindo visão geral, objetivos, histórias do usuário, principais recursos, experiência do usuário e restrições técnicas. Cada seção oferece detalhes específicos para garantir que o produto seja bem planejado e implementado."
----
-
 ## Overview
 
 [Provide a high-level overview of your product/feature. Explain what problem it solves, who it is for, and why it is valuable.]

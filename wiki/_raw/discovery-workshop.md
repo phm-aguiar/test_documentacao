@@ -1,7 +1,3 @@
----
-resumo: "Um workshop de descoberta é uma conversa onde técnicos e pessoas de negócios colaboram para explorar, descobrir e concordar sobre o comportamento desejado para uma User Story. Eles usam diferentes métodos como Mapping de Exemplo, OOPSI Mapping e Feature Mapping."
----
-
 ## What is a discovery workshop?
 
 A discovery workshop is a conversation where technical and business people collaborate to explore, discover and agree as much as they can about the desired behaviour for a [User Story](https://cucumber.io/docs/terms/user-story/).

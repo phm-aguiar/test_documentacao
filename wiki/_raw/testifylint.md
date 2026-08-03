@@ -1,7 +1,3 @@
----
-resumo: "O 'testifylint' é um linter para o Go que verifica a utilização correta da biblioteca 'github.com/stretchr/testify'. Ele permite configurar quais verificadores de código serão ativados ou desativados."
----
-
 # testifylint
 
 ## tenv

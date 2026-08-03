@@ -1,7 +1,3 @@
----
-resumo: "Este guia abrange boas práticas em Go, apresentando princípios fundamentais como clareza, simplicidade e consistência, além de um catálogo de tópicos que cobrem formatação, nomes, declarações, controle de fluxo, funções e interfaces."
----
-
 # Go Style Guide Reference
 
 > [!tldr] Catálogo de 20 tópicos cobrindo boas práticas de Go, destilados dos

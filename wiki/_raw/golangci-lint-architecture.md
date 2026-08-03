@@ -1,7 +1,3 @@
----
-resumo: "O texto descreve um fluxo de execução para a ferramenta golangci-lint, que envolve inicialmente carregar pacotes, em seguida executar verificadores de código e finalmente realizar pós-processamento dos resultados."
----
-
 ## Table of Contents
 
 There are the following `golangci-lint` execution steps:

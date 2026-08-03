@@ -1,7 +1,3 @@
----
-resumo: "Go Generics introduz type parameters, permitindo a criação de funções e tipos genéricos que podem operar com diferentes tipos sem a necessidade de duplicação de código. Isso é útil quando múltiplos tipos compartilham lógica identica."
----
-
 # Go Generics and Type Parameters
 
 ## Type Parameter Naming

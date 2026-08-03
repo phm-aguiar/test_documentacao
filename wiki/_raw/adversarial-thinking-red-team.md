@@ -1,7 +1,3 @@
----
-resumo: "O red teaming é uma abordagem de pensamento adversarial que simula ataques para identificar vulnerabilidades, além da segurança, aplicável a competidores, usuários insatisfeitos e outros desafios. O RED Model, baseado no U.S. Army Applied Critical Thinking Handbook, oferece um guia tridimensional para analisar possíveis ameaças."
----
-
 ## Core Principle
 
 Red teaming asks: **"If someone wanted to break, exploit, or game this, how would they do it?"** The Fool adopts the mindset of an adversary — not to cause harm, but to find vulnerabilities before real adversaries do. This applies beyond security: competitors, disgruntled users, perverse incentives, and regulatory challenges are all adversarial forces.

@@ -1,7 +1,3 @@
----
-resumo: "Este é um modelo de revisão técnica, com foco em identificar e documentar problemas críticos e de impacto alto que podem ocorrer no código ou sistema em produção. O objetivo principal é garantir que todas as questões potencialmente prejudiciais sejam resolvidas antes da liberação do produto."
----
-
 ## Overview
 
 [1-3 lines: what was reviewed and the goal of the change]

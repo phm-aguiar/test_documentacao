@@ -1,7 +1,3 @@
----
-resumo: "O texto trata sobre problemas e soluções comuns ao usar MDX (Markdown with JSX), incluindo integração, uso da API, escrita em sintaxe MDX e erros de parsing."
----
-
 # Troubleshooting MDX
 
 > Problemas comuns e erros ao usar MDX, organizados por categoria.
@@ -65,9 +61,3 @@ Ocorre com `evaluate` ou `outputFormat: 'function-body'` quando usa
 Markdown blocks dentro de JSX só funcionam se as tags abrem e fecham na
 mesma linha (não produzem `<p>`). Em linhas separadas, produzem `<p>`.
 
-## Relacionado
-
-- [[references/mdx/what-is-mdx|O que é MDX?]]
-- Getting Started com MDX
-- references/mdx/[[using-mdx|Usando MDX]]
-- [[references/mdx/extending-mdx|Estendendo MDX]]

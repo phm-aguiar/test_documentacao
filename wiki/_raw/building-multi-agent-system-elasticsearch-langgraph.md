@@ -1,7 +1,3 @@
----
-resumo: "Este texto explora a criação de um sistema multi-agente para o qual implementa o padrão de reflexão, onde os agentes colaboram em loops de feedback estruturados para iterativamente melhorar suas respostas. O sistema usa LangGraph para orquestrar fluxos de trabalho cíclicos, Elasticsearch como base de dados com busca híbrida e modelo ELSER para busca semântica e aprendizado contínuo."
----
-
 ## Introduction
 
 Orchestrating multiple AI agents is the current challenge in production [LLM](https://www.elastic.co/what-is/large-language-models) systems. Just as an orchestra needs a conductor to coordinate musicians, multi-agent systems need intelligent orchestration to ensure specialized agents collaborate cohesively, learn from mistakes, and continuously improve.

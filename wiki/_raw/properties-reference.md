@@ -1,16 +1,7 @@
----
-resumo: "O texto explica como usar YAML frontmatter em notas para adicionar propriedades estruturadas, incluindo tipos de dados como texto, números, datas e listas, além de propriedades padrão e tags."
----
-
 # Properties (Frontmatter) Reference
 
 Properties use YAML frontmatter at the start of a note:
 
-```yaml
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-```
 
 ## Property Types
 
@@ -42,9 +33,3 @@ lifecycle: draft
 Tags can contain: letters (any language), numbers (not first character), underscores `_`, hyphens `-`, forward slashes `/` (for nesting).
 
 In frontmatter:
-
-```yaml
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-```

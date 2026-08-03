@@ -1,7 +1,3 @@
----
-resumo: "O framework SDD utiliza um wiki para compilar e estruturar conhecimento permanentemente, resolvendo o problema de amnésia cross-sessão em agentes de IA. Este método economiza tokens em sessões futuras ao fornecer acesso rápido e interligado ao conhecimento já criado."
----
-
 # Wiki Model — Knowledge Management do Framework
 
 > O framework SDD autônomo não só implementa código — ele **compila conhecimento**.
@@ -98,13 +94,3 @@ O fluxo é disparado pelo **agente principal** (o que está conversando com o hu
 > **Regra constitucional:** "Vault Obsidian fiel: após qualquer mudança estrutural,
 > o vault deve ser atualizado. Vault desatualizado bloqueia PR."
 
-## Relacionado
-
-- brain toolkit — Toolkit consolidado wiki/obsidian/docs
-- [[concepts/vault-taxonomy|Vault Taxonomy]] — Estrutura canônica de diretórios
-- [[concepts/obsidian-flow|Fluxo Obsidian]] — Integração wiki ↔ pipeline
-- references/toolkits/wiki/[[karpathy-pattern|Karpathy Pattern]] — Fundação teórica
-
-- [[concepts/obsidian-flow|Fluxo Obsidian]] — Como o subsistema wiki opera no dia a dia
-- [[concepts/sdd|SDD]] — Regra do vault fiel
-- [[concepts/sdd-workflow|SDD Workflow]] — Onde o wiki se encaixa no pipeline

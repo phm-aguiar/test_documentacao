@@ -1,13 +1,7 @@
----
-resumo: "O WebSocket Production de 42 Chat usa ping/pong frames para keepalive, com uma frequência de envio a cada 30 segundos e um prazo de resposta de 60 segundos. Se o pong não chegar no prazo, a conexão é encerrada."
----
-
 # WebSocket Production — Ping/Pong, Reconnect, Scaling & Rate Limiting
 
 Referência de padrões de produção para a camada WebSocket do 42 Chat. Baseado no código real em `internal/ws/handler.go`, `internal/ws/hub.go` e `internal/db/queries.go`.
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## Ping/Pong Keepalive
 
@@ -98,8 +92,6 @@ O `writePump` detecta o canal fechado (`!ok` no `case message`) e encerra.
 - **Heartbeat no client** — o servidor não espera pings do client, apenas envia e espera pongs. Se o client quiser detectar conexão morta, precisa implementar seu próprio timeout de inatividade.
 - **Reaproveitamento de conexão** — quando a conexão cai, não há tentativa de reconexão no servidor. A responsabilidade é do client (ver seção Reconnection).
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## Scaling Multi-Instance
 
@@ -209,8 +201,6 @@ func (h *Hub) StartRedisSubscriber() {
 - Clients podem perder mensagens em trânsito durante failover — o client deve buscar `/api/messages` no reconnect para preencher o gap
 - Cada instância deve usar um Redis connection pool separado
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## Rate Limiting por Client
 
@@ -291,8 +281,6 @@ if !client.limiter.Allow() {
 | Conexões por IP | 10 | Previne um único IP de exaurir file descriptors |
 | Conexões por user | 3 | Um user pode ter múltiplas abas, mas não dezenas |
 
-base_confidence: 0.5
-lifecycle: draft
 
 ## Resumo de Boas Práticas
 
@@ -317,9 +305,7 @@ lifecycle: draft
 - [ ] **Log sanitization** — tokens não devem aparecer em logs (query param `?token=` é problemático)
 - [ ] **Max connections** — limite global de conexões para evitar exaustão de file descriptors
 
----
-base_confidence: 0.5
-lifecycle: draft
+
 
 ## Dependências
 

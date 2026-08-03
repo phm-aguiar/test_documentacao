@@ -1,7 +1,3 @@
----
-resumo: "O GolangCI-Lint lida com configurações de dois locais: arquivos de configuração e opções da linha de comando. As opções da linha de comando têm prioridade sobre as do arquivo de configuração. O arquivo de configuração pode ser localizado em vários caminhos, começando pelo diretório atual até o diretório raiz ou na home directory do usuário. As opções dentro do arquivo são idênticas às opções da linha de comando."
----
-
 ## Table of Contents
 
 The config file has lower priority than command-line options. If the same bool/string/int option is provided on the command-line and in the config file, the option from command-line will be used. Slice options (e.g. list of enabled/disabled linters) are combined from the command-line and config file.

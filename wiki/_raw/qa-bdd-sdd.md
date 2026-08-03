@@ -1,7 +1,3 @@
----
-resumo: "No SDD, a qualidade é integrada ao pipeline, combinando BDD (Behavior-Driven Development) para definir os requisitos de negócio em termos de comportamento e TDD (Test-Driven Development) para implementar e validar o código. Essa abordagem garante que tanto o 'o quê' quanto o 'como' do sistema sejam adequadamente especificados e testados."
----
-
 # QA & BDD no Framework SDD
 
 > *Qualidade não é uma etapa final — é o fio condutor que conecta a especificação à implementação. No SDD, QA é embedded no pipeline, não um checkpoint externo.*
@@ -114,20 +110,6 @@ O **agent-qa** (spec 007) é um agente claude com persona fixa e **skills de tes
 - O agent-qa **não tem acesso web** — apenas terminal + file. As referências do vault são o conhecimento máximo disponível.
 
 ---
-
-## Relacionado
-
-- [[concepts/sdd|SDD — Spec-Driven Development]]
-- [[bdd-specification-process|Processo de Especificação BDD]]
-- [[gherkin-syntax|Sintaxe Gherkin]]
-- [[gherkin-best-practices|Gherkin — Boas Práticas]]
-- [[gherkin-examples|Exemplos de Gherkin]]
-- [[cucumber-basics|Cucumber & BDD]]
-- [[playwright-bdd|Playwright BDD]]
-- [[projects/42_chat/agents/agent-onboard|Agent Onboard]]
-- [[projects/42_chat/features/feature-006-agent-dev|Agent Dev (006)]]
-- `specs/features/007-agent-qa/spec.md` — Spec do agente QA
-- `specs/features/007-agent-qa/plan.md` — Plano arquitetural do agente QA
 
 ## Ver Também
 

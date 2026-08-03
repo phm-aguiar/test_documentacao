@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como usar Playwright-BDD com múltiplos projetos do Playwright, mostrando como configurar projetos com os mesmos ou diferentes arquivos de recursos e passos BDD."
----
-
 ## Projects
 
 You can use Playwright-BDD with multiple [Playwright projects](https://playwright.dev/docs/test-projects).

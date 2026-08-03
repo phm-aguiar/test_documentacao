@@ -1,15 +1,8 @@
----
-resumo: "O texto aborda o conceito de observabilidade em produção, focando especificamente no uso do logger estruturado `log/slog` da Go 1.21+ para registrar logs com nível, atributos estruturados e suporte a diferentes formatos (JSON e texto). A configuração padrão inclui a criação de um logger que pode ser usado em toda a aplicação."
----
-
 # Observabilidade em Produção
 
 Guia de padrões de observabilidade para o **42_chat** — aplicação Go com Chi router,
 deploy em AWS EC2, stack de monitoramento Datadog.
 
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## 2. Logging Estruturado
 
@@ -147,9 +140,6 @@ func LoggerFromContext(ctx context.Context) *slog.Logger {
 - **Payloads gigantes**: body inteiro de upload. Logar tamanho, não conteúdo.
 - **Logs em loop tight**: usar `slog.LogAttrs` com rate-limiting se necessário
 
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## 4. Datadog Integration
 
@@ -326,9 +316,6 @@ Widgets recomendados para o dashboard de produção:
 | Goroutines           | `avg:app.goroutines`                     | Timeseries   |
 | Uptime / Health      | `http_check` do endpoint `/api/health`   | Check Status |
 
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## 6. Checklist de Produção
 
@@ -384,10 +371,6 @@ Antes de subir para AWS EC2, verificar:
 - [ ] `DD_API_KEY` injetado via Secrets Manager ou variável de ambiente
 - [ ] Datadog Agent configurado como systemd service com auto-restart
 
----
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
 
 ## Referências
 

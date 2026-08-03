@@ -1,7 +1,3 @@
----
-resumo: "O Go possui convenções de nomenclatura específicas para identificadores, interfaces, constantes e funções/métodos, com o objetivo de manter o código limpo, conciso e fácil de entender."
----
-
 # Go Naming Conventions
 
 

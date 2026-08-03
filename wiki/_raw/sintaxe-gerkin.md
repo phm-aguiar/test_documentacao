@@ -1,7 +1,3 @@
----
-resumo: "Gherkin Syntax Reference é uma linguagem de domínio específico (DSL) usada para descrever comportamentos e cenários de sistema em um formato legível, facilitando a comunicação entre equipes técnicas. Ela suporta vários idiomas e segue uma estrutura básica com keywords como 'Funcionalidade', 'Cenario', 'Dado', 'Quando' e 'Entao'."
----
-
 # Gherkin Syntax Reference
 
 ## Palavras-chave

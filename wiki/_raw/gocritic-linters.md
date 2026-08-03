@@ -1,7 +1,3 @@
----
-resumo: "O gocritic é um linter para Go que verifica vários problemas de código, incluindo atribuições com muitos identificadores em branco, fragmentos de código duplicados e palavras duplicadas. Também possui o errcheck, que verifica erros não verificados no código Go."
----
-
 # gocritic
 
 ## dogsled

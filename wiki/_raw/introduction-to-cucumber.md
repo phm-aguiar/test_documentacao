@@ -1,7 +1,3 @@
----
-resumo: "Cucumber é uma ferramenta de automação de testes baseada em comportamento, que lê especificações executáveis escritas em linguagem humana usando o formato Gherkin. Essas especificações são usadas para validar se o software atende aos requisitos estabelecidos."
----
-
 ## What is Cucumber?
 
 Ok, now that you know that BDD is about discovery, collaboration and examples (and not testing), let's take a look at Cucumber.

@@ -1,7 +1,3 @@
----
-resumo: "O texto apresenta diversas ferramentas e bibliotecas para automação de testes de API em diferentes linguagens, incluindo RestAssured para Java, PactumJS para JavaScript, HTTParty, Net::HTTP e Faraday para Ruby, além de IDEs como RubyMine com suporte a testes RESTful."
----
-
 ## For JVM
 
 - [RestAssured](http://rest-assured.io/) is an API automation tool for Java. You can use RestAssured in your step definitions to make API calls and verify responses.

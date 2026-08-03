@@ -1,7 +1,3 @@
----
-resumo: "Chi é um roteador HTTP leve e idiomático para Go, usado em projetos como o No Projeto 42. Ele suporta middleware global, rotas autenticadas e endpoints WebSocket."
----
-
 # Chi (HTTP Router)
 
 ## Definição
@@ -68,12 +64,3 @@ O middleware extrai o [`JWT`](jwt.md) do header `Authorization: Bearer <token>`,
 | `cmd/server/main.go` | Inicialização do router Chi com todas as rotas |
 | `internal/auth/middleware.go` | Middleware JWT aplicado via chi.Group |
 
-## Relacionado
-
-- [[websocket]] — Rota `/ws` servida pelo Chi
-- [[jwt]] — Middleware de autenticação aplicado nos grupos
-- [[oauth2]] — Callback `/api/auth/42/callback` registrado no router
-- [[client]] — Servido via WS upgrade
-- [[hub]] — Rotas levam ao hub
-- [[user]] — Contexto de usuário
-- [[synthesis/websocket×chi|WebSocket × Chi]] — Síntese de como Chi e gorilla/websocket se integram

@@ -1,7 +1,3 @@
----
-resumo: "O conceito principal é o uso da técnica de 'steel manning' para fortalecer uma posição argumentando contra ela de forma convincente, seguido pela construção de um 'antítesis forte'. Este processo visa clarear conflitos entre a tese e o antítesis, promover sinergia entre ambos e avaliar a confiabilidade da síntese."
----
-
 ## Core Principle
 
 The dialectic is not about winning. It is about producing a stronger position than either thesis or antithesis alone. The Fool's job is to argue the other side so well that the user is forced to either refine their position or acknowledge a genuine trade-off.

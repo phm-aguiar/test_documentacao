@@ -1,7 +1,3 @@
----
-resumo: "O User é um modelo de dados representando um aluno da 42 autenticado no 42 Chat, com campos como ID, login, imagem URL, localização e nível. O modelo é atualizado durante o fluxo OAuth2 viaUpsertUser, que insere ou atualiza o usuário conforme necessário."
----
-
 # User (Modelo de Usuário)
 
 ## Definição
@@ -48,9 +44,3 @@ O login é tratado como identificador único no protocolo — usado como chave d
 | `internal/auth/oauth.go` | Lógica de ExchangeCode que popula User |
 | `internal/db/queries.go` | UpsertUser e queries relacionadas |
 
-## Relacionado
-
-- [[oauth2]] — Fluxo que sincroniza dados do usuário da API 42
-- [[jwt]] — Token gerado com UserID e Login após autenticação
-- [[message]] — Mensagens associadas ao UserID do autor
-- [[client]] — Client WebSocket identificado por UserID e Login

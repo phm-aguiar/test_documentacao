@@ -1,7 +1,3 @@
----
-resumo: "Playwright-BDD suporta TypeScript v5 decorators para definir passos dentro de Models de Objeto de Página (POM). Os decorators `@Fixture`, `@Given`, `@When` e `@Then` são usados para vincular a classe à fixture do Playwright e aplicar as anotações aos métodos específicos."
----
-
 ## Decorators
 
 Playwright-BDD supports [TypeScript v5 decorators](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html#decorators) as a convenient way to define steps right inside [Page Object Models (POM)](https://playwright.dev/docs/pom).

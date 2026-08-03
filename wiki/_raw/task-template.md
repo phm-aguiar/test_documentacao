@@ -1,7 +1,3 @@
----
-resumo: "O texto apresenta uma estrutura básica para um projeto ou tarefa técnica, incluindo descrições de subtarefas, detalhes de implementação e critérios de sucesso."
----
-
 ## Overview
 
 [Brief description of the task]

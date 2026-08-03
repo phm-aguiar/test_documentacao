@@ -1,7 +1,3 @@
----
-resumo: "O texto explica como inserir diversos tipos de conteúdo em um documento, incluindo notas, imagens, áudios, PDFs, bases de dados e resultados de busca."
----
-
 # Embeds Reference
 
 ## Embed Notes

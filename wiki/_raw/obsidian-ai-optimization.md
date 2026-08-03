@@ -1,7 +1,3 @@
----
-resumo: "Este texto discute estratégias de engenharia para otimizar vaults Obsidian como bases de conhecimento adequadas para LLMs e RAG, enfatizando heading-aware chunking, atomicidade e pesquisa híbrida."
----
-
 # Otimização de Obsidian para IA
 
 > Estratégias de engenharia para transformar vaults Obsidian em bases de conhecimento otimizadas para LLMs e RAG.
@@ -35,10 +31,3 @@ resumo: "Este texto discute estratégias de engenharia para otimizar vaults Obsi
 2. **34 docs sem frontmatter** — invisíveis para busca por tags, sem tier
 3. **Thresholds** — queries poderiam usar 0.50 (mais permissivo), cross-links 0.70 (mais rigoroso)
 
-## Relacionado
-
-- [[references/papers/LATTE|LATTE]] — coordination graph
-- references/papers/[[A-MapReduce|[[A-MapReduce]]]] — experiential memory
-- [[projects/42_Framework/features/002-experiential-memory|Feature 002]] — Wiki Experiential Memory
-- projects/42_Framework/features/[[003-hybrid-retrieval|Feature 003]] — Wiki Hybrid Retrieval & Normalization
-- [[concepts/obsidian-flow|Fluxo Obsidian]]

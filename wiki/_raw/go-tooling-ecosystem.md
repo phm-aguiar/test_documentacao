@@ -1,7 +1,3 @@
----
-resumo: "O ecossistema de ferramentas Go se concentra em resolver problemas um após o outro, começando com formatação automática e avançando até análises estáticas complexas, revisões de código e tools intelectuais."
----
-
 # Go Tooling Ecosystem
 
 ## The Connection

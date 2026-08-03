@@ -1,7 +1,3 @@
----
-resumo: "JWT é um mecanismo de autenticação usado no 42 Chat, geração e validação dos tokens são feitas pelo JWTManager, que usa HMAC-SHA256 e expiração de 12 horas. Os tokens contêm claims personalizados e padrões."
----
-
 # JWT (JSON Web Token)
 
 ## Definição
@@ -69,9 +65,3 @@ O `JWTMiddleware` (em `internal/auth/middleware.go`) extrai o token do header `A
 
 - [[synthesis/oauth2×jwt|OAuth2 × JWT]] — Análise cruzada do fluxo authorization code → token interno
 
-## Relacionado
-
-- [[oauth2]] — Fluxo que antecede a geração do JWT
-- [[user]] — Dados embutidos nas claims do token
-- [[client]] — Client WebSocket autenticado via JWT
-- [[chi]] — Router onde o middleware JWT é aplicado

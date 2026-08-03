@@ -1,7 +1,3 @@
----
-resumo: "A documentação em Go deve ser clara e completa, utilizando normas específicas como frases completas, capitalização adequada e marcação de campos opcionais. A documentação deve focar em comportamentos não óbvios e incluir informações sobre parâmetros, contextos, concorrência, limpeza de recursos e erros."
----
-
 # Go Documentation
 
 

@@ -1,7 +1,3 @@
----
-resumo: "O Hub é o componente central do 42 Chat que gerencia conexões WebSocket, coordena broadcasts e notificações de sistema. Ele utiliza uma abordagem híbrida de concorrência para lidar com múltiplos clientes."
----
-
 # Hub (WebSocket Hub)
 
 ## Definição
@@ -33,11 +29,3 @@ Ele é injetado no [`Handler`](client.md) WebSocket, que o utiliza para:
 | `internal/ws/hub.go` | Implementação do Hub (196 linhas) |
 | `internal/ws/hub_test.go` | Testes unitários do Hub |
 
-## Relacionado
-
-- [[client]] — Client WebSocket gerenciado pelo Hub
-- [[message]] — Payload trafegado nos broadcasts
-- [[websocket]] — Protocolo de comunicação subjacente
-- [[chi]] — Roteador HTTP que expõe o endpoint `/ws`
-- [[jwt]] — Autenticação no Connect
-- [[user]] — Tracks connected users via UserID

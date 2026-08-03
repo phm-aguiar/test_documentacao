@@ -1,7 +1,3 @@
----
-resumo: "O Playwright oferece uma alternativa melhor aos hooks chamada fixtures, que podem substituir completamente os hooks e fornecer muitos benefícios. As fixtures permitem encapsular a lógica de setup e teardown em funções reutilizáveis, facilitando a manutenção e a leitura dos testes."
----
-
 ## Fixtures
 
 Although hooks are a well-known concept, Playwright offers a better alternative - [fixtures](https://playwright.dev/docs/test-fixtures#introduction). In most cases, fixtures can fully replace hooks and provide [many advantages](https://playwright.dev/docs/test-fixtures#with-fixtures). By default, always consider using fixtures.

@@ -1,7 +1,3 @@
----
-resumo: "O misspell é uma ferramenta de correção ortográfica rápida para arquivos em inglês, especialmente projetos Go. Permite verificar e corrigir erros gramaticais comuns em textos, comentários e outros tipos de fontes."
----
-
 # misspell
 
 > [!tldr] Correct commonly misspelled English words in source files. 100-1000x faster than other spelling correctors. For `.go` files, only checks spelling in comments.

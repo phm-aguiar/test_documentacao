@@ -1,7 +1,3 @@
----
-resumo: "O Recipe Step Executor é uma implementação em Python de um executor de workflows multi-ETAPA usado como teste de fumaça para validação de especificações Gherkin. O executor suporta features como execução condicional, dependências entre passos, reexecução com backoff exponencial, tratamento de timeouts e captura de output via templates."
----
-
 # Recipe Step Executor — Executor de Workflows Multi-Step
 
 Implementação de referência em Python de um executor de passos de receita usado como smoke-test para validação de especificações Gherkin. O executor foi o alvo do experimento controlado que demonstrou a eficácia de Gherkin (+26% sobre English-only) para requisitos comportamentais.

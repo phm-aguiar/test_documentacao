@@ -1,7 +1,3 @@
----
-resumo: "Este documento descreve o posicionamento da marca, incluindo declarações de posição, prisma de identidade de marca do Kapferer e resumo de voz e tom. Também aborda a distinção entre a marca fundadora e a organizacional e lista práticas próximas."
----
-
 ## Raw
 
 <!-- Module 90 consolidates outputs from Modules 10–70; minimal new raw input is

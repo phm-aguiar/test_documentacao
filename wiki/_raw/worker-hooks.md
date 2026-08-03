@@ -1,7 +1,3 @@
----
-resumo: "O conceito principal é o `BeforeWorker` (ou `BeforeAll`) em Playwright-BDD, que executa uma única vez em cada worker antes de todos os cenários. Permite hooks personalizados com tags, nome e tempo limite."
----
-
 ## Worker Hooks
 
 ## BeforeWorker / BeforeAll

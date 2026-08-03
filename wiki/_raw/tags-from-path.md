@@ -1,11 +1,3 @@
----
-resumo: "O uso de diretórios e arquivos com prefixo `@` no caminho das funcionalidades permite a atribuição automática de tags, facilitando a organização e isolamento de testes."
----
-
-summary: "Knowledge page - summary pending"
-base_confidence: 0.5
-lifecycle: draft
-
 Tags from path is a powerful way to automatically assign tags to features via **`@` -prefixed directories or filenames**. It allows binding features to step definitions and reduces explicit tagging.
 
 Example:

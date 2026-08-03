@@ -1,7 +1,3 @@
----
-resumo: "As skills estendem as capacidades de Claude, permitindo a criação de arquivos `SKILL.md` com instruções específicas que o agente pode usar quando necessário. Eles suportam diretórios para suporte, frontmatter para controle de invocação e injeção dinâmica de contexto."
----
-
 # Claude Code — Skills
 
 > Documentação canônica Claude Code sobre skills. Formato aberto [Agent Skills](https://agentskills.io). Página "Estenda Claude com skills" do https://code.claude.com/docs/llms.txt. **Aplicabilidade direta ao claude Agent** (sistema de skills funciona segundo o mesmo padrão).

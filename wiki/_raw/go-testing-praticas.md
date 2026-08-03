@@ -1,7 +1,3 @@
----
-resumo: "Go Testing é uma biblioteca de teste para o Go, que suporta várias abordagens para testes unitários, como t.Error, t.Fatal, cmp.Diff e Table-driven Tests. É recomendado usar a biblioteca padrão do Go em vez de bibliotecas de terceiros para garantir compatibilidade e consistência."
----
-
 # Go Testing
 
 ## Quick Reference

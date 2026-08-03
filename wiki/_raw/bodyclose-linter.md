@@ -1,7 +1,3 @@
----
-resumo: "O 'bodyclose' é uma ferramenta de análise estática que verifica se o 'res.Body' em código HTTP cliente é corretamente fechado, evitando vazamentos de conexão TCP."
----
-
 # bodyclose
 
 > [!tldr] Static analysis tool which checks whether `res.Body` is correctly closed. Essential for HTTP client code to prevent TCP connection leaks.
