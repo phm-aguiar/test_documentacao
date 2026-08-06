@@ -1,5 +1,6 @@
+# BeforeAll / AfterAll run once per worker
 
-`BeforeAll` / `AfterAll` run **once per worker**, not once for the entire test run. This may not be what you want. For example, if you populate a database with test data, there's no need to repopulate it in every worker:
+`BeforeAll` / `AfterAll` hooks run **once per worker**, not once for the entire test run. This may not be what you want. For example, if you populate a database with test data, there's no need to repopulate it in every worker:
 
 ```ts
 import { BeforeWorker } from './fixtures';
@@ -58,7 +59,7 @@ export const test = base.extend({
   },
 });
 
-export const { Given, When, Then } = createBdd(test);
+export const { Given, When, Then } = createBDD(test);
 ```
 
 This can significantly speed up your tests in fully parallel and sharded runs.

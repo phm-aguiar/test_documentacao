@@ -1,4 +1,4 @@
-## Fixtures
+# Fixtures
 
 Although hooks are a well-known concept, Playwright offers a better alternative - [fixtures](https://playwright.dev/docs/test-fixtures#introduction). In most cases, fixtures can fully replace hooks and provide [many advantages](https://playwright.dev/docs/test-fixtures#with-fixtures). By default, always consider using fixtures.
 

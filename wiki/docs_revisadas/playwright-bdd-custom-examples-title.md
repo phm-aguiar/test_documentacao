@@ -1,3 +1,5 @@
+# Playwright BDD Custom Examples Title
+
 #### 1. Use scenario name as a template
 
 You can add column names like `<column>` to the scenario name. In that case, the scenario name will be used as a title template for generated examples.

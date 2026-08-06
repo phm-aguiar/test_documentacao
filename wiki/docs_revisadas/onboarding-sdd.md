@@ -1,7 +1,6 @@
 # Onboarding — Começando com o Framework SDD
 
-> Você tem uma ideia de projeto e quer usar o framework SDD pra transformá-la em código.
-> Este guia cobre do zero à primeira feature implementada.
+Você tem uma ideia de projeto e quer usar o framework SDD pra transformá-la em código. Este guia cobre do zero à primeira feature implementada.
 
 ## Pré-requisitos
 
@@ -154,4 +153,3 @@ sdd-validate
 3. **Revise specs:** O agente gera bem, mas revisão humana evita retrabalho
 4. **Vault é memória:** Tudo que você decide fica registrado no `wiki/`. Não precisa lembrar
 5. **Constitution é lei:** Leia `constitution.md` antes de qualquer decisão arquitetural
-

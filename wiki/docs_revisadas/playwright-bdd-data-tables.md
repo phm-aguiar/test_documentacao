@@ -1,4 +1,4 @@
-## Using DataTables
+# Using DataTables
 
 Playwright-BDD provides full support of [`DataTables`](https://cucumber.io/docs/gherkin/reference/#data-tables). For example:
 

@@ -1,11 +1,14 @@
-#### Implementation
+# Passing Data Between Scenarios
+
+## Implementation
 
 The implementation uses two fixtures:
 
 - test-scoped `ctx`: holds context for the current file
 - worker-scoped `ctxMap`: holds a map of all contexts and files in a worker
+
 ```ts
-import { test as base, createBdd } from 'playwright-bdd';
+import { test as base, createBDD } from 'playwright-bdd';
 
 // context shared between scenarios in a file
 type Ctx = { page: Page };
@@ -25,10 +28,10 @@ export const test = base.extend<{ ctx: Ctx }, { ctxMap: Record<string, Ctx> }>({
   }, { scope: 'worker' }],
 });
 
-export const { Given, When, Then } = createBdd(test);
+export const { Given, When, Then } = createBDD(test);
 ```
 
-#### Usage
+## Usage
 
 Now you can use `ctx` fixture in steps, it will persist between scenarios:
 

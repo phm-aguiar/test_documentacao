@@ -1,4 +1,4 @@
-## Playwright-BDD
+# Playwright-BDD
 
 Run [BDD](https://cucumber.io/docs/bdd/) tests with [Playwright](https://playwright.dev/) runner
 
@@ -36,7 +36,7 @@ Playwright-BDD extends Playwright with BDD capabilities, offering:
 
 A typical command to run tests with Playwright-BDD is:
 
-```
+```bash
 npx bddgen && npx playwright test
 ```
 

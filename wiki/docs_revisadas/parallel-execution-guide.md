@@ -1,3 +1,5 @@
+# Parallel Execution Guide
+
 ## JUnit 5
 
 Cucumber Scenarios can be executed in parallel using the **JUnit Platform**.
@@ -6,10 +8,11 @@ See the [cucumber-junit-platform-engine documentation](https://github.com/cucumb
 
 ## JUnit 4
 
-Cucumber can be executed in parallel using **JUnit and Maven test execution plugins**. In JUnit the **feature files are run in parallel rather than scenarios**, which means **all the scenarios in a feature file will be executed by the same thread**. You can use either Maven Surefire or Failsafe plugin to execute the runners.
+Cucumber can be executed in parallel using **JUnit and Maven test execution plugins**. In JUnit, the **feature files are run in parallel rather than scenarios**, which means **all the scenarios in a feature file will be executed by the same thread**. You can use either Maven Surefire or Failsafe plugin to execute the runners.
 
 - Create a Maven project in your favorite IDE using the [cucumber-archetype](https://cucumber.io/docs/guides/10-minute-tutorial/#create-an-empty-cucumber-project) or by adding Cucumber dependencies to the POM as detailed [here](https://cucumber.io/docs/installation/java#maven) and Junit dependencies [here](https://cucumber.io/docs/cucumber/checking-assertions#junit).
 - Create a **parallel** folder (or any other name) in `src/test/resources` path and add the two feature files (`scenarios.feature` and `scenario-outlines.feature`) inside it.
+
 ```markdown
 Feature: Scenarios feature file
 
@@ -19,6 +22,7 @@ Feature: Scenarios feature file
   Scenario: Scenario Number Two
     Given Step from 'Scenario 2' in 'scenarios' feature file
 ```
+
 ```markdown
 Feature: Scenario Outlines feature file
 
@@ -30,7 +34,9 @@ Feature: Scenario Outlines feature file
       | Scenario Outline Row 1 |
       | Scenario Outline Row 2 |
 ```
+
 - Add the **step definition class** to the `parallel` package (same name as folder above for automatic pickup by runner) in `src/test/java` folder.
+
 ```java
 package parallel;
 
@@ -46,7 +52,9 @@ public class StepDefinitions {
     }
 }
 ```
+
 - Add a cucumber **runner** using the `RunWith` annotation in the `parallel` package (same name as step definition package) in the `src/test/java` folder.
+
 ```java
 package parallel;
 
@@ -57,7 +65,9 @@ import org.junit.runner.RunWith;
 public class RunCucumberTest {
 }
 ```
+
 - Add the **Surefire plugin configuration** to the `build` section to the `POM`.
+
 ```shell
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
@@ -69,14 +79,18 @@ public class RunCucumberTest {
     </configuration>
 </plugin>
 ```
+
 - Use the Maven `install` or a suitable command to **execute** the `POM`. This should run in parallel threaded mode. You should see a result similar to below. It is important to note that **both the scenarios in the file (`scenarios.feature`) are executed by thread with ID 14**. Similarly **both the rows of the scenario outline in the file (`scenario-outlines.feature`) are executed by thread with ID 13**.
+
 ```shell
 Thread ID - 13 - Scenario Outline Row 1 from scenario-outlines feature file.
 Thread ID - 13 - Scenario Outline Row 2 from scenario-outlines feature file.
 Thread ID - 14 - Scenario 1 from scenarios feature file.
 Thread ID - 14 - Scenario 2 from scenarios feature file.
 ```
-- To execute using a Maven **Failsafe plugin include the below configuration** in the `build` section to the `POM`. Rename the runner class to `RunCucumberIT`.
+
+- To execute using a Maven **Failsafe plugin** include the below configuration in the `build` section to the `POM`. Rename the runner class to `RunCucumberIT`.
+
 ```shell
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
@@ -127,11 +141,12 @@ In case of **multiple runners** one can also set the parallel option to `classes
 
 ## TestNG
 
-Cucumber can be executed in parallel using **TestNG and Maven test execution plugins** by setting the **dataprovider parallel option to true**. In TestNG the **scenarios and rows in a scenario outline are executed in multiple threads**. One can use either Maven Surefire or Failsafe plugin for executing the runners.
+Cucumber can be executed in parallel using **TestNG and Maven test execution plugins** by setting the **dataprovider parallel option to true**. In TestNG, the **scenarios and rows in a scenario outline are executed in multiple threads**. One can use either Maven Surefire or Failsafe plugin for executing the runners.
 
 - Create a Maven project in your favorite IDE adding Cucumber dependencies to the POM as detailed [here](https://cucumber.io/docs/installation/java#maven) and TestNG dependencies [here](https://cucumber.io/docs/cucumber/checking-assertions/#testng).
 - Add the two feature files (`scenarios.feature` and `scenario-outlines.feature`) and **step definition class** as described in the JUnit section.
 - Add a cucumber **runner** by **extending** the `AbstractTestNGCucumberTests` class and **overriding the scenarios method** in the `parallel` package (same name as step definition package) in `src/test/java` folder. Set the **parallel option value to true** for the DataProvider annotation.
+
 ```java
 package parallel;
 
@@ -147,7 +162,9 @@ public class RunCucumberTest extends AbstractTestNGCucumberTests{
     }
 }
 ```
+
 - Add the Maven **Surefire plugin configuration** to the `build` section of the `POM`.
+
 ```shell
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
@@ -155,13 +172,16 @@ public class RunCucumberTest extends AbstractTestNGCucumberTests{
     <version>2.22.0</version>
 </plugin>
 ```
+
 - Use the Maven `install` or a suitable command to **execute the POM**. This should run in parallel thread mode. You should see a result similar to below. The **scenarios and rows of the scenario outlines are executed in different threads**.
+
 ```shell
 Thread ID - 15 - Scenario Outline Row 2 from scenario-outlines feature file.
 Thread ID - 14 - Scenario Outline Row 1 from scenario-outlines feature file.
 Thread ID - 16 - Scenario 1 from scenarios feature file.
 Thread ID - 17 - Scenario 2 from scenarios feature file.
 ```
+
 - To execute using a Maven **Failsafe plugin**, setup the `POM` as described in the JUnit section. Remove the `parallel` and `useUnlimitedThreads` settings in the `configuration` part.
 
 The default **thread count of the dataprovider** in parallel mode is **10**. To change this the `dataproviderthreadcount` property needs to be added to the `configuration` section of the Surefire or Failsafe plugin in the `POM`.
@@ -195,14 +215,19 @@ Follow the steps below to **execute the command from a terminal**.
 - Add the two feature files (`scenarios.feature` and `scenario-outlines.feature`) and **step definition class** as described in the JUnit section.
 - Open up a **terminal window** and navigate to the source folder of the project, in this case **parallel**.
 - Compile the step definition class. Add the **path to the folder containing cucumber jars to the classpath** using the **\-cp** option.
+
 ```shell
 javac -cp .;<path to cucumber jar folder>/* ./parallel/StepDefs.java
 ```
+
 - Execute using the below command.
+
 ```shell
 java -cp .;<path to cucumber jar folder>/* io.cucumber.core.cli.Main --threads 4 -g parallel parallel
 ```
+
 - You should get a console output similar to below.
+
 ```shell
 Thread ID - 11 - Scenario Outline Row 1 from scenario-outlines feature file.
 Thread ID - 14 - Scenario 2 from scenarios feature file.

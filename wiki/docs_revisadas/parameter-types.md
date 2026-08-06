@@ -1,4 +1,4 @@
-## Parameter types
+# Parameter Types
 
 Parameter types let you convert parameters from [Cucumber expressions](https://cucumber.io/docs/cucumber/cucumber-expressions) to objects.
 
@@ -18,12 +18,16 @@ import java.util.Map;
 public class StepDefinitions {
 
     @DataTableType
+    public List<Map<String, String>> authors(Map<String, String> entry) {
+        return List.of(
             entry.get("firstName"),
             entry.get("lastName"),
-            entry.get("famousBook"));
+            entry.get("famousBook")
+        );
     }
 
     @Given("These are my favorite authors")
+    public void these_are_my_favorite_authors(List<Map<String, String>> authors) {
         // step implementation
     }
 }
@@ -96,10 +100,12 @@ public class LambdaStepDefinitions implements En {
 
     public LambdaStepDefinitions() {
 
-            entry.get("firstName"),
-            entry.get("lastName"),
-            entry.get("famousBook")
-        ));
+        DataTableType("authors", (Map<String, String> entry) ->
+            List.of(
+                entry.get("firstName"),
+                entry.get("lastName"),
+                entry.get("famousBook")
+            ));
 
         ParameterType("book", ".*", (String bookName) -> new Book(bookName));
 

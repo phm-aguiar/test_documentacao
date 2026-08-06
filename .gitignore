@@ -1,0 +1,5 @@
+openvino-env/
+qwen-openvino/
+cache_npu/*
+nuextract-int8-npu/
+qwen-int8-npu/

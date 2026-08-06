@@ -1,4 +1,4 @@
-## Using Doc Strings
+# Using Doc Strings
 
 Playwright-BDD supports [Gherkin "doc strings"](https://cucumber.io/docs/gherkin/reference/#doc-strings); multi-line blocks that follow a step and contain long text content, which may be annotated with a media type.
 
@@ -23,7 +23,7 @@ Step definition:
 ```ts
 import { createBdd } from 'playwright-bdd';
 
-const { When } = createBdd();
+const { When } = createBDD();
 
 When('Fill {string} with:', async ({ page }, selector: string, docString: string) => {
   await page.fill(selector, docString);
@@ -52,7 +52,7 @@ Playwright-BDD does not parse the content of a doc string based on its media typ
 ```ts
 import { createBdd } from 'playwright-bdd';
 
-const { When } = createBdd();
+const { When } = createBDD();
 
 When('Fill page with:', async ({ page, $step }, docString: string) => {
   if ($step.docStringType !== 'json') {

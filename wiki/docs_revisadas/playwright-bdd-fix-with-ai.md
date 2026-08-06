@@ -1,16 +1,19 @@
+# Playwright BDD Fix with AI
+
 ## How to enable
 
 1. Ensure you're on **Playwright v1.49** or newer. The Fix with AI feature requires [ARIA-snapshots](https://playwright.dev/docs/release-notes#aria-snapshots) to be available.
 2. Ensure you're on **Playwright-BDD v8.1.0** or newer
 3. Add the `aiFix` section to the BDD config:
-	```js
-	const testDir = defineBddConfig({
-	  aiFix: {
-	    promptAttachment: true,
-	  },
-	  // ...other options
-	});
-	```
+
+```js
+const testDir = defineBddConfig({
+  aiFix: {
+    promptAttachment: true,
+  },
+  // ...other options
+});
+```
 
 That's it. Now you can run the failing test and check out the HTML reports.
 

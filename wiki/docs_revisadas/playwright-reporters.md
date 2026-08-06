@@ -1,4 +1,4 @@
-## Playwright Reporters
+# Playwright Reporters
 
 All [Playwright reporters](https://playwright.dev/docs/test-reporters) are supported out-of-box. They are less BDD-adopted but contain all the latest features of Playwright reporting.
 

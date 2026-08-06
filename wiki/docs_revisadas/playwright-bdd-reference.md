@@ -365,12 +365,32 @@ When('I fill the form:', async ({ page }, table: DataTable) => {
 
 ### Métodos do `DataTable`
 
-| Método          | Descrição                                           |
-|-----------------|-----------------------------------------------------|
-| `raw()`         | Matriz 2D de strings (linhas × colunas)             |
-| `hashes()`      | Array de objetos (cabeçalho → valor)                |
-| `rows()`        | Array de arrays, sem cabeçalho                      |
-| `rowsHash()`    | Objeto chave-valor (2 colunas, 1ª é chave, 2ª valor) |
+<table>
+  <thead>
+    <tr>
+      <th>Método</th>
+      <th>Descrição</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`raw()`</td>
+      <td>Matriz 2D de strings (linhas × colunas)</td>
+    </tr>
+    <tr>
+      <td>`hashes()`</td>
+      <td>Array de objetos (cabeçalho → valor)</td>
+    </tr>
+    <tr>
+      <td>`rows()`</td>
+      <td>Array de arrays, sem cabeçalho</td>
+    </tr>
+    <tr>
+      <td>`rowsHash()`</td>
+      <td>Objeto chave-valor (2 colunas, 1ª é chave, 2ª valor)</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Compartilhamento de Estado entre Steps
 
