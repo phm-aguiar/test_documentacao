@@ -1,35 +1,23 @@
 import sys
 from pathlib import Path
 from time import perf_counter
-import openvino_genai as ov_genai
+from ollama import Client
 
-# ===========================
-# Configurações do OpenVINO
-# ===========================
-MODEL_DIR = "./nuextract-int8-npu"
-DEVICE = "NPU"  
-CACHE_DIR = "./cache_npu"  # <-- PASSO 1: Diretório do Cache configurado
+
+MODELO_OLLAMA = "qwen2.5:3b" 
+
 INPUT_DIR = Path("wiki/_raw")
 OUTPUT_DIR = Path("wiki/docs_revisadas")
 TEMPERATURE = 0.1
+OLLAMA_HOST = "http://127.0.0.1:11434"
 
+cliente_ollama = Client(host=OLLAMA_HOST)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-Path(CACHE_DIR).mkdir(parents=True, exist_ok=True) # Garante que a pasta de cache exista
 
-print(f"Modelo: {MODEL_DIR}")
+print(f"Usando Ollama com o modelo: {MODELO_OLLAMA}")
 print(f"Entrada: {INPUT_DIR.resolve()}")
 print(f"Saída: {OUTPUT_DIR.resolve()}")
-print(f"\nCarregando modelo na {DEVICE} (Isso pode demorar na primeira vez para criar o cache)...")
-
-# Inicializa o pipeline globalmente com o CACHE_DIR
-try:
-    # <-- PASSO 2: Pipeline agora usa o cache
-    pipe = ov_genai.LLMPipeline(MODEL_DIR, DEVICE, CACHE_DIR=CACHE_DIR, MAX_PROMPT_LEN=8192) 
-    print("Modelo carregado com sucesso na NPU!")
-except Exception as e:
-    print(f"\nERRO FATAL AO CARREGAR NA {DEVICE}:")
-    print(e)
-    sys.exit(1)
+print("\nIniciando processamento na RTX 5070...")
 
 # ===========================
 # System Prompt
@@ -194,20 +182,8 @@ Do not include comments outside the Markdown content.
 Do not wrap the answer with markdown fences.
 """
 
-# ===========================
-
-# Funções
-
-# ===========================
-
 def ler_markdown(caminho: Path) -> str:
-    codificacoes = [
-        "utf-8",
-        "utf-8-sig",
-        "cp1252",
-        "latin1",
-    ]
-
+    codificacoes = ["utf-8", "utf-8-sig", "cp1252", "latin1"]
     for encoding in codificacoes:
         try:
             return caminho.read_text(encoding=encoding)
@@ -216,65 +192,49 @@ def ler_markdown(caminho: Path) -> str:
 
     return caminho.read_text(encoding="utf-8", errors="ignore")
 
-
 def revisar_markdown(texto: str, nome_arquivo: str) -> str:
     mensagem = f"""
-Source filename:
-{nome_arquivo}
+    Source filename:
+    {nome_arquivo}
 
-Technical documentation:
+    Technical documentation:
 
-{texto}
-"""
+    {texto}
+    """
 
-    config = ov_genai.GenerationConfig()
-    config.temperature = TEMPERATURE
-    config.top_p = 0.9
-    config.max_new_tokens = 4096
+    print("\n[Gerando resposta com a RTX 5070...]")
 
-    # O NuExtract e os modelos Instruct lidam muito bem com o padrão ChatML (im_start/im_end)
-    formatted_prompt = (
-        f"<|im_start|>system\n{SYSTEM_PROMPT}<|im_end|>\n"
-        f"<|im_start|>user\n{mensagem}<|im_end|>\n"
-        f"<|im_start|>assistant\n"
+    # Chama o Ollama com modo Streaming ativado
+    
+    resposta_stream = cliente_ollama.chat(
+        model=MODELO_OLLAMA,
+        messages=[
+            {'role': 'system', 'content': SYSTEM_PROMPT},
+            {'role': 'user', 'content': mensagem}
+        ],
+        options={
+            'temperature': TEMPERATURE,
+            'top_p': 0.9,
+            'num_predict': 4096,   # Limite de tokens de saída
+            'num_ctx': 16384       # Contexto expandido para arquivos gigantes
+        },
+        stream=True
     )
 
-    result = pipe.generate(formatted_prompt, config)
+    texto_final = ""
+    for chunk in resposta_stream:
+        palavra = chunk['message']['content']
+        print(palavra, end="", flush=True)
+        texto_final += palavra
 
-    def _extract_text_from_result(res) -> str:
-        if isinstance(res, str):
-            return res
-        for attr in ("text", "generated_text", "output_text", "content"):
-            if hasattr(res, attr):
-                val = getattr(res, attr)
-                if isinstance(val, str):
-                    return val
-                if isinstance(val, (list, tuple)) and val:
-                    return str(val[0])
-        if hasattr(res, "generations") and res.generations:
-            first = res.generations[0]
-            if isinstance(first, str):
-                return first
-            for attr in ("text", "generated_text"):
-                if hasattr(first, attr):
-                    v = getattr(first, attr)
-                    if isinstance(v, str):
-                        return v
-        if isinstance(res, (list, tuple)) and res:
-            return _extract_text_from_result(res[0])
-        try:
-            return str(res)
-        except Exception:
-            return ""
-
-    return _extract_text_from_result(result)
+    print("\n")
+    return texto_final
 
 
 
 def processar_arquivo(arquivos: list[Path]):
     markdown_final_list = []
 
-    # Processa apenas os primeiros 30 arquivos como no original
     for arquivo in arquivos[:30]:
         print(f"\nProcessando: {arquivo.name}...")
         inicio = perf_counter()
@@ -296,14 +256,6 @@ def processar_arquivo(arquivos: list[Path]):
 
     return markdown_final_list
 
-
-
-# ===========================
-
-# Execução Principal
-
-# ===========================
-
 if __name__ == "__main__":
     arquivos_encontrados = sorted(INPUT_DIR.glob("*.md"))
     if not arquivos_encontrados:
@@ -312,4 +264,3 @@ if __name__ == "__main__":
 
     print(f"Foram encontrados {len(arquivos_encontrados)} arquivos.")
     processar_arquivo(arquivos_encontrados)
-
